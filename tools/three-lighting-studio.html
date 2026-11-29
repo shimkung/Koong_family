@@ -187,7 +187,12 @@
 .studio__panel{
   border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:8px 15px 16px;
   max-height:min(74vh,660px);overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;
 }
+.studio__panel::-webkit-scrollbar{width:8px}
+.studio__panel::-webkit-scrollbar-track{background:transparent}
+.studio__panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+.studio__panel::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}
 .ctl-group{border-top:1px solid var(--line);padding:12px 0 4px}
 .ctl-group:first-child{border-top:0}
 .ctl-group__head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
