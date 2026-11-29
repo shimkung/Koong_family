@@ -406,8 +406,8 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:7px}
           <div class="ctl-group">
             <div class="ctl-group__head"><span data-ko="환경광" data-en="Environment">환경광</span><i></i></div>
             <div class="ctl">
-              <div class="ctl__top"><label for="env" data-ko="환경광 세기 (IBL)" data-en="Environment (IBL)">환경광 세기 (IBL)</label><output id="envOut" for="env">1.00</output></div>
-              <input type="range" id="env" min="0" max="3" step="0.01" value="1">
+              <div class="ctl__top"><label for="env" data-ko="환경광 세기 (IBL)" data-en="Environment (IBL)">환경광 세기 (IBL)</label><output id="envOut" for="env">0.85</output></div>
+              <input type="range" id="env" min="0" max="3" step="0.01" value="0.85">
             </div>
           </div>
 
@@ -435,8 +435,8 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:7px}
             <div class="ctl-group__head"><span data-ko="공기감" data-en="Atmosphere">공기감</span><i></i></div>
             <label class="switch"><input type="checkbox" id="bloomOn" checked><span data-ko="블룸 (빛 번짐)" data-en="Bloom">블룸 (빛 번짐)</span></label>
             <div class="ctl">
-              <div class="ctl__top"><label for="bloom" data-ko="블룸 강도" data-en="Bloom strength">블룸 강도</label><output id="bloomOut" for="bloom">0.45</output></div>
-              <input type="range" id="bloom" min="0" max="1.5" step="0.01" value="0.45">
+              <div class="ctl__top"><label for="bloom" data-ko="블룸 강도" data-en="Bloom strength">블룸 강도</label><output id="bloomOut" for="bloom">0.35</output></div>
+              <input type="range" id="bloom" min="0" max="1.5" step="0.01" value="0.35">
             </div>
             <div class="ctl">
               <div class="ctl__top"><label for="fog" data-ko="안개 농도" data-en="Fog density">안개 농도</label><output id="fogOut" for="fog">0.000</output></div>
@@ -481,7 +481,7 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:7px}
               <li><strong>무엇:</strong> 내 <code>.glb</code> 모델을 브라우저에 열고, 조명·색감만 실시간으로 바꿔 보는 무료 스튜디오입니다.</li>
               <li><strong>왜 쓰나:</strong> AI로 뽑은 3D 모델은 형태만 있고 빛이 없어 밋밋합니다. 톤매핑·환경광·2색 조명·블룸 넷이면 사진처럼 바뀝니다.</li>
               <li><strong>순서:</strong> 환경광 → 주 조명 → 림 라이트 → 블룸·안개 → 마지막에 노출. 이 순서를 지키면 5분 안에 끝납니다.</li>
-              <li><strong>기본값:</strong> ACES 톤매핑 · 노출 1.10 · 환경광 1.00 · 블룸 0.45. 여기서 조금씩만 움직이세요.</li>
+              <li><strong>기본값:</strong> ACES 톤매핑 · 노출 1.10 · 환경광 0.85 · 블룸 0.35. 여기서 조금씩만 움직이세요.</li>
               <li><strong>안전:</strong> 파일은 서버로 가지 않습니다. 기기의 브라우저 안에서만 열리고 그려집니다.</li>
             </ul>
           </div>
@@ -648,7 +648,7 @@ input[type="color"]::-moz-color-swatch{border:0;border-radius:7px}
               <li><strong>What:</strong> a free studio that opens your <code>.glb</code> in the browser and lets you change only the light.</li>
               <li><strong>Why:</strong> AI-generated 3D models ship with geometry but no lighting. Tone mapping, environment light, two-colour lighting and bloom are what make them look photographed.</li>
               <li><strong>Order:</strong> environment → key → rim → bloom and fog → exposure last. Five minutes if you keep to that order.</li>
-              <li><strong>Defaults:</strong> ACES tone mapping, exposure 1.10, environment 1.00, bloom 0.45. Move one control at a time.</li>
+              <li><strong>Defaults:</strong> ACES tone mapping, exposure 1.10, environment 0.85, bloom 0.35. Move one control at a time.</li>
               <li><strong>Privacy:</strong> the file never reaches a server. It opens and renders inside your own browser.</li>
             </ul>
           </div>
@@ -1019,7 +1019,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   /* ---------- 후처리 ---------- */
   var composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  var bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.6, 0.82);
+  var bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.6, 0.9);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
@@ -1027,13 +1027,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   var state = {
     aces: true,
     exposure: 1.1,
-    env: 1.0,
+    env: 0.85,
     keyColor: '#FFB46B',
     keyIntensity: 2.4,
     rimColor: '#6FB4FF',
     rimIntensity: 2.0,
     bloom: true,
-    bloomStrength: 0.45,
+    bloomStrength: 0.35,
     fog: 0,
     grid: true
   };
