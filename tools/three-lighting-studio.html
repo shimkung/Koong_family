@@ -976,13 +976,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     c.width = c.height = S;
     var g = c.getContext('2d');
     g.clearRect(0, 0, S, S);
-    g.strokeStyle = 'rgba(255,255,255,0.92)';
-    g.lineWidth = 3;
+    g.strokeStyle = 'rgba(255,255,255,0.85)';
+    g.lineWidth = 5;
+    /* 선을 살짝 흐리게 — 가까운 바닥을 비스듬히 볼 때 선이 계단처럼 보이지 않도록 */
+    try { g.filter = 'blur(4px)'; } catch (e) {}
     for (var i = 0; i <= div; i++) {
       var p = Math.round(i * step) + 0.5;
       g.beginPath(); g.moveTo(p, 0); g.lineTo(p, S); g.stroke();
       g.beginPath(); g.moveTo(0, p); g.lineTo(S, p); g.stroke();
     }
+    try { g.filter = 'none'; } catch (e) {}
     /* 가장자리로 갈수록 투명해져 바닥이 사라지는 느낌을 준다 */
     g.globalCompositeOperation = 'destination-in';
     var grad = g.createRadialGradient(S / 2, S / 2, S * 0.12, S / 2, S / 2, S * 0.5);
