@@ -977,9 +977,9 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     var g = c.getContext('2d');
     g.clearRect(0, 0, S, S);
     g.strokeStyle = 'rgba(255,255,255,0.85)';
-    g.lineWidth = 5;
+    g.lineWidth = 4;
     /* 선을 살짝 흐리게 — 가까운 바닥을 비스듬히 볼 때 선이 계단처럼 보이지 않도록 */
-    try { g.filter = 'blur(4px)'; } catch (e) {}
+    try { g.filter = 'blur(3px)'; } catch (e) {}
     for (var i = 0; i <= div; i++) {
       var p = Math.round(i * step) + 0.5;
       g.beginPath(); g.moveTo(p, 0); g.lineTo(p, S); g.stroke();
@@ -1004,7 +1004,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     new THREE.CircleGeometry(5.4, 64),
     new THREE.MeshBasicMaterial({
       map: makeFloorTexture(), color: 0x9aa2b4, transparent: true,
-      opacity: 0.42, depthWrite: false, toneMapped: false
+      opacity: 0.26, depthWrite: false, toneMapped: false
     })
   );
   grid.rotation.x = -Math.PI / 2;
