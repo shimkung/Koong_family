@@ -14,7 +14,7 @@ window.KOONG_CATALOG = [
   {
     id: 'three-lighting-studio',
     cat: 'tool',
-    emoji: '🎛️',
+    emoji: '💡',
     title: {
       ko: '3D 조명·색감 스튜디오 — 내 .glb 모델을 빛으로 살리기',
       en: '3D Lighting & Colour Studio — light up your own .glb'

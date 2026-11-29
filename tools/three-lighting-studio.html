@@ -1164,6 +1164,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     currentTris = 0;
     grid.position.y = -0.95;
     studio.classList.remove('is-loaded');
+    if (nameEl) nameEl.textContent = '—';
+    if (trisEl) trisEl.textContent = '—';
   }
 
   function place(root, fileName) {
