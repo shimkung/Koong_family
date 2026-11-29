@@ -165,6 +165,28 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
+    id: 'ai-music-market-future',
+    cat: 'ai',
+    emoji: '💰',
+    title: {
+      ko: 'AI 음악 현재 시장과 미래 시장, 돈이 얼마나 돌고 있을까',
+      en: 'The AI music market now and next: how much money is actually moving'
+    },
+    desc: {
+      ko: '그랜드뷰리서치·CISAC·골드미디어 리서치로 본 AI 음악 시장. 2026년 10억 2,670만 달러에서 2033년 39억 3,020만 달러, 2028년 산출물 가치 160억 유로. 돈이 어디서 나오고 창작자 몫은 얼마나 위험한지 정리했습니다.',
+      en: 'A $1.03 billion tools market in 2026 growing to $3.93 billion by 2033, and €16 billion of AI music output in 2028 — plus the €4 billion of creators’ income at risk.'
+    },
+    href: 'articles/ai-music-market-future.html',
+    tag: { ko: '시장 분석', en: 'Market Analysis' },
+    meta: [
+      { ko: '약 8분', en: '8 min' },
+      { ko: 'AI 음악 시장', en: 'AI music market' },
+      { ko: '출처 3곳', en: '3 sources' }
+    ],
+    date: '2026-11-29',
+    new: true
+  },
+  {
     id: 'ai-music-guide',
     cat: 'ai',
     emoji: '🎵',
