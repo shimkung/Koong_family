@@ -14,23 +14,23 @@ window.KOONG_CATALOG = [
   {
     id: 'three-lighting-studio',
     cat: 'tool',
-    emoji: '💡',
+    emoji: '✨',
     title: {
-      ko: '3D 조명·색감 스튜디오 — 내 .glb 모델을 빛으로 살리기',
-      en: '3D Lighting & Colour Studio — light up your own .glb'
+      ko: '3D 홀로그램 포카 · 네온 글자 · GLB 조명 스튜디오',
+      en: '3D Hologram Photocard · Neon Sign · GLB Lighting Studio'
     },
     desc: {
-      ko: 'AI로 만든 3D 모델을 끌어다 놓고 톤매핑·환경광·2색 조명·블룸을 슬라이더로 바꿔 보는 무료 웹 스튜디오. 프리셋 3종과 PNG 저장, 파일은 기기 안에서만 처리됩니다.',
-      en: 'Drop in a .glb and shape the light with tone mapping, environment light, key and rim lights, bloom and fog. Three presets, PNG export, and nothing is uploaded.'
+      ko: '사진을 넣으면 각도마다 무지개로 빛나는 홀로그램 포토카드·아크릴 키링, 글자를 넣으면 번쩍이는 3D 네온사인, .glb 모델은 조명·색감 테스트까지. 회전·스윙 움직임과 파티클, PNG·JPG·영상·GLB 저장, 전부 기기 안에서 무료.',
+      en: 'A photo becomes a rainbow-shifting hologram card or acrylic keyring, a word becomes a glowing 3D neon sign, and a .glb becomes a lighting test. Spin or swing motion, particles, PNG · JPG · video · GLB export — all free and on your device.'
     },
     href: 'tools/three-lighting-studio.html',
     tag: { ko: '3D 도구', en: '3D Tool' },
     meta: [
-      { ko: '빈 뷰어', en: 'Empty viewer' },
-      { ko: '프리셋 3', en: '3 presets' },
+      { ko: '홀로그램 포카 · 네온', en: 'Holo card · Neon' },
+      { ko: 'PNG · JPG · 영상', en: 'PNG · JPG · Video' },
       { ko: '모바일·PC', en: 'Mobile & PC' }
     ],
-    date: '2026-11-29',
+    date: '2026-11-30',
     new: true
   },
   {
