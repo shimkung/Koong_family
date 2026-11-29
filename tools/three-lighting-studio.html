@@ -998,10 +998,10 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
   }
 
   var grid = new THREE.Mesh(
-    new THREE.PlaneGeometry(9, 9),
+    new THREE.CircleGeometry(5.4, 64),
     new THREE.MeshBasicMaterial({
       map: makeFloorTexture(), color: 0x9aa2b4, transparent: true,
-      opacity: 0.5, depthWrite: false, toneMapped: false
+      opacity: 0.42, depthWrite: false, toneMapped: false
     })
   );
   grid.rotation.x = -Math.PI / 2;
@@ -1180,7 +1180,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
     scene.add(wrap);
     modelRoot = wrap;
 
-    grid.position.y = -1.8 * (size.y / maxDim) / 2 - 0.02;
+    /* 바닥은 모델 크기와 무관하게 고정 — 모델이 바닥 위에 떠 있는 느낌으로 본다 */
 
     var tris = 0;
     root.traverse(function (o) {
