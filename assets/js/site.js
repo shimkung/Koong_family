@@ -10,6 +10,7 @@
   var LANG_KEY = 'koong_lang';
   var CATS = [
     { key: 'game', ko: '쿵미니게임', en: 'Koong Mini Games' },
+    { key: 'tool', ko: '3D 스튜디오', en: '3D Studio' },
     { key: 'test', ko: '쿵심리테스트', en: 'Koong Test' },
     { key: 'drama', ko: '드라마/영화', en: 'Drama & Film' },
     { key: 'book', ko: '책', en: 'Books' },
@@ -146,7 +147,7 @@
     CATS.forEach(function (c) { counts[c.key] = 0; });
     items.forEach(function (i) { counts[i.cat] = (counts[i.cat] || 0) + 1; });
 
-    /* 필터: 요청된 5개 카테고리는 항상 보이고, 그 밖의 카테고리가 있으면 뒤에 붙인다 */
+    /* 필터: 기본 카테고리는 항상 보이고, 그 밖의 카테고리가 있으면 뒤에 붙인다 */
     var order = ['all'].concat(CATS.map(function (c) { return c.key; }));
     Object.keys(counts).forEach(function (k) { if (order.indexOf(k) === -1) order.push(k); });
 

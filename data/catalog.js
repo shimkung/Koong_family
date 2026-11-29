@@ -2,15 +2,37 @@
    쿵이가족 콘텐츠 목록 (Content Catalog)
    --------------------------------------------------------------------------
    새 콘텐츠를 추가할 때는 아래 배열에 항목을 하나 더 넣고,
-   실제 HTML 파일을 해당 폴더(games/ · tests/ · articles/)에 만들면
+   실제 HTML 파일을 해당 폴더(games/ · tools/ · tests/ · articles/)에 만들면
    메인 화면 카드 그리드와 카테고리 필터에 자동으로 나타납니다.
 
-   cat  : 'game' | 'test' | 'drama' | 'book' | 'ai'
+   cat  : 'game' | 'tool' | 'test' | 'drama' | 'book' | 'ai'
    title/desc/tag/meta : { ko: '…', en: '…' } 두 언어를 함께 적습니다.
    date : YYYY-MM-DD (최신 항목이 위로 오도록 정렬됩니다)
    new  : true 이면 카드 배지가 살짝 빛납니다.
    ========================================================================== */
 window.KOONG_CATALOG = [
+  {
+    id: 'three-lighting-studio',
+    cat: 'tool',
+    emoji: '🎛️',
+    title: {
+      ko: '3D 조명·색감 스튜디오 — 내 .glb 모델을 빛으로 살리기',
+      en: '3D Lighting & Colour Studio — light up your own .glb'
+    },
+    desc: {
+      ko: 'AI로 만든 3D 모델을 끌어다 놓고 톤매핑·환경광·2색 조명·블룸을 슬라이더로 바꿔 보는 무료 웹 스튜디오. 프리셋 3종과 PNG 저장, 파일은 기기 안에서만 처리됩니다.',
+      en: 'Drop in a .glb and shape the light with tone mapping, environment light, key and rim lights, bloom and fog. Three presets, PNG export, and nothing is uploaded.'
+    },
+    href: 'tools/three-lighting-studio.html',
+    tag: { ko: '3D 도구', en: '3D Tool' },
+    meta: [
+      { ko: '빈 뷰어', en: 'Empty viewer' },
+      { ko: '프리셋 3', en: '3 presets' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-11-29',
+    new: true
+  },
   {
     id: 'remarried-empress-test',
     cat: 'test',
