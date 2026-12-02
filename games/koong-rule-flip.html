@@ -937,8 +937,14 @@
     geo.catchY = geo.shieldTop;             /* 실드 윗변 = 판정선 */
   }
 
-  function fallTime() { return Math.max(0.95, 2.25 - (G.stage - 1) * 0.085); }
-  function spawnMs() { return Math.max(520, 980 - (G.stage - 1) * 55); }
+  /* 타이밍 곡선 --------------------------------------------------
+     1단계가 너무 빨라서 초반만 아주 살짝 풀어 둔다.
+     여유분(낙하 +0.40초 · 생성 +220ms)은 단계가 오를 때마다 1/4씩 줄어,
+     5단계부터는 원래 곡선과 똑같아진다. 중·후반 속도와 최고 속도 하한(0.95초 · 520ms)은 그대로. */
+  var EASE_STEPS = 4;
+  function easeBonus(full) { return full * Math.max(0, EASE_STEPS - (G.stage - 1)) / EASE_STEPS; }
+  function fallTime() { return Math.max(0.95, 2.25 - (G.stage - 1) * 0.085) + easeBonus(0.40); }
+  function spawnMs() { return Math.max(520, 980 - (G.stage - 1) * 55) + easeBonus(220); }
 
   /* 블록 하나가 판정선까지 남은 시간(초)의 최솟값 */
   function nearestLanding() {
@@ -1588,6 +1594,7 @@
     setGod: function (v) { G.god = !!v; },
     setRule: function (r) { G.rule = (r === 'reverse' ? 'reverse' : 'match'); banner(); },
     setStage: function (n) { G.stage = Math.max(1, n | 0); banner(); },
+    timing: function () { return { stage: G.stage, fallSec: +fallTime().toFixed(3), spawnMs: Math.round(spawnMs()) }; },
     flipNow: function () { doFlip(performance.now()); },
     armFlip: function (ms) { G.warn = false; G.holdFlip = false; G.flipAt = performance.now() + (ms || 1200); },
     forceOver: function () { if (G.state === 'running' && G.blocks.length) judge(G.blocks[0]); },
