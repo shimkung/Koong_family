@@ -1,5 +1,5 @@
 /* ==========================================================================
-   쿵이가족 (KOONG FAMILY) — 공용 스타일
+   쿵쿵 놀이터 (KoongKoong Playground) — 공용 스타일
    컨셉: 검은 바탕(#09090B) + 형광 노랑(#E2FF00) 다크 네온 아케이드 & 매거진
    구조: 1) 토큰 2) 리셋/기본 3) 레이아웃 4) 헤더/푸터 5) 히어로 6) 카드
          7) 본문(아티클) 8) 퀴즈 9) 광고 슬롯 10) 반응형
@@ -120,6 +120,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
   font-family:var(--font-latin);font-size:1.55rem;letter-spacing:.06em;
   line-height:1;color:#fff;
 }
+.brand__mark em{font-style:normal;color:var(--neon)}
 .brand__dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon-glow);display:inline-block;align-self:center}
 .brand__ko{font-size:.78rem;font-weight:800;color:var(--ink-dim);letter-spacing:.14em}
 .nav{margin-left:auto;display:flex;align-items:center;gap:4px}
@@ -723,6 +724,7 @@ html[data-lang="ko"] .lang-en{display:none !important}
    ========================================================================== */
 @media (max-width:880px) and (min-width:761px){
   .site-header__inner{gap:10px}
+  .brand__mark{font-size:1.18rem}
   .brand__ko{display:none}
   .nav{gap:2px}
   .nav a{padding:8px 8px;font-size:.86rem}

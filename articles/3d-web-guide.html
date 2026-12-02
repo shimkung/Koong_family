@@ -11,14 +11,14 @@
   gtag('js', new Date());
   gtag('config', 'G-SYVVD0L7GE');
 </script>
-<title>설치 없이 웹에서 즐기는 3D 인터랙티브 게임의 원리 | 쿵이가족</title>
+<title>설치 없이 웹에서 즐기는 3D 인터랙티브 게임의 원리 | 쿵쿵 놀이터</title>
 <meta name="description" content="브라우저에서 3D 게임이 돌아가는 원리를 WebGL, 프레임 루프, 판정 타이밍, 오디오 분석, 모바일 최적화 순서로 풀었습니다. 직접 만든 4레인 리듬게임의 실제 사례와 코드 개념까지 함께 설명합니다.">
 <meta name="keywords" content="WebGL, three.js, 웹 3D 게임, 브라우저 게임 원리, 리듬게임 판정, Web Audio API, 오디오 분석, 모바일 최적화, 인터랙티브 웹">
 <meta name="theme-color" content="#09090B">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://beathousemusic.today/articles/3d-web-guide.html">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="쿵이가족 KOONG FAMILY">
+<meta property="og:site_name" content="쿵쿵 놀이터 KOONGKOONG PLAYGROUND">
 <meta property="og:title" content="설치 없이 웹에서 즐기는 3D 인터랙티브 게임의 원리">
 <meta property="og:description" content="WebGL부터 판정 타이밍까지 — 브라우저 3D 게임이 돌아가는 방식을 쉽게 풀었습니다.">
 <meta property="og:url" content="https://beathousemusic.today/articles/3d-web-guide.html">
@@ -27,7 +27,7 @@
 <meta property="og:image" content="https://beathousemusic.today/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="쿵이가족 KOONG FAMILY — 게임·심리테스트·읽을거리">
+<meta property="og:image:alt" content="쿵쿵 놀이터 KOONGKOONG PLAYGROUND — 게임·심리테스트·읽을거리">
 <meta name="twitter:image" content="https://beathousemusic.today/assets/img/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23E2FF00' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
@@ -40,7 +40,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Han+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261130b">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261203a">
 
 <script type="application/ld+json">
 {
@@ -51,8 +51,8 @@
   "inLanguage": "ko-KR",
   "datePublished": "2026-11-26",
   "dateModified": "2026-11-26",
-  "author": { "@type": "Organization", "name": "쿵이가족" },
-  "publisher": { "@type": "Organization", "name": "쿵이가족" },
+  "author": { "@type": "Organization", "name": "쿵쿵 놀이터" },
+  "publisher": { "@type": "Organization", "name": "쿵쿵 놀이터" },
   "mainEntityOfPage": "https://beathousemusic.today/articles/3d-web-guide.html"
 }
 </script>
@@ -127,8 +127,8 @@
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="brand" href="../index.html" aria-label="쿵이가족 홈" data-ko-aria="쿵이가족 홈" data-en-aria="Koong Family home">
-      <span class="brand__mark">KOONG</span><span class="brand__dot" aria-hidden="true"></span><span class="brand__ko" data-ko="패밀리" data-en="FAMILY">패밀리</span>
+    <a class="brand" href="../index.html" aria-label="쿵쿵 놀이터 홈" data-ko-aria="쿵쿵 놀이터 홈" data-en-aria="KoongKoong Playground home">
+      <span class="brand__mark">KOONG<em>KOONG</em></span><span class="brand__dot" aria-hidden="true"></span><span class="brand__ko" data-ko="놀이터" data-en="PLAYGROUND">놀이터</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="메뉴 열기" data-ko-aria="메뉴 열기" data-en-aria="Open menu" aria-controls="siteNav" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -184,7 +184,7 @@
         직접 만든 4레인 리듬게임을 예로 들어 설명합니다.
       </p>
       <div class="page-meta">
-        <span>쿵이가족</span><i aria-hidden="true">·</i>
+        <span>쿵쿵 놀이터</span><i aria-hidden="true">·</i>
         <span>2026년 11월 26일</span><i aria-hidden="true">·</i>
         <span>약 9분</span>
       </div>
@@ -403,7 +403,7 @@ pad.style.transform = `translate(${x}px, ${y}px)`;
         <div class="author-box">
           <div class="author-box__avatar" aria-hidden="true">쿵</div>
           <div>
-            <strong>쿵이가족</strong>
+            <strong>쿵쿵 놀이터</strong>
             <p>브라우저에서 도는 게임과 영상을 직접 만들며 남긴 기록입니다. 궁금한 점은 <a href="../contact.html">문의하기</a>로 보내 주세요.</p>
           </div>
         </div>
@@ -440,7 +440,7 @@ pad.style.transform = `translate(${x}px, ${y}px)`;
         frame budgets, projection, audio clocks and note generation. This guide walks through the pieces that actually decide whether it feels good.
       </p>
       <div class="page-meta">
-        <span>Koong Family</span><i aria-hidden="true">·</i>
+        <span>KoongKoong Playground</span><i aria-hidden="true">·</i>
         <span>26 November 2026</span><i aria-hidden="true">·</i>
         <span>9 min</span>
       </div>
@@ -624,7 +624,7 @@ pad.style.transform = `translate(${x}px, ${y}px)`;</code></pre>
         <div class="author-box">
           <div class="author-box__avatar" aria-hidden="true">K</div>
           <div>
-            <strong>Koong Family</strong>
+            <strong>KoongKoong Playground</strong>
             <p>Notes from building games and video that run in the browser. Send questions via <a href="../contact.html">contact</a>.</p>
           </div>
         </div>
@@ -650,9 +650,9 @@ pad.style.transform = `translate(${x}px, ${y}px)`;</code></pre>
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="../index.html"><span class="brand__mark">KOONG</span><span class="brand__dot" aria-hidden="true"></span><span class="brand__ko" data-ko="패밀리" data-en="FAMILY">패밀리</span></a>
-        <p class="lang-ko">설치 없이 브라우저에서 즐기는 게임과 테스트, 그리고 만드는 사람의 기록. 쿵이가족이 운영합니다.</p>
-        <p class="lang-en">Games and tests you can play without installing anything, plus notes from the person making them. Run by Koong Family.</p>
+        <a class="brand" href="../index.html"><span class="brand__mark">KOONG<em>KOONG</em></span><span class="brand__dot" aria-hidden="true"></span><span class="brand__ko" data-ko="놀이터" data-en="PLAYGROUND">놀이터</span></a>
+        <p class="lang-ko">설치 없이 브라우저에서 즐기는 게임과 테스트, 그리고 만드는 사람의 기록. 쿵쿵 놀이터가 운영합니다.</p>
+        <p class="lang-en">Games and tests you can play without installing anything, plus notes from the person making them. Run by KoongKoong Playground.</p>
       </div>
       <div>
         <h4>Play</h4>
@@ -683,7 +683,7 @@ pad.style.transform = `translate(${x}px, ${y}px)`;</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> 쿵이가족 KOONG FAMILY. All rights reserved.</span>
+      <span>© <span id="year">2026</span> <span class="lang-ko">쿵쿵 놀이터</span><span class="lang-en">KoongKoong Playground</span>. All rights reserved.</span>
       <span class="legal">
         <a href="../about.html" data-ko="소개" data-en="About">소개</a>
         <a href="../privacy.html" data-ko="개인정보처리방침" data-en="Privacy">개인정보처리방침</a>

@@ -1,6 +1,6 @@
-# 쿵이가족 KOONG FAMILY
+# 쿵쿵 놀이터 (KoongKoong Playground)
 
-가족이 만든 게임·심리테스트·읽을거리를 모아 두는 작은 웹 놀이터입니다.
+직접 만든 게임·심리테스트·읽을거리를 모아 두는 작은 웹 놀이터입니다.
 정적 파일만으로 동작하며, GitHub Pages로 배포됩니다.
 
 - **사이트 주소**: https://beathousemusic.today/
