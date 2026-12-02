@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'koong-rule-flip',
+    cat: 'game',
+    emoji: '🎯',
+    title: {
+      ko: '뇌정지 룰 체인지 — 한 손 반사게임',
+      en: 'Rule Flip — a one-thumb brain-freeze game'
+    },
+    desc: {
+      ko: '톡톡 누르면 실드 색이 노랑↔핑크로 바뀝니다. 같은 색으로 막다가, 몇 초마다 룰이 뒤집혀 반대 색으로 받아야 하는 순간이 옵니다. 네 번째 룰부터는 블록에 적힌 글자가 거짓말을 하니 색만 보세요. 출퇴근길 한 손, 설치 없이 무료.',
+      en: 'Tap and the shield flips between yellow and pink. Match the falling block — until the rule reverses and you have to take the opposite colour. From the fourth rule the block’s word lies to you. One thumb, no install, free.'
+    },
+    href: 'games/koong-rule-flip.html',
+    tag: { ko: '무료 반사게임', en: 'Free Reflex Game' },
+    meta: [
+      { ko: '한 손 · 톡', en: 'One thumb · tap' },
+      { ko: '룰 체인지', en: 'Rule flips' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-02',
+    new: true
+  },
+  {
     id: 'three-lighting-studio',
     cat: 'tool',
     emoji: '✨',
