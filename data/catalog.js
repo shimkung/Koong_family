@@ -5,12 +5,34 @@
    실제 HTML 파일을 해당 폴더(games/ · tools/ · tests/ · articles/)에 만들면
    메인 화면 카드 그리드와 카테고리 필터에 자동으로 나타납니다.
 
-   cat  : 'game' | 'tool' | 'test' | 'drama' | 'book' | 'ai'
+   cat  : 'game' | 'tool' | 'test' | 'novel' | 'drama' | 'book' | 'ai'
    title/desc/tag/meta : { ko: '…', en: '…' } 두 언어를 함께 적습니다.
    date : YYYY-MM-DD (최신 항목이 위로 오도록 정렬됩니다)
    new  : true 이면 카드 배지가 살짝 빛납니다.
    ========================================================================== */
 window.KOONG_CATALOG = [
+  {
+    id: 'taejun-seorin-ep01',
+    cat: 'novel',
+    emoji: '📖',
+    title: {
+      ko: '《냉혈의 온도》 1화 · 철거 금지 구역 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 1 · Demolition-Free Zone'
+    },
+    desc: {
+      ko: '철거까지 여섯 시간, 백 년 된 벽화 앞에 선 복원가 오서린. 그 벽을 부수라고 지시한 냉혈한 남자 강태준이 같은 자리에 선다. 사흘의 조건으로 시작되는 60화 로맨스, 첫 회.',
+      en: 'Six hours before demolition, restorer Oh Seo-rin stands in front of a hundred-year-old mural — and so does the man who ordered it destroyed. Episode one of a sixty-part romance, set in three days.'
+    },
+    href: 'novels/taejun-seorin-ep01.html',
+    tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
+    meta: [
+      { ko: '1화 공개', en: 'Ep. 1 out' },
+      { ko: '총 60화 예정', en: '60 planned' },
+      { ko: '약 8분', en: '8 min' }
+    ],
+    date: '2026-12-03',
+    new: true
+  },
   {
     id: 'koong-rule-flip',
     cat: 'game',

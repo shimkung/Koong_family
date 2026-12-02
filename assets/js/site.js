@@ -12,6 +12,7 @@
     { key: 'game', ko: '쿵미니게임', en: 'Koong Mini Games' },
     { key: 'tool', ko: '3D 스튜디오', en: '3D Studio' },
     { key: 'test', ko: '쿵심리테스트', en: 'Koong Test' },
+    { key: 'novel', ko: '쿵소설', en: 'Koong Novels' },
     { key: 'drama', ko: '드라마/영화', en: 'Drama & Film' },
     { key: 'book', ko: '책', en: 'Books' },
     { key: 'ai', ko: 'AI 가이드', en: 'AI Guides' }
