@@ -69,7 +69,57 @@
   border:1px solid var(--line);border-radius:999px;padding:5px 12px;
 }
 
-/* 회차 목록 */
+/* 작품 2 — 증권가 톤(스틸 블루) */
+.nv-cover--market{
+  border-color:rgba(110,196,255,.32);
+  background:
+    radial-gradient(120% 80% at 82% 0%,rgba(72,160,235,.34),transparent 58%),
+    radial-gradient(90% 70% at 8% 100%,rgba(226,255,0,.10),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 1px,transparent 1px 9px),
+    linear-gradient(170deg,#121821 0%,#090A0D 62%,#0F1720 100%);
+  box-shadow:0 26px 60px -32px rgba(72,160,235,.45),inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.nv-cover--market .nv-cover__tag{color:rgba(140,210,255,.9)}
+.nv-cover--market .nv-cover__title{text-shadow:0 0 38px rgba(90,180,255,.35)}
+.nv-cover--market .nv-cover__title em{color:#8AD8FF}
+
+/* 작품별 섹션 — 작품 소개 + 그 작품의 회차만 */
+.nv-work{max-width:1100px;margin:38px auto 0}
+.nv-work .nv-series{margin-top:0}
+.nv-jump{display:flex;flex-wrap:wrap;gap:10px;max-width:776px;margin:22px auto 0}
+.nv-jump a{
+  display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:800;
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink-dim);
+  background:rgba(255,255,255,.03);transition:border-color .18s ease,color .18s ease;
+}
+.nv-jump a:hover{border-color:rgba(226,255,0,.45);color:var(--neon)}
+.nv-jump a b{color:var(--neon);font-weight:800}
+.nv-episodes{max-width:776px;margin:18px auto 0}
+.nv-episodes__head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:26px 0 12px;
+}
+.nv-episodes__head h3{
+  font-family:var(--font-display);font-weight:400;font-size:1.05rem;letter-spacing:.02em;margin:0;color:#fff;
+}
+.nv-episodes__head span{font-size:.76rem;color:var(--ink-faint);font-weight:700}
+.nv-epgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.nv-chip{
+  display:flex;align-items:center;gap:10px;min-height:44px;
+  border:1px solid var(--line);border-radius:12px;padding:9px 12px;
+  background:rgba(255,255,255,.025);transition:border-color .18s ease,background .18s ease;
+}
+.nv-chip:hover{border-color:rgba(226,255,0,.45);background:rgba(226,255,0,.05)}
+.nv-chip__no{font-family:var(--font-latin);font-size:1rem;letter-spacing:.05em;color:var(--neon);line-height:1;min-width:1.7em}
+.nv-chip__title{font-weight:700;font-size:.88rem;color:var(--ink);line-height:1.35}
+.nv-chip__date{margin-left:auto;font-size:.7rem;color:var(--ink-faint);white-space:nowrap}
+.nv-chip.is-latest{border-color:rgba(226,255,0,.38);background:rgba(226,255,0,.06)}
+.nv-chip.is-soon{border-style:dashed;background:transparent}
+.nv-chip.is-soon .nv-chip__no,.nv-chip.is-soon .nv-chip__title{color:var(--ink-faint)}
+.nv-note-line{margin:14px 0 0;font-size:.8rem;color:var(--ink-faint);line-height:1.7}
+.nv-note-line b{color:var(--ink-dim)}
+
+/* 회차 목록(확장 대비 기존형) */
 .nv-list{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
 .nv-list__item a,.nv-list__item>div{
   display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
@@ -198,6 +248,11 @@ html[data-nv-size="lg"] .nv-body--en{font-size:19px;line-height:1.92}
 @media (max-width:860px){
   .nv-series{grid-template-columns:1fr}
   .nv-cover{max-width:240px;margin:0 auto;aspect-ratio:3/4}
+  .nv-epgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .nv-epgrid{grid-template-columns:1fr}
+  .nv-chip__date{display:none}
 }
 @media (max-width:760px){
   .nv-body{font-size:17px;line-height:1.9}

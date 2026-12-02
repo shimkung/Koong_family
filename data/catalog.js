@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'dongsi-hoga-ep01',
+    cat: 'novel',
+    emoji: '📈',
+    title: {
+      ko: '《동시호가》 1화 · 마감 십 분 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 1 · Ten Minutes to Close'
+    },
+    desc: {
+      ko: '장 마감 동시호가 10분, 12,300원의 종가를 지켜야 하는 IR팀장 문세아. 4.98퍼센트에서 멈춘 청람캐피털 대표 서도윤이 3년 전 그녀가 사인한 전환사채를 들고 돌아온다. 주식 두뇌전 로맨스, 첫 회.',
+      en: 'Ten minutes before the close, IR lead Moon Se-ah has to hold 12,300 won. Seo Do-yun stops at 4.98 per cent — and returns with the convertible bond she signed three years ago. Episode one of a sixty-part market romance.'
+    },
+    href: 'novels/dongsi-hoga-ep01.html',
+    tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
+    meta: [
+      { ko: '1화 공개', en: 'Ep. 1 out' },
+      { ko: '총 60화 예정', en: '60 planned' },
+      { ko: '약 9분', en: '9 min' }
+    ],
+    date: '2026-12-03',
+    new: true
+  },
+  {
     id: 'taejun-seorin-ep01',
     cat: 'novel',
     emoji: '📖',
