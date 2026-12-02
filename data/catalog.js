@@ -12,21 +12,21 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
-    id: 'dongsi-hoga-ep01',
+    id: 'dongsi-hoga-ep02',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 1화 · 마감 십 분 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 1 · Ten Minutes to Close'
+      ko: '《동시호가》 2화 · 냉각기간 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 2 · The Cooling Period'
     },
     desc: {
-      ko: '장 마감 동시호가 10분, 12,300원의 종가를 지켜야 하는 IR팀장 문세아. 4.98퍼센트에서 멈춘 청람캐피털 대표 서도윤이 3년 전 그녀가 사인한 전환사채를 들고 돌아온다. 주식 두뇌전 로맨스, 첫 회.',
-      en: 'Ten minutes before the close, IR lead Moon Se-ah has to hold 12,300 won. Seo Do-yun stops at 4.98 per cent — and returns with the convertible bond she signed three years ago. Episode one of a sixty-part market romance.'
+      ko: '공시 다음 날 시가 9퍼센트 하락. 서도윤은 닷새 동안 한 주도 살 수 없고, 3년 전 계약서의 공동보유자란에는 문세아의 이름이 등록돼 있다. 회사와 자신, 둘 다 지킬 수는 없다.',
+      en: 'The morning after the filing the stock opens nine per cent lower. Seo Do-yun cannot buy for five days — and the joint holder field of the contract she signed three years ago carries Moon Se-ah’s name.'
     },
-    href: 'novels/dongsi-hoga-ep01.html',
+    href: 'novels/dongsi-hoga-ep02.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '1화 공개', en: 'Ep. 1 out' },
+      { ko: '2화 공개', en: 'Ep. 2 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
@@ -34,21 +34,21 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'taejun-seorin-ep01',
+    id: 'taejun-seorin-ep02',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 1화 · 철거 금지 구역 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 1 · Demolition-Free Zone'
+      ko: '《냉혈의 온도》 2화 · 서명 아래 숨은 이름 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 2 · The Name Beneath the Signature'
     },
     desc: {
-      ko: '철거까지 여섯 시간, 백 년 된 벽화 앞에 선 복원가 오서린. 그 벽을 부수라고 지시한 냉혈한 남자 강태준이 같은 자리에 선다. 사흘의 조건으로 시작되는 60화 로맨스, 첫 회.',
-      en: 'Six hours before demolition, restorer Oh Seo-rin stands in front of a hundred-year-old mural — and so does the man who ordered it destroyed. Episode one of a sixty-part romance, set in three days.'
+      ko: '서명은 화가의 것이 아니었다. 백 년 된 벽화 아래에서 나온 1996년의 이름, 그 이름을 태준은 이미 알고 있었고, 태준의 어머니는 그 이름을 남겼다.',
+      en: 'The signature was not the painter’s. Beneath the wall lay a name from 1996 — a name Tae-jun already knew, and a name his mother left behind.'
     },
-    href: 'novels/taejun-seorin-ep01.html',
+    href: 'novels/taejun-seorin-ep02.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '1화 공개', en: 'Ep. 1 out' },
+      { ko: '2화 공개', en: 'Ep. 2 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
