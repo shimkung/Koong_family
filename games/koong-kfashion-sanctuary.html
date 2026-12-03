@@ -352,14 +352,17 @@
 
   /* 소원 모달 — 성지의 재치 답글 · 반응 */
   .ks-modal__reply{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ks-a-line);background:var(--ks-a-soft);font-size:.84rem;line-height:1.55;color:var(--ks-a2);font-weight:700;word-break:keep-all}
-  .ks-react{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .ks-react{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap}
   .ks-react[hidden]{display:none}
-  .ks-react__btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(255,255,255,.03);color:#fff;font-size:.76rem;font-weight:800;transition:transform .12s ease,background .15s ease}
+  .ks-react.is-offline .ks-react__btn{opacity:.72}
+  .ks-react__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:0;flex:1 1 0;padding:0 7px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(255,255,255,.03);color:#fff;font-size:.7rem;font-weight:800;white-space:nowrap;transition:transform .12s ease,background .15s ease}
   .ks-react__btn:active{transform:scale(.97)}
   .ks-react__btn.is-on{background:var(--ks-a-soft);border-color:var(--ks-a)}
-  .ks-react__btn em{font-style:normal;padding:1px 6px;border-radius:999px;background:var(--ks-a);color:#0A0A0C;font-size:.6rem;font-weight:900}
+  .ks-react__btn[disabled]{opacity:1;cursor:default}
+  .ks-react__btn em{font-style:normal;padding:1px 5px;border-radius:999px;background:var(--ks-a);color:#0A0A0C;font-size:.56rem;font-weight:900;line-height:1.5}
   .ks-react__btn em[hidden]{display:none}
   .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
+  .ks-react__btn--heart{border-color:rgba(255,214,102,.28)}
   .ks-react__note{margin:6px 0 0;font-size:.58rem;line-height:1.5;color:var(--ink-faint)}
   .ks-lol{position:absolute;bottom:24%;font-size:1.35rem;pointer-events:none;animation:ksLol 1.5s ease-out forwards;z-index:2}
   @keyframes ksLol{0%{opacity:0;transform:translateY(12px) scale(.7)}22%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(10deg)}}
@@ -1191,14 +1194,17 @@
     <p class="ks-modal__msg" id="ksModalMsg"></p>
     <p class="ks-modal__reply" id="ksModalReply" aria-live="polite"></p>
     <div class="ks-react" id="ksReact">
-      <button class="ks-react__btn" id="ksPray" type="button">
-        <span aria-hidden="true">🕯️</span><span data-ko="나도 같이 빌어주기" data-en="I’ll pray along">나도 같이 빌어주기</span><em id="ksPrayCount" hidden></em>
+      <button class="ks-react__btn" id="ksPray" type="button" data-kind="candle" aria-pressed="false">
+        <span aria-hidden="true">🕯️</span><span data-ko="같이 빌어주기" data-en="Pray along">같이 빌어주기</span><em id="ksPrayCount" hidden></em>
       </button>
-      <button class="ks-react__btn ks-react__btn--lol" id="ksLaugh" type="button">
+      <button class="ks-react__btn ks-react__btn--lol" id="ksLaugh" type="button" data-kind="laugh" aria-pressed="false">
         <span aria-hidden="true">🤣</span><span data-ko="빵 터짐" data-en="Cracked me up">빵 터짐</span><em id="ksLaughCount" hidden></em>
       </button>
+      <button class="ks-react__btn ks-react__btn--heart" id="ksHeart" type="button" data-kind="heart" aria-pressed="false">
+        <span aria-hidden="true">💛</span><span data-ko="힘내요" data-en="Cheer them on">힘내요</span><em id="ksHeartCount" hidden></em>
+      </button>
     </div>
-    <p class="ks-react__note" data-ko="이 반응은 서버에 저장되지 않고 이 기기에만 남아요." data-en="These reactions stay on your device — nothing is sent to the server.">이 반응은 서버에 저장되지 않고 이 기기에만 남아요.</p>
+    <p class="ks-react__note" data-ko="응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요." data-en="Cheers add up for everyone. One device can cheer each wish once.">응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요.</p>
     <div class="ks-modal__foot">
       <span id="ksModalStamp"></span>
       <span>beathousemusic.today</span>
@@ -1293,6 +1299,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204b"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204d"></script>
 </body>
 </html>

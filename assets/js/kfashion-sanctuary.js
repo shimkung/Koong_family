@@ -107,8 +107,10 @@ const REPLY_POOL_EN = {
   cathedral: ['💜 One more offering candle is burning', '🌹 The rose window is deeper today. A good sign', '🕯️ Quiet hearts burn the longest', '⛪ A cathedral took a hundred years too. No hurry', '💜 This wish rests on the nearest candle'],
   tree: ['🌸 A petal landed on this wish', '🎗️ The ribbon is tied well. It can be safe now', '🍃 The wind read it, the branch remembers it', '🌳 Things grow as they are planted. Plant one today', '✨ A branch moved — news is coming']
 };
-const REACTION_STORE = 'koong_ks_react';
 const RITUAL_STORE = 'koong_ks_ritual';
+const REACT_COLLECTION = 'wish_reactions';
+const MY_REACT_STORE = 'koong_ks_myreact';
+const DEVICE_STORE = 'koong_ks_device';
 
 /* ---------- 성지 ---------- */
 const SANCTUARIES = {
@@ -766,7 +768,10 @@ const state = {
   oracleTimer: 0,
   lastOracle: '',
   lastReply: '',
-  modalItem: null
+  modalItem: null,
+  reactCounts: {},
+  reactLoading: {},
+  reactOffline: {}
 };
 
 const SAMPLES = {
@@ -1220,27 +1225,104 @@ function wishReply(it) {
   state.lastReply = pool[j];
   return pool[j];
 }
-function reactionOf(id) {
-  try { const o = JSON.parse(STORE.get(REACTION_STORE, '{}')); return (o && o[id]) || {}; } catch (e) { return {}; }
+/* ---------- 응원 이모지 (koong-playground · wish_reactions 공유 카운트) ---------- */
+const REACT_KINDS = [
+  { key: 'candle', emoji: '🕯️', sound: 'bell' },
+  { key: 'laugh', emoji: '🤣', sound: 'wood' },
+  { key: 'heart', emoji: '💛', sound: 'chime' }
+];
+function deviceId() {
+  let v = STORE.get(DEVICE_STORE, '');
+  if (/^[a-z0-9]{16}$/.test(v)) return v;
+  v = '';
+  try {
+    const a = new Uint8Array(8);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    v = Array.prototype.map.call(a, function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+  } catch (e) {
+    v = (Date.now().toString(16) + Math.random().toString(16).slice(2, 10)).slice(0, 16);
+    while (v.length < 16) v += Math.random().toString(16).slice(2, 3);
+  }
+  v = v.slice(0, 16).toLowerCase().replace(/[^a-z0-9]/g, '0');
+  STORE.set(DEVICE_STORE, v);
+  return v;
 }
-function addReaction(id, kind) {
-  let all = {};
-  try { all = JSON.parse(STORE.get(REACTION_STORE, '{}')) || {}; } catch (e) { all = {}; }
-  const cur = all[id] || {};
-  cur[kind] = (Number(cur[kind]) || 0) + 1;
-  cur.at = Date.now();
-  all[id] = cur;
-  try { STORE.set(REACTION_STORE, JSON.stringify(all)); } catch (e) {}
-  return cur;
+function myReactionMap() {
+  try { return JSON.parse(STORE.get(MY_REACT_STORE, '{}')) || {}; } catch (e) { return {}; }
+}
+function hasReacted(id, key) {
+  const m = myReactionMap()[id];
+  return !!(m && m[key]);
+}
+function setReacted(id, key, on) {
+  const all = myReactionMap();
+  const cur = all[id] || (all[id] = {});
+  if (on) cur[key] = Date.now(); else delete cur[key];
+  if (!Object.keys(cur).length) delete all[id];
+  try { STORE.set(MY_REACT_STORE, JSON.stringify(all)); } catch (e) {}
+}
+function reactCountsOf(id) {
+  return state.reactCounts[id] || { candle: 0, laugh: 0, heart: 0 };
+}
+async function loadReactions(id, opts) {
+  if (!id) return;
+  if (String(id).indexOf('sample') === 0) { renderReactionCounts(id); return; }
+  if (!state.db) { renderReactionCounts(id); return; }
+  const force = !!(opts && opts.force);
+  const cached = state.reactCounts[id];
+  if (!force && cached && cached.at && Date.now() - cached.at < CACHE_MS) { renderReactionCounts(id); return; }
+  if (state.reactLoading[id]) return;
+  state.reactLoading[id] = true;
+  const fs = state.db.fs;
+  const col = fs.collection(state.db.db, REACT_COLLECTION);
+  const counts = { candle: 0, laugh: 0, heart: 0, at: Date.now() };
+  let ok = false;
+  try {
+    if (typeof fs.getCountFromServer === 'function') {
+      /* 집계 질의: 문서를 다 읽지 않고 이모지별 개수만 받는다 (무료 한도 절약) */
+      const res = await Promise.all(REACT_KINDS.map(function (k) {
+        return fs.getCountFromServer(fs.query(col, fs.where('wishId', '==', id), fs.where('emoji', '==', k.key)))
+          .then(function (snap) { return snap.data().count; })
+          .catch(function (err) { console.warn('[wishbox] reaction count query failed', err && err.message); return -1; });
+      }));
+      ok = res.every(function (n) { return n >= 0; });
+      if (ok) REACT_KINDS.forEach(function (k, i) { counts[k.key] = res[i]; });
+    }
+    if (!ok) {
+      /* 집계를 못 쓰면 해당 소원의 응원 문서만 직접 세어 본다 */
+      const snap = await fs.getDocs(fs.query(col, fs.where('wishId', '==', id), fs.limit(600)));
+      snap.docs.forEach(function (d) {
+        const e = d.data().emoji;
+        if (counts[e] != null) counts[e] += 1;
+      });
+      ok = true;
+    }
+    state.reactOffline[id] = false;
+  } catch (err) {
+    console.warn('[wishbox] reactions unavailable', err && err.message);
+    state.reactOffline[id] = true;
+  } finally {
+    state.reactLoading[id] = false;
+    if (ok) state.reactCounts[id] = counts;
+    else if (!state.reactCounts[id]) state.reactCounts[id] = { candle: 0, laugh: 0, heart: 0, at: 0 };
+    if (state.modalItem && String(state.modalItem.id) === String(id)) renderReactionCounts(id);
+  }
 }
 function renderReactionCounts(id) {
-  const r = reactionOf(id);
-  const pc = $('#ksPrayCount'), lc = $('#ksLaughCount');
-  if (pc) { pc.textContent = r.p ? String(r.p) : ''; pc.hidden = !r.p; }
-  if (lc) { lc.textContent = r.l ? String(r.l) : ''; lc.hidden = !r.l; }
-  const pb = $('#ksPray'), lb = $('#ksLaugh');
-  if (pb) pb.classList.toggle('is-on', !!r.p);
-  if (lb) lb.classList.toggle('is-on', !!r.l);
+  const c = reactCountsOf(id);
+  const row = $('#ksReact');
+  if (!row) return;
+  Array.prototype.forEach.call(row.querySelectorAll('[data-kind]'), function (btn) {
+    const k = btn.getAttribute('data-kind');
+    const n = Number(c[k]) || 0;
+    const em = btn.querySelector('em');
+    if (em) { em.textContent = n ? String(n) : ''; em.hidden = !n; }
+    const on = hasReacted(id, k);
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.disabled = on;
+  });
+  row.classList.toggle('is-offline', !!state.reactOffline[id]);
 }
 function renderWishExtras(it) {
   const reply = $('#ksModalReply');
@@ -1250,19 +1332,56 @@ function renderWishExtras(it) {
   if (row) row.hidden = !!mine;
   state.modalItem = it;
   renderReactionCounts(it.id);
+  loadReactions(it.id);
 }
-function reactToWish(kind) {
+async function reactToWish(kind) {
   const it = state.modalItem;
-  if (!it) return;
-  addReaction(it.id, kind);
+  if (!it || !it.id) return;
+  if (hasReacted(it.id, kind)) return;
+  const c = state.reactCounts[it.id] || (state.reactCounts[it.id] = { candle: 0, laugh: 0, heart: 0, at: 0 });
+  c[kind] = (Number(c[kind]) || 0) + 1;   /* 낙관적 UI: 먼저 올리고 DB에 쓴다 */
+  setReacted(it.id, kind, true);
   renderReactionCounts(it.id);
   if (state.s3d) state.s3d.flashWish(it.id);
-  if (kind === 'p') {
-    audio.ritual('bell');
-    toast(T('같이 빌어 드렸어요. 이 마음은 이 기기에만 남습니다.', 'You prayed along. This stays on your device only.'));
-  } else {
-    audio.ritual('wood');
-    laughBurst();
+  const spec = REACT_KINDS.filter(function (k) { return k.key === kind; })[0] || { sound: 'bell' };
+  audio.unlock();
+  audio.ritual(spec.sound);
+  if (kind === 'laugh') laughBurst();
+  if (it.sample) {
+    toast(T('샘플 미리보기라 응원은 이 화면에서만 보여요.', 'Sample preview — this cheer only shows here.'));
+    return;
+  }
+  if (!state.db) {
+    toast(T('응원을 저장하지 못했어요. 새로고침 뒤 다시 눌러 주세요.', 'Could not save your cheer. Refresh and try again.'), true);
+    return;
+  }
+  try {
+    const fs = state.db.fs;
+    const dev = deviceId();
+    const docId = it.id + '_' + kind + '_' + dev;
+    await fs.setDoc(fs.doc(state.db.db, REACT_COLLECTION, docId), {
+      wishId: String(it.id),
+      emoji: kind,
+      deviceId: dev,
+      sanctuary: (it.sanctuary || state.sanctuary),
+      createdAt: fs.serverTimestamp()
+    });
+    toast(T('응원을 남겼어요. 이제 모두에게 함께 보여요.', 'Cheer saved — now everyone sees it.'));
+  } catch (err) {
+    const code = String((err && err.code) || '');
+    console.warn('[wishbox] reaction write failed', code, err && err.message);
+    if (code.indexOf('permission-denied') >= 0 || code.indexOf('already-exists') >= 0) {
+      /* 이 기기는 이미 이 소원에 응원을 남김 — 서버 숫자에 이미 포함돼 있으니 올린 만큼 되돌린다 */
+      c[kind] = Math.max(0, (Number(c[kind]) || 1) - 1);
+      setReacted(it.id, kind, true);
+      renderReactionCounts(it.id);
+      toast(T('이미 응원한 소원이에요.', 'You already cheered this wish.'));
+    } else {
+      c[kind] = Math.max(0, (Number(c[kind]) || 1) - 1);
+      setReacted(it.id, kind, false);
+      renderReactionCounts(it.id);
+      toast(T('응원을 저장하지 못했어요. 연결을 확인해 주세요.', 'Could not save your cheer. Check the connection.'), true);
+    }
   }
 }
 function laughBurst() {
@@ -2148,9 +2267,11 @@ function bind() {
     $('#ksModalClose').addEventListener('click', closeWish);
   }
   const pray = $('#ksPray');
-  if (pray) pray.addEventListener('click', function () { reactToWish('p'); });
+  if (pray) pray.addEventListener('click', function () { reactToWish('candle'); });
   const laugh = $('#ksLaugh');
-  if (laugh) laugh.addEventListener('click', function () { reactToWish('l'); });
+  if (laugh) laugh.addEventListener('click', function () { reactToWish('laugh'); });
+  const heart = $('#ksHeart');
+  if (heart) heart.addEventListener('click', function () { reactToWish('heart'); });
   const ritual = $('#ksRitual');
   if (ritual) ritual.addEventListener('click', function () { doRitual(state.sanctuary); });
   const spot = $('#ksSpotBtn');
