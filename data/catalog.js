@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'koong-kfashion-sanctuary',
+    cat: 'game',
+    emoji: '👗',
+    title: {
+      ko: 'K-패션 성지 소원방 — 내 옷으로 소원을 걸다',
+      en: 'K-Fashion Wish Sanctuary — dress up, hang a wish'
+    },
+    desc: {
+      ko: '한복 저고리에 레더 자켓, 트위드에 카고팬츠. K-패션 아이템 40여 가지로 아바타를 꾸미고, 절·교회·성당·소원나무 네 성지에 소원·고민·인생조언을 걸어 보세요. 다른 사람의 코디와 글이 연등·촛불·리본으로 걸려 있고, 내 코디로 1080×1350 인증샷도 저장할 수 있습니다.',
+      en: 'A hanbok jeogori with a leather jacket, tweed over cargos. Dress an avatar in 40+ K-fashion pieces and hang a wish, worry or advice at a temple, church, cathedral or wish tree. Other visitors’ outfits and words hang there as lanterns, candles and ribbons — and you can save a 1080×1350 photo card.'
+    },
+    href: 'games/koong-kfashion-sanctuary.html',
+    tag: { ko: '힐링 드레스업', en: 'Healing Dress-up' },
+    meta: [
+      { ko: '아이템 40+', en: '40+ items' },
+      { ko: '성지 4곳', en: '4 sanctuaries' },
+      { ko: '인증샷 PNG', en: 'Photo card' }
+    ],
+    date: '2026-12-03',
+    new: true
+  },
+  {
     id: 'dongsi-hoga-ep02',
     cat: 'novel',
     emoji: '📈',
