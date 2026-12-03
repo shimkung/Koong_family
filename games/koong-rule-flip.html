@@ -159,9 +159,8 @@
   /* 무대 */
   .rf-field{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
   #rfCanvas{position:absolute;inset:0;display:block;touch-action:manipulation}
-  .rf-hint{position:absolute;left:0;right:0;bottom:calc(9px + env(safe-area-inset-bottom));text-align:center;
-    font-size:.68rem;font-weight:700;letter-spacing:.02em;color:#7A7A86;pointer-events:none;z-index:3}
-  .rf-hint[hidden]{display:none}
+  /* 조작 안내는 캔버스에서 실드 바 아래 여백에 직접 그린다 —
+     예전엔 .rf-hint 를 실드 위에 겹쳐 두어, 안전영역(env)이 큰 폰에서 실드 글자와 겹쳤다. */
 
   /* 오버레이 */
   .rf-veil{position:absolute;inset:0;z-index:6;display:grid;grid-template-rows:1fr auto;gap:14px;
@@ -305,9 +304,7 @@
       </div>
 
       <div class="rf-field" id="rfField">
-        <canvas id="rfCanvas" role="img" aria-label="떨어지는 블록과 실드가 그려지는 게임 화면"></canvas>
-
-        <div class="rf-hint" id="rfHint" hidden>화면 아무 곳이나 톡 → 실드 색 전환</div>
+        <canvas id="rfCanvas" role="img" aria-label="떨어지는 블록과 실드가 그려지는 게임 화면. 화면 아무 곳이나 톡 하면 실드 색이 바뀝니다"></canvas>
 
         <div class="rf-veil" id="rfIdle">
           <div class="rf-veil__inner">
@@ -779,6 +776,8 @@
   var TAP_LOCK_MS = 120;     /* 한 번의 터치가 두 번 뒤집히지 않게 (중복 이벤트·따닥 방지) */
   var LOCK_MS = 420;         /* 게임오버 직후 재시작 잠금 */
   var FIRST_SPAWN_MS = 620;
+  var HINT_HOLD_MS = 1800;   /* 조작 안내: 시작 후 이만큼 또렷하게 */
+  var HINT_FADE_MS = 520;    /* 그다음 이만큼 페이드아웃 */
 
   function other(c) { return c === 'yellow' ? 'pink' : 'yellow'; }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
@@ -837,7 +836,7 @@
   var elScore = $('rfScore'), elCombo = $('rfCombo'), elComboVal = $('rfComboVal');
   var elStage = $('rfStage'), elRule = $('rfRule'), elRuleTag = $('rfRuleTag'), elRuleTxt = $('rfRuleTxt');
   var elStroop = $('rfStroop'), elRuleNext = $('rfRuleNext');
-  var elIdle = $('rfIdle'), elOver = $('rfOver'), elSnd = $('rfSnd'), elHint = $('rfHint');
+  var elIdle = $('rfIdle'), elOver = $('rfOver'), elSnd = $('rfSnd');
   var elIdleBest = $('rfIdleBest'), elWhy = $('rfWhy');
   var elOvScore = $('rfOvScore'), elOvBest = $('rfOvBest'), elOvCombo = $('rfOvCombo'),
       elOvStage = $('rfOvStage'), elOvNew = $('rfOvNew');
@@ -901,6 +900,7 @@
     shake: 0, flash: 0, shieldPulse: 0, lastT: 0, overAt: 0, hidAt: 0,
     stroopShown: false, newRec: false, god: false, lastFail: null,
     lastColor: null, prevColor: null, tapLockAt: -1e9, spawnPaused: false,
+    hintAt: -1e9,
     best: { score: 0, combo: 0, stage: 1 }
   };
 
@@ -1066,18 +1066,29 @@
     ctx.stroke();
 
     /* 왼쪽 끝의 모양 표식(색 구분 보조) */
+    var padL = 22, padR = 16;
+    var gs = clamp(Math.round(h * 0.25), 10, 15);
     ctx.fillStyle = 'rgba(10,10,12,.72)';
-    glyph(G.shield, cx - w / 2 + 25, top + h / 2, h * 0.19);
+    glyph(G.shield, cx - w / 2 + padL, top + h / 2, gs);
 
-    /* 지금 룰을 실드 안에 */
+    /* 지금 룰만 실드 안에 — 도형 오른쪽의 남는 폭에 맞춰 글자 크기를 자동으로 줄인다
+       (좌우로 다른 글자가 끼어들지 않으므로 어떤 폭에서도 겹칠 수 없다) */
     var label = G.rule === 'match' ? T().capMatch : T().capReverse;
+    var textLeft = cx - w / 2 + padL + gs * 1.7;
+    var textRight = cx + w / 2 - padR;
+    var availW = Math.max(40, textRight - textLeft);
     var fs = clamp(Math.round(h * 0.34), 13, 17);
     ctx.save();
-    ctx.font = '900 ' + fs + 'px ' + FONT();
-    ctx.fillStyle = 'rgba(10,10,12,.88)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, cx + 15, top + h / 2 + 1);
+    ctx.font = '900 ' + fs + 'px ' + FONT();
+    var tw = ctx.measureText(label).width;
+    if (tw > availW) {
+      fs = Math.max(11, Math.floor(fs * availW / tw));
+      ctx.font = '900 ' + fs + 'px ' + FONT();
+    }
+    ctx.fillStyle = 'rgba(10,10,12,.9)';
+    ctx.fillText(label, (textLeft + textRight) / 2, top + h / 2 + 1);
     ctx.restore();
 
     /* 룰이 바뀐 직후 실드 테두리가 한 번 크게 숨쉬듯 */
@@ -1089,6 +1100,37 @@
       ctx.stroke();
       ctx.restore();
     }
+  }
+
+  /* 실드 바 "바깥" 아래쪽의 조작 안내.
+     실드 아래 남는 46px 여백 한가운데에만 그리므로 실드 속 글자와 절대 겹치지 않고,
+     시작 1.8초 뒤부터 부드럽게 사라져 플레이 중 시야를 가리지 않는다. */
+  function hintAlpha(t) {
+    if (G.state !== 'running') return 0;
+    var el = t - G.hintAt;
+    if (el >= HINT_HOLD_MS + HINT_FADE_MS) return 0;
+    if (el <= HINT_HOLD_MS) return 1;
+    return 1 - (el - HINT_HOLD_MS) / HINT_FADE_MS;
+  }
+
+  function drawHint() {
+    var a = hintAlpha(performance.now());
+    if (a <= 0.02) return;
+    var txt = T().hint;
+    var fs = clamp(Math.round(geo.W * 0.031), 10, 12);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 ' + fs + 'px ' + FONT();
+    var tw = ctx.measureText(txt).width;
+    if (tw > geo.W - 36) {
+      fs = Math.max(9, Math.floor(fs * (geo.W - 36) / tw));
+      ctx.font = '700 ' + fs + 'px ' + FONT();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.46)';
+    ctx.fillText(txt, geo.W / 2, geo.H - 22);
+    ctx.restore();
   }
 
   function drawParts() {
@@ -1162,6 +1204,7 @@
 
     for (var i = 0; i < G.blocks.length; i++) drawBlock(G.blocks[i]);
     drawShield();
+    drawHint();
     drawParts();
 
     if (G.flash > 0.01) {
@@ -1221,7 +1264,6 @@
     if (warn) elRuleNext.textContent = G.rule === 'match' ? t.nextReverse : t.nextMatch;
     elStage.textContent = 'RULE ' + G.stage;
     elStroop.hidden = !(G.state === 'running' && G.stage >= 4);
-    elHint.textContent = t.hint;
   }
   function uiSound() {
     elSnd.textContent = Snd.muted ? '🔈' : '🔊';
@@ -1253,7 +1295,7 @@
     G.lastFail = null; G.lastColor = null; G.prevColor = null; G.tapLockAt = -1e9;
     elIdle.hidden = true;
     elOver.hidden = true;
-    elHint.hidden = false;
+    G.hintAt = performance.now();
     uiScore(false); uiCombo(); banner();
     Snd.start();
   }
@@ -1314,7 +1356,6 @@
     if (G.stage > G.best.stage) G.best.stage = G.stage;
     saveBest();
 
-    elHint.hidden = true;
     elRule.classList.remove('is-warn');
     elRuleNext.hidden = true;
     setTimeout(showOver, 320);
@@ -1554,7 +1595,7 @@
   uiSound();
   uiIdleBest();
   banner();
-  elHint.hidden = true;
+  G.hintAt = -1e9;
   requestAnimationFrame(frame);
 
   /* 검증용 훅 */
