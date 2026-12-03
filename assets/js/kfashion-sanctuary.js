@@ -611,7 +611,7 @@ function buildAvatar(parts, opts = {}) {
     <g>${faceSVG(face, sk)}</g>
     <g>${hairFront(hair, hc)}</g>`;
   const hatSVGStr = animal
-    ? `<g transform="translate(160,122) scale(1.3,1.08) translate(-160,-122)">${hatSVG(hat)}</g>`
+    ? `<g transform="translate(0,5) translate(160,122) scale(1.3,1.08) translate(-160,-122)">${hatSVG(hat)}</g>`
     : hatSVG(hat);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet"${cls} role="img" aria-label="K-fashion avatar">
