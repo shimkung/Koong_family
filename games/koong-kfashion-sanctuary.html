@@ -11,8 +11,8 @@
   gtag('js', new Date());
   gtag('config', 'G-SYVVD0L7GE');
 </script>
-<title>K-패션 성지 소원방 — 내 옷으로 소원을 걸다 | 쿵미니게임</title>
-<meta name="description" content="사람 또는 치즈냥이·백구·아기호랑이·달토끼·아기여우 같은 귀여운 동물 캐릭터를 K-패션으로 꾸미고 절·교회·성당·소원나무 네 성지에 소원을 걸어 보세요. 다른 사람이 꾸민 캐릭터와 소원글이 연등·촛불·리본으로 걸려 있고, 내 코디로 인증샷 PNG도 저장할 수 있습니다. 설치 없이 무료.">
+<title>K-패션 성지 소원방 3D — 성지에 걸어 들어가 소원을 걸다 | 쿵미니게임</title>
+<meta name="description" content="K-패션으로 3D 아바타를 꾸미고 절·교회·성당·소원나무 네 성지 안으로 직접 걸어 들어가 소원을 걸어 보세요. 반짝이는 연등·촛불·리본·염주·십자가, 마당을 산책하는 다른 방문자들, 염주를 돌리면 나오는 오늘의 한마디와 소원에 달리는 재치 있는 답글까지. 치즈냥이·백구·아기호랑이·달토끼·아기여우 동물 캐릭터와 1080×1350 인증샷도 무료.">
 <meta name="keywords" content="K패션 게임, 아바타 꾸미기, 동물 캐릭터, 고양이 캐릭터, 강아지 캐릭터, 소원 게임, 힐링 게임, 산사, 절, 교회, 성당, 소원나무, 연등, 촛불, 리본, 인증샷, 무료 웹게임, 쿵미니게임, 쿵쿵 놀이터">
 <meta name="author" content="쿵쿵 놀이터">
 <meta name="theme-color" content="#09090B">
@@ -20,8 +20,8 @@
 <link rel="canonical" href="https://beathousemusic.today/games/koong-kfashion-sanctuary.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="쿵쿵 놀이터 KOONGKOONG PLAYGROUND">
-<meta property="og:title" content="K-패션 성지 소원방 — 내 옷으로 소원을 걸다">
-<meta property="og:description" content="한복 저고리에 레더 자켓, 트위드에 카고팬츠. K-패션으로 나를 꾸미고 네 성지에 소원을 걸어 보세요. 다른 사람의 코디와 글이 연등·촛불·리본으로 걸립니다.">
+<meta property="og:title" content="K-패션 성지 소원방 3D — 성지에 걸어 들어가 소원을 걸다">
+<meta property="og:description" content="한복 저고리에 레더 자켓, 트위드에 카고팬츠. K-패션 3D 아바타로 네 성지 안에 걸어 들어가 소원을 걸어 보세요. 연등·촛불·리본·염주·십자가가 반짝이고, 다른 방문자들이 마당을 산책합니다.">
 <meta property="og:url" content="https://beathousemusic.today/games/koong-kfashion-sanctuary.html">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -302,6 +302,86 @@
   .ks-modal__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:.66rem;color:var(--ink-faint)}
   .ks-modal__craft{margin:0;font-size:.66rem;color:var(--ink-faint)}
 
+  /* ===== 3D 성지 무대 ===== */
+  .ks3d{position:absolute;inset:0;z-index:0}
+  .ks3d__canvas{display:block;width:100%;height:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:grab}
+  .ks3d__canvas:active{cursor:grabbing}
+  .ks3d__loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:.7rem;color:var(--ink-faint);background:#07070B}
+  .ks3d__loading i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.16);border-top-color:var(--ks-a);animation:ksSpin .8s linear infinite}
+  .ks-stage.is-3d .ks3d__loading{display:none}
+  .ks-stage.is-3d-failed .ks3d{display:none}
+  .ks-stage.is-3d .ks-stage__art{display:none}
+  .ks-stage.is-3d .ks-objs{display:none}
+  .ks-stage.is-3d #ksModel{display:none}
+  .ks-stage.is-3d .ks-stage__spot{display:none}
+  .ks-stage.is-3d .ks-stage__vignette{background:radial-gradient(118% 92% at 50% 44%,transparent 54%,rgba(4,4,7,.34) 82%,rgba(4,4,7,.6) 100%),linear-gradient(180deg,rgba(4,4,7,.34),transparent 16%,transparent 70%,rgba(4,4,7,.5))}
+  .ks-stage.is-3d .ks-stage__grain{opacity:.06}
+  .ks-stage.is-3d .ks-stage__label{top:10px;bottom:auto;left:10px;max-width:calc(100% - 112px);background:rgba(9,9,12,.5)}
+
+  .ks-count-chip{position:absolute;left:10px;top:74px;z-index:7;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(9,9,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.6rem;color:var(--ks-a2);pointer-events:none}
+  .ks-count-chip[hidden]{display:none}
+  .ks-count-chip b{font-family:var(--font-latin);font-size:.72rem;color:#fff;letter-spacing:.04em}
+
+  .ks-stick{position:absolute;left:12px;bottom:12px;z-index:8;width:102px;height:102px;border-radius:50%;background:rgba(9,9,12,.4);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);touch-action:none;display:none}
+  .ks-stage.is-3d.is-touch .ks-stick{display:block}
+  .ks-stick__ring{position:absolute;inset:13px;border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+  .ks-stick__nub{position:absolute;left:50%;top:50%;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),var(--ks-a));opacity:.62;transform:translate(-50%,-50%);box-shadow:0 6px 16px rgba(0,0,0,.55);transition:transform .08s linear}
+  .ks-stick__hint{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-family:var(--font-latin);font-size:.46rem;letter-spacing:.2em;color:rgba(255,255,255,.5)}
+
+  .ks-acts{position:absolute;right:10px;bottom:10px;z-index:8;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100% - 124px)}
+  .ks-act{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(9,9,12,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.74rem;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 10px 24px -18px #000;transition:transform .12s ease,box-shadow .2s ease}
+  .ks-act:active{transform:scale(.97)}
+  .ks-act--primary{background:var(--ks-a);border-color:var(--ks-a);color:#0A0A0C}
+  .ks-act--primary.is-near{animation:ksNear 1.8s ease-in-out infinite}
+  @keyframes ksNear{0%,100%{box-shadow:0 0 0 2px var(--ks-a-soft),0 0 14px rgba(240,192,112,.28)}50%{box-shadow:0 0 0 4px var(--ks-a-soft),0 0 28px rgba(240,192,112,.55)}}
+
+  .ks-oracle{position:absolute;left:10px;right:10px;bottom:96px;z-index:9;padding:10px 13px;border-radius:14px;border:1px solid var(--ks-a-line);background:linear-gradient(180deg,rgba(12,12,16,.95),rgba(9,9,12,.88));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 44px -30px #000;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+  .ks-oracle.is-on{opacity:1;transform:translateY(0)}
+  .ks-oracle[hidden]{display:block}
+  .ks-oracle__k{display:block;font-family:var(--font-latin);font-size:.54rem;letter-spacing:.18em;color:var(--ks-a)}
+  .ks-oracle p{margin:4px 0 0;font-size:.78rem;line-height:1.5;color:#fff;font-weight:700;word-break:keep-all}
+  .ks-oracle__n{display:block;margin-top:5px;font-size:.58rem;color:var(--ink-faint);font-family:var(--font-latin);letter-spacing:.06em}
+  .ks-oracle.is-rare{border-color:rgba(226,255,0,.55);box-shadow:0 0 34px -12px rgba(226,255,0,.4)}
+
+  .ks-hint{position:absolute;left:50%;bottom:98px;transform:translateX(-50%);z-index:6;display:none;max-width:min(240px,74%);margin:0;padding:5px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(6,6,9,.66);font-size:.6rem;line-height:1.45;color:rgba(255,255,255,.84);text-align:center;pointer-events:none;transition:opacity .8s ease}
+  .ks-stage.is-3d .ks-hint{display:block}
+  .ks-hint.is-off{opacity:0}
+
+  .ks-bubble{position:absolute;left:0;top:0;z-index:6;max-width:148px;padding:5px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(8,8,12,.84);color:#fff;font-size:.6rem;line-height:1.4;font-weight:700;pointer-events:none;opacity:0;transition:opacity .45s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;will-change:transform}
+  .ks-bubble::after{content:'';position:absolute;left:50%;bottom:-4px;width:7px;height:7px;background:inherit;border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);transform:translateX(-50%) rotate(45deg)}
+
+  /* 소원 모달 — 성지의 재치 답글 · 반응 */
+  .ks-modal__reply{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ks-a-line);background:var(--ks-a-soft);font-size:.84rem;line-height:1.55;color:var(--ks-a2);font-weight:700;word-break:keep-all}
+  .ks-react{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .ks-react[hidden]{display:none}
+  .ks-react__btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(255,255,255,.03);color:#fff;font-size:.76rem;font-weight:800;transition:transform .12s ease,background .15s ease}
+  .ks-react__btn:active{transform:scale(.97)}
+  .ks-react__btn.is-on{background:var(--ks-a-soft);border-color:var(--ks-a)}
+  .ks-react__btn em{font-style:normal;padding:1px 6px;border-radius:999px;background:var(--ks-a);color:#0A0A0C;font-size:.6rem;font-weight:900}
+  .ks-react__btn em[hidden]{display:none}
+  .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
+  .ks-react__note{margin:6px 0 0;font-size:.58rem;line-height:1.5;color:var(--ink-faint)}
+  .ks-lol{position:absolute;bottom:24%;font-size:1.35rem;pointer-events:none;animation:ksLol 1.5s ease-out forwards;z-index:2}
+  @keyframes ksLol{0%{opacity:0;transform:translateY(12px) scale(.7)}22%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(10deg)}}
+  .ks-modal__panel.is-lol{animation:ksLolShake .42s ease}
+  @keyframes ksLolShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+
+  /* 무대에서 바로 소원 걸기 */
+  .ks-quick__sub{margin:4px 0 12px;font-size:.76rem;line-height:1.5;color:var(--ink-faint)}
+
+  @media (max-width:760px){
+    .ks-stage.is-3d .ks-stage__label{max-width:calc(100% - 104px);padding:5px 8px}
+    .ks-stage.is-3d .ks-stage__label span{font-size:.5rem}
+    .ks-stage.is-3d .ks-stage__label strong{font-size:.78rem}
+    .ks-stage.is-3d .ks-stage__label em{font-size:.56rem}
+    .ks-count-chip{top:72px;font-size:.54rem;padding:2px 8px}
+    .ks-act{font-size:.68rem;min-height:34px;padding:0 10px}
+    .ks-acts{gap:5px;max-width:calc(100% - 118px)}
+    .ks-oracle{bottom:124px;padding:8px 11px}
+    .ks-oracle p{font-size:.72rem}
+    .ks-bubble{font-size:.56rem;max-width:126px;padding:4px 7px}
+  }
+
   /* 하단 설명 */
   .ks-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:26px 0 0}
   .ks-legend div{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.022)}
@@ -407,17 +487,17 @@
     <span class="lang-en">K-FASHION WISH<br><em>SANCTUARY</em></span>
   </h1>
   <p class="ks-hero__lede lang-ko">
-    한복 저고리에 레더 자켓, 트위드에 카고팬츠. <b>K-패션으로 나를 꾸미고</b>, 절·교회·성당·소원나무 <b>네 성지에 소원을 걸어 보세요.</b>
-    다른 사람이 꾸민 캐릭터와 글이 연등·촛불·리본으로 걸려 있습니다.
+    한복 저고리에 레더 자켓, 트위드에 카고팬츠. <b>K-패션으로 나를 꾸미고</b>, 절·교회·성당·소원나무 <b>네 성지 안으로 직접 걸어 들어가</b> 소원을 걸어 보세요.
+    연등과 촛불, 리본과 염주가 반짝이고, 다른 사람 캐릭터들이 마당을 산책합니다. 마음이 가는 성지에서 오늘의 한마디도 받아 보세요.
   </p>
   <p class="ks-hero__lede lang-en">
-    A hanbok jeogori with a leather jacket, tweed over cargo pants. <b>Dress yourself in K-fashion</b> and hang a wish at one of <b>four sanctuaries</b> — a mountain temple, a church, a cathedral, a wish tree.
-    Other visitors’ avatars and words hang there as lanterns, candles and ribbons.
+    A hanbok jeogori with a leather jacket, tweed over cargo pants. <b>Dress yourself in K-fashion</b> and <b>walk inside</b> a mountain temple, a church, a cathedral or a wish-tree garden to leave a wish.
+    Lanterns, candles, ribbons and prayer beads glow; other visitors wander the yard. Ask the sanctuary for a word for today.
   </p>
   <ul class="ks-badges">
     <li><b>40+</b><span data-ko="패션 아이템" data-en="fashion items">패션 아이템</span></li>
     <li><b>5</b><span data-ko="동물 캐릭터" data-en="animal characters">동물 캐릭터</span></li>
-    <li><b>4</b><span data-ko="성지" data-en="sanctuaries">성지</span></li>
+    <li><b>3D</b><span data-ko="걸어 들어가는 성지" data-en="walk-in sanctuaries">걸어 들어가는 성지</span></li>
     <li><b>1080×1350</b><span data-ko="인증샷" data-en="photo card">인증샷</span></li>
     <li><b>0원</b><span data-ko="설치·결제 없음" data-en="no install, free">설치·결제 없음</span></li>
   </ul>
@@ -703,6 +783,7 @@
           </svg>
 
         </div>
+        <div class="ks3d" id="ks3d" aria-hidden="true"><div class="ks3d__loading" id="ks3dLoading"><i aria-hidden="true"></i><span>성지로 들어가는 중…</span></div></div>
         <div class="ks-stage__spot" style="position:absolute;left:50%;bottom:0;width:84%;height:74%;transform:translateX(-50%);background:radial-gradient(50% 56% at 50% 68%,rgba(255,244,220,.16),transparent 72%);z-index:2;pointer-events:none"></div>
         <div class="ks-stage__vignette"></div>
         <div class="ks-stage__grain"></div>
@@ -724,12 +805,40 @@
           <button class="ks-round" id="ksRefresh" type="button" aria-label="다른 사람 소원 새로고침" data-ko-aria="다른 사람 소원 새로고침" data-en-aria="Refresh wishes" title="새로고침">⟳</button>
         </div>
 
+        <span class="ks-count-chip" id="ksRitualCount" hidden><b>0</b> <span data-ko="오늘 마음 밝힘" data-en="lit today">오늘 마음 밝힘</span></span>
+
+        <div class="ks-stick" id="ksStick" aria-hidden="true">
+          <span class="ks-stick__ring" aria-hidden="true"></span>
+          <span class="ks-stick__nub" id="ksStickNub" aria-hidden="true"></span>
+          <span class="ks-stick__hint" aria-hidden="true">MOVE</span>
+        </div>
+
+        <div class="ks-acts">
+          <button class="ks-act" id="ksRitual" type="button" aria-label="성지 의식">
+            <span aria-hidden="true" id="ksRitualIcon">📿</span><span id="ksRitualLabel">염주 돌리기</span>
+          </button>
+          <button class="ks-act ks-act--primary" id="ksSpotBtn" type="button" aria-label="지금 자리에 소원 걸기">
+            <span aria-hidden="true">🕯️</span><span data-ko="지금 자리에 소원 걸기" data-en="Leave a wish here">지금 자리에 소원 걸기</span>
+          </button>
+        </div>
+
+        <div class="ks-oracle" id="ksOracle" hidden role="status" aria-live="polite">
+          <span class="ks-oracle__k" data-ko="오늘의 성지 한마디" data-en="A word from the sanctuary">오늘의 성지 한마디</span>
+          <p id="ksOracleMsg"></p>
+          <span class="ks-oracle__n" id="ksOracleCount"></span>
+        </div>
+
+        <p class="ks-hint" id="ksHint">
+          <span data-ko="바닥을 눌러 걷고, 끌어서 시점을 돌려요 · WASD/방향키" data-en="Tap the ground to walk · drag to look · WASD or arrows">바닥을 눌러 걷고, 끌어서 시점을 돌려요 · WASD/방향키</span>
+        </p>
+
         <div class="ks-toast" id="ksToast" role="status" aria-live="polite"></div>
       </div>
 
       <div class="ks-legend" style="margin-top:12px">
-        <div><strong data-ko="연등 · 촛불 · 리본" data-en="Lanterns, candles, ribbons">연등 · 촛불 · 리본</strong><span data-ko="성지 위에 걸린 아이템을 누르면 그 사람의 코디와 글이 열립니다." data-en="Tap an item hanging in the scene to open that person’s outfit and words.">성지 위에 걸린 아이템을 누르면 그 사람의 코디와 글이 열립니다.</span></div>
-        <div><strong data-ko="내 코디는 무대 위에서" data-en="Your outfit, on stage">내 코디는 무대 위에서</strong><span data-ko="아래 옷장에서 아이템을 고르면 무대 속 캐릭터가 바로 바뀝니다." data-en="Pick items in the wardrobe below and the model on stage changes at once.">아래 옷장에서 아이템을 고르면 무대 속 캐릭터가 바로 바뀝니다.</span></div>
+        <div><strong data-ko="바닥을 눌러 걸어가기" data-en="Tap to walk">바닥을 눌러 걸어가기</strong><span data-ko="바닥을 누르면 그곳으로 걸어가고, 끌면 시점이 돌아갑니다. 모바일은 조이스틱, PC는 WASD·방향키도 됩니다." data-en="Tap the ground to walk there, drag to turn the view. Joystick on mobile, WASD or arrows on desktop.">바닥을 누르면 그곳으로 걸어가고, 끌면 시점이 돌아갑니다. 모바일은 조이스틱, PC는 WASD·방향키도 됩니다.</span></div>
+        <div><strong data-ko="사람과 소원을 눌러 보기" data-en="Tap a person or a wish">사람과 소원을 눌러 보기</strong><span data-ko="걸어 다니는 캐릭터·연등·촛불·리본을 누르면 그 사람의 코디와 소원, 성지의 재치 있는 답글이 열립니다." data-en="Tap a wandering character, lantern, candle or ribbon to see that person’s outfit, wish and a witty reply from the sanctuary.">걸어 다니는 캐릭터·연등·촛불·리본을 누르면 그 사람의 코디와 소원, 성지의 재치 있는 답글이 열립니다.</span></div>
+        <div><strong data-ko="내 코디는 무대 위에서" data-en="Your outfit, on stage">내 코디는 무대 위에서</strong><span data-ko="아래 옷장에서 아이템을 고르면 3D 캐릭터가 바로 갈아입습니다." data-en="Pick items in the wardrobe below and your 3D character changes at once.">아래 옷장에서 아이템을 고르면 3D 캐릭터가 바로 갈아입습니다.</span></div>
       </div>
     </div>
 
@@ -836,7 +945,7 @@
   <div class="ks-legend">
     <div>
       <strong data-ko="네 성지, 네 가지 소원" data-en="Four sanctuaries, four wishes">네 성지, 네 가지 소원</strong>
-      <span data-ko="산사는 연등, 교회는 기도 촛불, 성당은 봉헌초, 소원나무는 소원 리본. 성지를 바꾸면 배경·사운드·소원 오브젝트가 함께 바뀝니다." data-en="A lantern at the temple, a prayer candle at the church, an offering candle at the cathedral, a ribbon at the tree. The scene, sound and wish object all change with it.">산사는 연등, 교회는 기도 촛불, 성당은 봉헌초, 소원나무는 소원 리본. 성지를 바꾸면 배경·사운드·소원 오브젝트가 함께 바뀝니다.</span>
+      <span data-ko="산사는 연등과 염주, 교회는 기도 촛불과 십자가, 성당은 봉헌초와 장미창, 소원나무는 소원 리본. 성지를 바꾸면 3D 공간·사운드·소원 오브젝트가 함께 바뀝니다." data-en="Lanterns and prayer beads at the temple, candles and a cross at the church, offering candles and a rose window at the cathedral, ribbons at the tree. The 3D space, sound and wish objects all change with it.">산사는 연등과 염주, 교회는 기도 촛불과 십자가, 성당은 봉헌초와 장미창, 소원나무는 소원 리본. 성지를 바꾸면 3D 공간·사운드·소원 오브젝트가 함께 바뀝니다.</span>
     </div>
     <div>
       <strong data-ko="다른 사람의 코디가 그대로" data-en="Their outfit, exactly as made">다른 사람의 코디가 그대로</strong>
@@ -1080,10 +1189,56 @@
     <h3 class="ks-modal__name" id="ksModalName"></h3>
     <div class="ks-modal__meta" id="ksModalMeta"></div>
     <p class="ks-modal__msg" id="ksModalMsg"></p>
+    <p class="ks-modal__reply" id="ksModalReply" aria-live="polite"></p>
+    <div class="ks-react" id="ksReact">
+      <button class="ks-react__btn" id="ksPray" type="button">
+        <span aria-hidden="true">🕯️</span><span data-ko="나도 같이 빌어주기" data-en="I’ll pray along">나도 같이 빌어주기</span><em id="ksPrayCount" hidden></em>
+      </button>
+      <button class="ks-react__btn ks-react__btn--lol" id="ksLaugh" type="button">
+        <span aria-hidden="true">🤣</span><span data-ko="빵 터짐" data-en="Cracked me up">빵 터짐</span><em id="ksLaughCount" hidden></em>
+      </button>
+    </div>
+    <p class="ks-react__note" data-ko="이 반응은 서버에 저장되지 않고 이 기기에만 남아요." data-en="These reactions stay on your device — nothing is sent to the server.">이 반응은 서버에 저장되지 않고 이 기기에만 남아요.</p>
     <div class="ks-modal__foot">
       <span id="ksModalStamp"></span>
       <span>beathousemusic.today</span>
     </div>
+  </div>
+</div>
+
+<div class="ks-modal" id="ksQuick" hidden>
+  <div class="ks-modal__panel ks-quick" role="dialog" aria-modal="true" aria-labelledby="ksQuickTitle">
+    <button class="ks-modal__close" id="ksQuickClose" type="button" aria-label="닫기" data-ko-aria="닫기" data-en-aria="Close">✕</button>
+    <span class="ks-panel__num" data-ko="지금 이 자리에서" data-en="RIGHT HERE, RIGHT NOW">지금 이 자리에서</span>
+    <h3 class="ks-modal__name" id="ksQuickTitle" data-ko="지금 자리에 소원 걸기" data-en="Leave a wish right here">지금 자리에 소원 걸기</h3>
+    <p class="ks-quick__sub" id="ksQuickSub">산사의 연등에 내 소원을 걸어 보세요.</p>
+    <form class="ks-form" id="ksQuickForm" novalidate>
+      <div class="ks-field">
+        <label for="ksQuickNick"><span data-ko="닉네임" data-en="Nickname">닉네임</span><span id="ksQuickNickCount">0 / 20</span></label>
+        <input class="ks-input" id="ksQuickNick" name="nickname" type="text" maxlength="20" autocomplete="off" placeholder="익명의 순례자" data-ko-placeholder="익명의 순례자" data-en-placeholder="Anonymous pilgrim">
+      </div>
+      <div class="ks-field">
+        <label for="ksQuickMsg"><span data-ko="소원 · 고민 · 인생조언" data-en="Wish, worry or advice">소원 · 고민 · 인생조언</span><span id="ksQuickMsgCount">0 / 240</span></label>
+        <textarea class="ks-textarea" id="ksQuickMsg" name="message" maxlength="240" rows="3" placeholder="연등에 걸어 두고 싶은 마음을 적어 보세요." data-ko-placeholder="연등에 걸어 두고 싶은 마음을 적어 보세요." data-en-placeholder="Write what you want to leave hanging here."></textarea>
+      </div>
+      <div class="ks-field">
+        <label><span data-ko="글의 성격" data-en="Kind of note">글의 성격</span></label>
+        <div class="ks-tags" role="group" id="ksQuickTags" aria-label="글의 성격" data-ko-aria="글의 성격" data-en-aria="Kind of note">
+          <button class="ks-tag" type="button" data-tag="wish" aria-pressed="true">🌱 <span data-ko="소원" data-en="Wish">소원</span></button>
+          <button class="ks-tag" type="button" data-tag="worry" aria-pressed="false">🌧️ <span data-ko="고민" data-en="Worry">고민</span></button>
+          <button class="ks-tag" type="button" data-tag="advice" aria-pressed="false">🕊️ <span data-ko="인생조언" data-en="Advice">인생조언</span></button>
+        </div>
+      </div>
+      <button class="ks-post" id="ksQuickPost" type="submit">
+        <span id="ksQuickPostLabel">🏮 소원 걸기</span>
+        <small id="ksQuickHint">닉네임을 적어 주세요</small>
+      </button>
+      <p class="ks-form__foot">
+        <span aria-hidden="true">🔒</span>
+        <span><b data-ko="닉네임·글·코디는 공개 저장됩니다." data-en="Nickname, words and outfit are public.">닉네임·글·코디는 공개 저장됩니다.</b>
+        <span data-ko="실명·연락처는 적지 마세요. 한 번 건 글은 수정·삭제할 수 없습니다." data-en="No real names or contact details. A posted wish cannot be edited or deleted.">실명·연락처는 적지 마세요. 한 번 건 글은 수정·삭제할 수 없습니다.</span></span>
+      </p>
+    </form>
   </div>
 </div>
 </main>
@@ -1138,6 +1293,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204a"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204b"></script>
 </body>
 </html>

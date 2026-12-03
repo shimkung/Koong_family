@@ -20,15 +20,15 @@ window.KOONG_CATALOG = [
       en: 'K-Fashion Wish Sanctuary — dress up, hang a wish'
     },
     desc: {
-      ko: '한복 저고리에 레더 자켓, 트위드에 카고팬츠. K-패션 아이템 40여 가지로 아바타를 꾸미고, 절·교회·성당·소원나무 네 성지에 소원·고민·인생조언을 걸어 보세요. 사람 캐릭터 말고 치즈냥이·백구·아기호랑이·달토끼·아기여우 다섯 동물 캐릭터도 같은 옷장으로 꾸밀 수 있고, 다른 사람의 코디와 글이 연등·촛불·리본으로 걸려 있으며, 내 코디로 1080×1350 인증샷도 저장할 수 있습니다.',
-      en: 'A hanbok jeogori with a leather jacket, tweed over cargos. Dress an avatar in 40+ K-fashion pieces and hang a wish, worry or advice at a temple, church, cathedral or wish tree. Five animal characters — a cheese cat, a white puppy, a baby tiger, a moon rabbit and a baby fox — wear the same wardrobe. Other visitors’ outfits and words hang there as lanterns, candles and ribbons, and you can save a 1080×1350 photo card.'
+      ko: '한복 저고리에 레더 자켓, 트위드에 카고팬츠. K-패션 아이템 40여 가지로 3D 아바타를 꾸미고, 절·교회·성당·소원나무 네 성지 안으로 직접 걸어 들어가 소원을 걸어 보세요. 바닥을 누르면 걸어가고 조이스틱·WASD로도 다닙니다. 연등·촛불·리본·염주·십자가가 반짝이고 다른 사람 캐릭터들이 마당을 산책하며, 염주를 돌리면 오늘의 한마디가, 소원을 열면 성지의 재치 있는 답글이 나옵니다. 사람 말고 치즈냥이·백구·아기호랑이·달토끼·아기여우 다섯 동물 캐릭터도 같은 옷장으로 꾸미고, 1080×1350 인증샷도 저장할 수 있습니다.',
+      en: 'A hanbok jeogori with a leather jacket, tweed over cargos. Dress a 3D avatar in 40+ K-fashion pieces and walk inside a temple, church, cathedral or wish-tree garden to leave a wish — tap the ground to walk, use the joystick or WASD. Lanterns, candles, ribbons, prayer beads and crosses glow while other visitors wander the yard; turn the beads for a word for today, or open a wish for a witty reply from the sanctuary. Five animal characters share the same wardrobe, and you can save a 1080×1350 photo card.'
     },
     href: 'games/koong-kfashion-sanctuary.html',
-    tag: { ko: '힐링 드레스업', en: 'Healing Dress-up' },
+    tag: { ko: '힐링 드레스업 · 3D', en: 'Healing Dress-up · 3D' },
     meta: [
       { ko: '아이템 40+', en: '40+ items' },
       { ko: '동물 캐릭터 5', en: '5 animals' },
-      { ko: '성지 4곳', en: '4 sanctuaries' },
+      { ko: '3D 걸어 들어가기', en: '3D walk-in' },
       { ko: '인증샷 PNG', en: 'Photo card' }
     ],
     date: '2026-12-03',

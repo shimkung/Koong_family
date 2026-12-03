@@ -24,6 +24,92 @@ const COOLDOWN_MS = 10000;
 const MAX_NICK = 20;
 const MAX_MSG = 240;
 
+/* ---------- 성지 의식(리추얼) · 오늘의 한마디 ---------- */
+const RITUAL = {
+  temple: { icon: '📿', ko: '염주 돌리기', en: 'Turn the beads', sound: 'wood' },
+  church: { icon: '🕯️', ko: '촛불 밝히기', en: 'Light a candle', sound: 'bell' },
+  cathedral: { icon: '🕯️', ko: '봉헌초 밝히기', en: 'Offer a candle', sound: 'bell' },
+  tree: { icon: '🌳', ko: '나무 만지기', en: 'Touch the tree', sound: 'wind' }
+};
+
+const ORACLE = {
+  temple: [
+    { ko: '목탁 소리가 한 번 울렸습니다. 오늘은 미뤄 둔 연락 하나가 반가운 소식으로 돌아옵니다.', en: 'One wooden knock. A message you have been putting off comes back as good news.' },
+    { ko: '연등 하나가 바람에 기울었어요. 애쓴 만큼은 아니어도, 충분히 잘하고 있습니다.', en: 'A lantern tilted in the wind. Maybe not as much as you tried — but you are doing well enough.' },
+    { ko: '절 마당의 돌 하나가 당신 편입니다. 오늘은 작은 거절 하나가 큰 시간을 벌어 줍니다.', en: 'One stone in the yard is on your side. Today a small no buys you a lot of time.' },
+    { ko: '스님이 아니라 바람이 대답했습니다 — “그 일, 생각보다 잘 풀린다.”', en: 'It was the wind, not the monk, who answered — “that thing works out better than you think.”' },
+    { ko: '오늘의 행운: 평소 안 가던 길로 한 번 돌아가 보세요. 초록불이 기다립니다.', en: 'Today’s luck: take the road you never take. The lights are green for you.' },
+    { ko: '마음이 무거우면 연등에 잠깐 맡겨 두세요. 내일 아침에 찾으러 오면 됩니다.', en: 'If your heart is heavy, leave it with a lantern. Pick it up tomorrow morning.' },
+    { ko: '염주알 하나가 손끝에 걸렸습니다. 오래 붙잡고 있던 걱정 하나도 오늘은 놓아도 됩니다.', en: 'A bead caught on your fingertip. Today you may put down one worry you have held too long.' },
+    { ko: '적게 바라면 크게 온다고 했습니다. 오늘은 딱 하나만 바라보세요.', en: 'They say little wishes arrive large. Look at just one thing today.' }
+  ],
+  church: [
+    { ko: '촛불 하나가 흔들리지 않고 타오릅니다. 기다리던 답이 조용히 가까워지고 있어요.', en: 'One candle burns without wavering. The answer you wait for is quietly getting closer.' },
+    { ko: '오늘은 용서보다 이해를 먼저 해 보세요. 마음이 조금 가벼워집니다.', en: 'Try understanding before forgiving today. Your heart gets a little lighter.' },
+    { ko: '기도는 짧아도 됩니다. “그냥 잘 지내고 싶어요” 한 줄이면 충분합니다.', en: 'A short prayer is enough. One line — “I just want to be okay” — will do.' },
+    { ko: '스테인드글라스로 빛이 내려앉았습니다. 오늘 당신을 웃게 할 사람이 한 명쯤 나타납니다.', en: 'Light settled through the stained glass. Someone will make you smile today.' },
+    { ko: '지친 하루였죠. 오늘은 일찍 자는 것이 가장 좋은 기도입니다.', en: 'It was a tired day. Tonight, sleeping early is the best prayer.' },
+    { ko: '마음속에 있던 이름 하나가 오늘따라 반짝입니다. 안부를 전해 보세요.', en: 'A name in your heart is glowing today. Say hello to them.' },
+    { ko: '작은 친절 하나가 돌아옵니다. 엘리베이터 버튼을 눌러 주는 것만으로도요.', en: 'A small kindness comes back — even holding an elevator button.' },
+    { ko: '오늘의 행운: 따뜻한 것 한 잔. 누군가와 나눠 마시면 두 배.', en: 'Today’s luck: one warm drink. Share it and it doubles.' }
+  ],
+  cathedral: [
+    { ko: '장미창이 오늘따라 짙게 빛납니다. 오래 미뤄 둔 결정 하나, 이번 주에 해도 좋습니다.', en: 'The rose window glows deeper today. One delayed decision can be made this week.' },
+    { ko: '봉헌초 하나가 더 밝아졌습니다. 당신의 조용한 마음을 누군가 알아봤습니다.', en: 'One offering candle grew brighter. Someone noticed your quiet heart.' },
+    { ko: '사랑은 서두르지 않습니다. 오늘은 기다리는 대신 먼저 안부를 건네 보세요.', en: 'Love does not hurry. Instead of waiting today, say hello first.' },
+    { ko: '오늘의 행운: 오래된 사진 한 장을 꺼내 보세요. 잊고 있던 용기가 함께 나옵니다.', en: 'Today’s luck: take out an old photo. The courage you forgot comes with it.' },
+    { ko: '완벽하지 않아도 됩니다. 성당도 다 짓는 데 100년이 걸렸습니다.', en: 'You need not be perfect. Cathedrals took a hundred years too.' },
+    { ko: '지금의 마음은 틀리지 않았습니다. 다만 조금 천천히 말해 보세요.', en: 'Your heart is not wrong. Just say it a little slower.' },
+    { ko: '기다림에도 끝이 있습니다. 오늘 밤, 답장이 아니라 안도가 옵니다.', en: 'Waiting ends too. Tonight brings relief, if not a reply.' },
+    { ko: '오늘은 누군가에게 먼저 사과하면 마음이 두 배로 가벼워집니다.', en: 'Apologise first to someone today and your heart gets twice as light.' }
+  ],
+  tree: [
+    { ko: '나뭇가지가 흔들렸습니다. 오늘은 바람이 당신 편입니다.', en: 'A branch moved. Today the wind is on your side.' },
+    { ko: '꽃잎 하나가 어깨에 내려앉았습니다. 작은 행운이 시작되는 신호예요.', en: 'A petal landed on your shoulder. A small run of luck begins.' },
+    { ko: '리본 하나가 풀리지 않고 잘 묶여 있습니다. 그 마음, 이제 지켜져도 됩니다.', en: 'One ribbon is tied tight. That heart of yours can be safe now.' },
+    { ko: '오늘의 행운: 평소보다 10분 일찍 나가 보세요. 좋은 일이 그 사이에 있습니다.', en: 'Today’s luck: leave ten minutes early. Something good lives in that gap.' },
+    { ko: '심은 대로 자랍니다. 오늘 심은 친절 하나가 다음 달에 그늘을 만들어 줍니다.', en: 'Things grow as they are planted. One kindness today makes shade next month.' },
+    { ko: '키가 크는 건 조용합니다. 당신도 지금 조용히 자라고 있습니다.', en: 'Growing is quiet. You are growing quietly right now.' },
+    { ko: '누군가의 소원이 당신의 소원과 닮았습니다. 오늘 한 사람이 당신을 생각합니다.', en: 'Someone’s wish looks like yours. Someone is thinking of you today.' },
+    { ko: '가지에 걸린 리본이 바람에 한 번 크게 흔들렸어요. 소식이 옵니다.', en: 'A ribbon swung hard in the wind. News is coming.' }
+  ]
+};
+const ORACLE_RARE = {
+  temple: { ko: '🌟 특별한 한마디 — 오늘, 당신이 먼저 건넨 인사 하나가 누군가의 하루를 바꿉니다.', en: '🌟 A special word — one hello you give first today changes someone’s whole day.' },
+  church: { ko: '🌟 특별한 한마디 — 오늘 기도한 그 일, 하늘도 잠깐 숙여서 듣고 갔습니다.', en: '🌟 A special word — heaven leaned in to listen to that prayer today.' },
+  cathedral: { ko: '🌟 특별한 한마디 — 오늘 당신이 밝힌 초 하나가 누군가의 어두운 밤에 닿았습니다.', en: '🌟 A special word — one candle you lit today reached someone’s dark night.' },
+  tree: { ko: '🌟 특별한 한마디 — 오늘 당신이 만진 나무에, 누군가의 소원이 먼저 걸려 있었습니다.', en: '🌟 A special word — someone’s wish was already hanging on the tree you touched.' }
+};
+
+/* 소원 모달의 재치 있는 성지 답글 */
+const REPLY_RULES = [
+  { re: /카드|카드값|통장|월급|돈|적금|가계부|이자/, temple: '🙏 접수 완료 · 현재 하늘 회계팀 검토 중 (대기열 108명)', church: '🕯️ 카드값 소원은 하늘도 잠시 고민 중… 초 하나 더 밝혀 드릴까요?', cathedral: '💜 봉헌초 한 자루로는 부족한 금액이라, 우선 마음을 접수했습니다', tree: '🍃 통장 소원은 잎사귀에 적어 매달았습니다. 다음 달에 열매로…' },
+  { re: /야근|회사|퇴근|상사|회의|출근/, temple: '🙏 “야근 없는 세상” 안건, 상임위원회 만장일치 찬성', church: '🕯️ 퇴근 소원은 오늘의 기도 순위 1위입니다', cathedral: '💜 성당도 100년 걸렸습니다. 야근은 조금 빨리 끝나길', tree: '🌳 야근 없는 세상은 아직 묘목 단계입니다. 물을 주세요' },
+  { re: /다이어트|살|몸무게|체중|헬스|운동/, temple: '📿 다이어트 소원은 매일 접수됩니다. 오늘도 접수되었습니다 (어제 것과 동일)', church: '🕯️ 오늘의 처방: 물 한 잔, 그리고 일찍 자기', cathedral: '💜 봉헌초는 살이 찌지 않습니다. 부럽습니다', tree: '🍃 나무도 겨울엔 잎을 다 떨어뜨립니다. 쉬어도 됩니다' },
+  { re: /고양이|냥이|츄르|강아지|멍멍|반려|토끼|여우/, temple: '🐱 츄르 소원은 우선 심사 대상입니다. 냥이 표결: 찬성 4, 반대 0(간식)', church: '🐶 반려동물 소원은 촛불 옆 가장 따뜻한 자리에 놓았습니다', cathedral: '💜 성당에도 고양이가 삽니다. 아마 이미 허락받았을 거예요', tree: '🌳 나무에 올라간 냥이는 오늘도 내려올 생각이 없습니다' },
+  { re: /지각|신호등|버스|지하철|택시|늦잠|늦었|늦을|늦으면|택시비/, temple: '🚦 신호등 담당 천사가 오늘따라 성실합니다. 초록불 예약 완료', church: '🕯️ 늦지 않게 하늘도 시계를 맞췄습니다. 5분만 더 여유를', cathedral: '💜 종소리는 정각에 울립니다. 당신은 3분 일찍 도착합니다', tree: '🌿 10분 일찍 나가면 좋은 일이 그 사이에 있습니다' },
+  { re: /시험|합격|면접|결과|심사|당첨|응모/, temple: '📜 채점표는 아직 봉투 안에 있습니다. 하지만 답이 예쁘게 채워지고 있어요', church: '🕯️ 기다리는 마음이 제일 어렵죠. 촛불이 대신 기다려 드립니다', cathedral: '💜 장미창이 오늘따라 밝습니다. 좋은 신호입니다', tree: '🌸 꽃이 피는 데 시간이 걸립니다. 곧 필 차례입니다' },
+  { re: /사랑|연애|고백|전남친|전여친|썸|결혼|이별/, temple: '💌 사랑 소원은 접수만 하고, 답은 상대방에게 직접 배달됩니다', church: '🕯️ 오늘은 기다리는 대신 먼저 안부를 건네 보세요', cathedral: '💜 봉헌초 두 자루를 나란히 놓았습니다. 혼자 타지 않게요', tree: '🎗️ 리본 두 개를 같은 가지에 묶어 두었습니다' },
+  { re: /가족|엄마|아빠|아이|딸|아들|부모|할머니|할아버지/, temple: '🏡 가족 소원은 가장 따뜻한 서랍에 보관했습니다', church: '🕯️ 온 가족이 밥 잘 먹고 잘 자는 것, 오늘의 1순위 기도입니다', cathedral: '💜 가족을 위한 초는 오래 탑니다. 아주 오래', tree: '🌳 가족은 뿌리입니다. 오늘은 뿌리에 물을 주는 날' },
+  { re: /건강|아프|병원|수술|회복|아픈/, temple: '🌿 회복 소원은 가장 앞자리에 놓았습니다. 오늘은 물 한 잔 먼저', church: '🕯️ 낫는 일은 천천히 와도 충분합니다. 조금씩 좋아질 거예요', cathedral: '💜 봉헌초를 가장 가까운 자리에 옮겨 두었습니다', tree: '🍃 아픈 곳이 낫기를, 나무가 바람으로 대답했습니다' },
+  { re: /잠|피곤|불면|지침|쉬고|번아웃/, temple: '🌙 오늘은 일찍 자는 것이 공식 처방입니다. 목탁은 대신 쉬겠습니다', church: '🕯️ 촛불을 낮게 줄여 두었습니다. 편히 주무세요', cathedral: '💜 성당의 밤은 조용합니다. 그 소리에 기대 쉬세요', tree: '🌳 나무도 밤엔 잠깐 멈춥니다. 당신도 그래도 됩니다' },
+  { re: /복권|로또|행운|운세/, temple: '🍀 행운은 배달 중입니다. 다만 주소를 다시 확인해 주세요', church: '🕯️ 행운은 촛불처럼, 바람 불면 더 밝아집니다', cathedral: '💜 장미창에 걸린 빛 한 조각이 오늘 당신 몫입니다', tree: '🌸 꽃잎 하나가 어깨에 내려앉으면 그날 운이 좋은 겁니다' }
+];
+const REPLY_POOL = {
+  temple: ['🙏 접수 완료 · 현재 대기열 108명', '📿 목탁 한 번 울리고, 이 소원은 마당의 돌이 기억합니다', '🏮 연등 하나가 더 밝아졌습니다. 오늘 밤 이 자리에 빛이 남습니다', '🌙 스님이 아니라 바람이 읽고 갔습니다', '🙏 “그 일, 생각보다 잘 풀린다” — 바람의 답'],
+  church: ['🕯️ 접수 완료 · 촛불이 대신 기다려 드립니다', '🙏 기도는 짧아도 됩니다. 이 한 줄이면 충분합니다', '⛪ 스테인드글라스로 빛이 한 줄 내려앉았습니다', '🕊️ 오늘의 답: 이해를 먼저, 용서는 그다음', '🔔 종이 한 번 울렸습니다. 소식이 가까워지고 있어요'],
+  cathedral: ['💜 봉헌초 한 자루가 더 밝아졌습니다', '🌹 장미창이 오늘따라 짙습니다. 좋은 신호입니다', '🕯️ 조용한 마음일수록 오래 탑니다', '⛪ 성당도 다 짓는 데 100년이 걸렸습니다. 서두르지 마세요', '💜 이 소원은 가장 가까운 초에 놓아 두었습니다'],
+  tree: ['🌸 꽃잎 하나가 이 소원 위에 내려앉았습니다', '🎗️ 리본이 잘 묶였습니다. 이제 지켜져도 됩니다', '🍃 바람이 읽고, 가지가 기억합니다', '🌳 심은 대로 자랍니다. 오늘 하나만 심어 보세요', '✨ 나뭇가지가 한 번 흔들렸습니다 — 소식이 옵니다']
+};
+const REPLY_POOL_EN = {
+  temple: ['🙏 Received · queue position 108', '📿 One knock, and the stones in the yard remember this wish', '🏮 One more lantern lit — the light stays here tonight', '🌙 It was the wind, not the monk, who read it', '🙏 “It works out better than you think” — the wind'],
+  church: ['🕯️ Received · a candle waits on your behalf', '🙏 A short prayer is enough. This one line will do', '⛪ A beam of light settled through the stained glass', '🕊️ Today’s answer: understanding first, forgiving after', '🔔 One bell rang. News is getting closer'],
+  cathedral: ['💜 One more offering candle is burning', '🌹 The rose window is deeper today. A good sign', '🕯️ Quiet hearts burn the longest', '⛪ A cathedral took a hundred years too. No hurry', '💜 This wish rests on the nearest candle'],
+  tree: ['🌸 A petal landed on this wish', '🎗️ The ribbon is tied well. It can be safe now', '🍃 The wind read it, the branch remembers it', '🌳 Things grow as they are planted. Plant one today', '✨ A branch moved — news is coming']
+};
+const REACTION_STORE = 'koong_ks_react';
+const RITUAL_STORE = 'koong_ks_ritual';
+
 /* ---------- 성지 ---------- */
 const SANCTUARIES = {
   temple: { order: 1, key: 'temple', ko: '산사 · 절', en: 'Mountain Temple', shortKo: '산사', shortEn: 'Temple', kicker: 'SANCTUARY 01 · TEMPLE', itemKo: '연등', itemEn: 'Lantern', subKo: '산사의 연등에 내 소원을 걸어 보세요.', subEn: 'Hang your wish on a lantern at the mountain temple.', postKo: '연등에 소원 걸기', postEn: 'Hang on a lantern', emptyKo: '아직 이 절에 걸린 연등이 없습니다. 첫 연등의 주인이 되어 보세요.', emptyEn: 'No lanterns hang here yet. Yours could be the first.' },
@@ -673,29 +759,47 @@ const state = {
   db: null,
   dbError: null,
   lastRead: null,
-  readOnlyTip: false
+  readOnlyTip: false,
+  s3d: null,
+  s3dError: null,
+  quickTag: 'wish',
+  oracleTimer: 0,
+  lastOracle: '',
+  lastReply: '',
+  modalItem: null
 };
 
 const SAMPLES = {
   temple: [
     { nick: '밤산책', tag: 'wish', parts: { skin: 1, face: 0, hair: 2, hairColor: 0, top: 2, bottom: 2, shoes: 2, hat: 5, glasses: 4, bag: 2 }, ko: '올해는 조금 덜 애쓰고도 괜찮은 사람이 되고 싶어요. 잘하고 있는지 스스로에게 물어보는 밤입니다.', en: 'This year I want to be someone who is okay without trying so hard. Tonight I am asking myself whether I am doing fine.' },
     { nick: '느린오후', tag: 'worry', parts: { skin: 0, face: 3, hair: 4, hairColor: 2, top: 6, bottom: 4, shoes: 4, hat: 5, glasses: 1, bag: 0 }, ko: '잘 풀리지 않는 일이 있어도, 오늘 밤만큼은 편히 자기를. 내일의 나에게 미루는 것도 용기라고 생각해요.', en: 'Even when something will not work out, sleep well tonight. Leaving it to tomorrow’s self is its own kind of courage.' },
-    { nick: '소원한스푼', tag: 'advice', parts: { species: 1, skin: 2, pattern: 1, face: 1, hair: 0, hairColor: 1, top: 0, bottom: 0, shoes: 0, hat: 5, glasses: 4, bag: 1 }, ko: '서두르지 않아도 된다는 걸 알려 주고 싶어요. 다들 자기 속도가 있고, 늦게 피는 꽃도 있습니다.', en: 'I want to say that you don’t have to hurry. Everyone has their own pace, and some flowers bloom late.' }
+    { nick: '소원한스푼', tag: 'advice', parts: { species: 1, skin: 2, pattern: 1, face: 1, hair: 0, hairColor: 1, top: 0, bottom: 0, shoes: 0, hat: 5, glasses: 4, bag: 1 }, ko: '서두르지 않아도 된다는 걸 알려 주고 싶어요. 다들 자기 속도가 있고, 늦게 피는 꽃도 있습니다.', en: 'I want to say that you don’t have to hurry. Everyone has their own pace, and some flowers bloom late.' },
+    { nick: '초록불기원', tag: 'wish', parts: { skin: 2, face: 1, hair: 3, hairColor: 2, top: 4, bottom: 3, shoes: 0, hat: 0, glasses: 0, bag: 0 }, ko: '내일 지각할 뻔했는데 신호등 전부 초록불 걸리게 해주세요. 택시비는 하늘에서 내려주시면 더 좋고요.', en: 'Please make every light green tomorrow so I am not late. If the taxi fare falls from the sky too, even better.' },
+    { nick: '카드값전사', tag: 'worry', parts: { species: 5, skin: 3, pattern: 0, face: 3, hair: 0, hairColor: 0, top: 1, bottom: 4, shoes: 1, hat: 5, glasses: 1, bag: 0 }, ko: '이번 달 카드값 반만 깎아주시면 착하게 살게요. 진짜 착하게요. 두 번 착하게요.', en: 'Cut my card bill in half this month and I will live a good life. Truly good. Twice good.' },
+    { nick: '내일부터', tag: 'wish', parts: { species: 4, skin: 0, pattern: 0, face: 0, hair: 2, hairColor: 4, top: 6, bottom: 1, shoes: 2, hat: 5, glasses: 4, bag: 3 }, ko: '다이어트는 내일부터 하게 해주세요. (어제도 이 소원 빌었습니다)', en: 'Please let me start the diet tomorrow. (I made this same wish yesterday.)' }
   ],
   church: [
     { nick: '오후세시', tag: 'wish', parts: { skin: 1, face: 0, hair: 1, hairColor: 2, top: 3, bottom: 5, shoes: 3, hat: 5, glasses: 4, bag: 1 }, ko: '가족 모두 병 없이 한 해를 보내게 해 주세요. 크게 바라지 않습니다. 밥 잘 먹고 잘 자는 것만으로 충분합니다.', en: 'Let my whole family get through the year without illness. I am not asking for much — eating well and sleeping well is enough.' },
     { nick: '작은불빛', tag: 'worry', parts: { species: 2, skin: 0, pattern: 0, face: 3, hair: 6, hairColor: 0, top: 4, bottom: 3, shoes: 0, hat: 5, glasses: 0, bag: 5 }, ko: '면접 결과가 아직 안 나왔어요. 기다리는 게 제일 어렵네요. 좋은 결과가 아니어도 제가 부족해서만은 아니라고 믿고 싶어요.', en: 'The interview result is not out yet. Waiting is the hardest part. Even if it is not good news, I want to believe it is not only because I fell short.' },
-    { nick: '천천히', tag: 'advice', parts: { skin: 0, face: 2, hair: 5, hairColor: 5, top: 5, bottom: 1, shoes: 2, hat: 3, glasses: 4, bag: 0 }, ko: '남과 비교하는 마음을 내려놓는 연습 중입니다. 오늘 하루 잘 버틴 것만으로도 충분히 잘한 일이라고 말해 주고 싶어요.', en: 'I am practising putting down the habit of comparing myself. Getting through today is already enough of an achievement.' }
+    { nick: '천천히', tag: 'advice', parts: { skin: 0, face: 2, hair: 5, hairColor: 5, top: 5, bottom: 1, shoes: 2, hat: 3, glasses: 4, bag: 0 }, ko: '남과 비교하는 마음을 내려놓는 연습 중입니다. 오늘 하루 잘 버틴 것만으로도 충분히 잘한 일이라고 말해 주고 싶어요.', en: 'I am practising putting down the habit of comparing myself. Getting through today is already enough of an achievement.' },
+    { nick: '츄르대표', tag: 'wish', parts: { species: 1, skin: 2, pattern: 1, face: 1, hair: 0, hairColor: 0, top: 8, bottom: 5, shoes: 0, hat: 5, glasses: 0, bag: 4 }, ko: '치즈냥이 츄르값 벌게 월급 좀 올려주세요. 고양이가 먹는 게 저보다 비쌉니다.', en: 'Raise my salary so I can afford cheese-cat treats. My cat eats better than I do.' },
+    { nick: '야근없는삶', tag: 'worry', parts: { skin: 3, face: 3, hair: 1, hairColor: 1, top: 7, bottom: 4, shoes: 1, hat: 4, glasses: 2, bag: 5 }, ko: '야근 없는 세상으로 이송 부탁드립니다. 편도로요.', en: 'Please transport me to a world without overtime. One way only.' },
+    { nick: '코골이동료', tag: 'advice', parts: { species: 2, skin: 1, pattern: 0, face: 4, hair: 6, hairColor: 3, top: 2, bottom: 2, shoes: 3, hat: 1, glasses: 4, bag: 1 }, ko: '제 옆자리 동료가 코를 골아요. 회의 때만이라도 조용하게 해주세요.', en: 'The person next to me snores. Please make it quiet at least during meetings.' }
   ],
   cathedral: [
     { nick: '파란장미', tag: 'wish', parts: { skin: 2, face: 0, hair: 3, hairColor: 3, top: 7, bottom: 4, shoes: 4, hat: 5, glasses: 2, bag: 5 }, ko: '오래 사랑하는 법을 배우고 있어요. 서로의 서툰 부분까지 천천히 알아 가는 사이가 되면 좋겠습니다.', en: 'I am learning how to love for a long time. I hope we become people who slowly learn even each other’s clumsy parts.' },
     { nick: '고요', tag: 'worry', parts: { skin: 4, face: 3, hair: 0, hairColor: 0, top: 8, bottom: 3, shoes: 1, hat: 5, glasses: 4, bag: 3 }, ko: '잊고 지낸 사람의 이름을 오늘은 불러 봅니다. 미안했다고, 고마웠다고 이제야 말할 수 있을 것 같아요.', en: 'Today I say the name of someone I had stopped remembering. I think I can finally say I am sorry, and thank you.' },
-    { nick: '별자리', tag: 'advice', parts: { species: 4, skin: 0, pattern: 0, face: 4, hair: 2, hairColor: 4, top: 1, bottom: 0, shoes: 3, hat: 5, glasses: 0, bag: 0 }, ko: '누군가의 하루에 작은 쉼표가 되어 주고 싶어요. 큰 위로가 아니어도, 잠깐 숨을 고르는 자리 하나면 충분합니다.', en: 'I want to be a small comma in someone’s day. Not grand comfort — just a place to catch a breath for a moment.' }
+    { nick: '별자리', tag: 'advice', parts: { species: 4, skin: 0, pattern: 0, face: 4, hair: 2, hairColor: 4, top: 1, bottom: 0, shoes: 3, hat: 5, glasses: 0, bag: 0 }, ko: '누군가의 하루에 작은 쉼표가 되어 주고 싶어요. 큰 위로가 아니어도, 잠깐 숨을 고르는 자리 하나면 충분합니다.', en: 'I want to be a small comma in someone’s day. Not grand comfort — just a place to catch a breath for a moment.' },
+    { nick: '속도조절', tag: 'worry', parts: { skin: 1, face: 2, hair: 4, hairColor: 5, top: 5, bottom: 2, shoes: 2, hat: 3, glasses: 1, bag: 2 }, ko: '사랑은 천천히 배우겠다고 했는데, 상대방이 너무 빨라요. 속도 조절 좀 부탁드립니다.', en: 'I said I would learn love slowly, but the other person is going too fast. Please adjust the speed.' },
+    { nick: '전남친은', tag: 'advice', parts: { species: 1, skin: 4, pattern: 2, face: 1, hair: 3, hairColor: 4, top: 0, bottom: 3, shoes: 4, hat: 5, glasses: 3, bag: 5 }, ko: '전 남친이 행복하지 않게 해주세요… 농담이고요. 조금만 덜 행복하게요.', en: 'Please make my ex unhappy… just kidding. Just a little less happy.' },
+    { nick: '삼천삼백', tag: 'wish', parts: { skin: 4, face: 0, hair: 0, hairColor: 0, top: 3, bottom: 4, shoes: 3, hat: 5, glasses: 0, bag: 1 }, ko: '월급날까지 3일, 통장에 3,300원. 물을 포도주로 바꿔주세요.', en: 'Three days to payday, 3,300 won in my account. Please turn water into wine.' }
   ],
   tree: [
     { nick: '여름숲', tag: 'wish', parts: { skin: 0, face: 1, hair: 1, hairColor: 3, top: 4, bottom: 3, shoes: 0, hat: 5, glasses: 4, bag: 4 }, ko: '내년 봄에는 새 집에서 창문을 열고 아침을 맞고 싶어요. 이사 준비가 잘 되어서 그날이 조금만 빨리 오면 좋겠습니다.', en: 'Next spring I want to open a window in a new home and greet the morning. I hope the move goes well and that day comes a little sooner.' },
     { nick: '반딧불', tag: 'worry', parts: { species: 5, skin: 3, pattern: 0, face: 0, hair: 6, hairColor: 1, top: 6, bottom: 2, shoes: 2, hat: 5, glasses: 3, bag: 2 }, ko: '지금의 불안이 오래가지 않기를. 아무 일도 일어나지 않는 하루가 왔으면 좋겠다고, 요즘은 자주 생각합니다.', en: 'I hope this unease does not last long. Lately I often wish for a day when nothing at all happens.' },
-    { nick: '리본하나', tag: 'advice', parts: { skin: 3, face: 3, hair: 5, hairColor: 0, top: 2, bottom: 5, shoes: 1, hat: 1, glasses: 4, bag: 5 }, ko: '좋아하는 일을 계속할 용기가 생기면 좋겠어요. 누군가의 응원이 아니라 내 안에서 올라오는 마음으로 시작하고 싶습니다.', en: 'I hope I find the courage to keep doing what I love — not from someone’s encouragement, but from something rising inside me.' }
+    { nick: '리본하나', tag: 'advice', parts: { skin: 3, face: 3, hair: 5, hairColor: 0, top: 2, bottom: 5, shoes: 1, hat: 1, glasses: 4, bag: 5 }, ko: '좋아하는 일을 계속할 용기가 생기면 좋겠어요. 누군가의 응원이 아니라 내 안에서 올라오는 마음으로 시작하고 싶습니다.', en: 'I hope I find the courage to keep doing what I love — not from someone’s encouragement, but from something rising inside me.' },
+    { nick: '키만크게', tag: 'wish', parts: { species: 5, skin: 2, pattern: 0, face: 1, hair: 0, hairColor: 2, top: 4, bottom: 0, shoes: 0, hat: 0, glasses: 0, bag: 4 }, ko: '올해는 집값 말고 키만 크게 해주세요. 전세는 그냥 전세로 두고요.', en: 'This year, let only my height grow — not the housing market. Leave the rent as it is.' },
+    { nick: '새벽네시', tag: 'worry', parts: { species: 1, skin: 0, pattern: 1, face: 3, hair: 0, hairColor: 1, top: 6, bottom: 1, shoes: 3, hat: 5, glasses: 4, bag: 5 }, ko: '고양이가 새벽 4시에 배 위를 밟고 지나가는 것만 멈춰 주세요. 나머지는 다 괜찮습니다.', en: 'Just stop my cat from walking across my stomach at 4 a.m. Everything else is fine.' }
   ]
 };
 
@@ -764,6 +868,7 @@ function applyAvatar(opts) {
   STORE.set('koong_ks_avatar', encodeParts(state.parts));
   renderLook({ flash: !(opts && opts.quiet) });
   syncStudio();
+  if (state.s3d) state.s3d.setParts(state.parts);
 }
 function avatarThumb(parts) {
   const p = Object.assign({}, DEFAULTS, parts || {});
@@ -887,10 +992,24 @@ function setSanctuary(key, opts) {
   if (pl) pl.textContent = ITEM_ICON[key] + ' ' + T(m.postKo, m.postEn);
   if (typeof audio !== 'undefined') audio.setScene(key);
   renderLook();
+  renderRitualButton();
+  if (state.s3d) state.s3d.setSanctuary(key);
   renderStageObjects();
   renderBoard();
   updateBoardMeta();
   loadWishes(key, { force: !!(opts && opts.force) });
+}
+
+function renderRitualButton() {
+  const r = RITUAL[state.sanctuary] || RITUAL.temple;
+  const icon = $('#ksRitualIcon'), label = $('#ksRitualLabel');
+  if (icon) icon.textContent = r.icon;
+  if (label) label.textContent = LANG() === 'en' ? r.en : r.ko;
+  const btn = $('#ksRitual');
+  if (btn) btn.setAttribute('aria-label', (LANG() === 'en' ? r.en : r.ko) + ' — ' + T('반짝이는 의식', 'a small glowing ritual'));
+  const ql = $('#ksQuickPostLabel');
+  if (ql) ql.textContent = ITEM_ICON[state.sanctuary] + ' ' + T(SANCTUARIES[state.sanctuary].postKo, SANCTUARIES[state.sanctuary].postEn);
+  renderRitualCount();
 }
 
 function currentItems(s) {
@@ -901,6 +1020,10 @@ function currentItems(s) {
 }
 
 function renderStageObjects() {
+  if (state.s3d) {
+    state.s3d.setWishes(currentItems(), state.myIds);
+    return;
+  }
   const host = $('#ksObjs');
   if (!host) return;
   const items = currentItems();
@@ -1072,10 +1195,92 @@ function openWish(it) {
   $('#ksModalMsg').textContent = it.message;
   $('#ksModalMsg').classList.toggle('ks-modal__msg--sample', !!it.sample);
   $('#ksModalStamp').textContent = T('K-패션 성지 소원방', 'K-Fashion Wish Sanctuary');
+  renderWishExtras(it);
   const modal = $('#ksModal');
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
   $('#ksModalClose').focus();
+}
+function wishReply(it) {
+  const msg = String(it.message || '');
+  const key = it.sanctuary || state.sanctuary;
+  if (LANG() === 'en') {
+    const pool = REPLY_POOL_EN[key] || REPLY_POOL_EN.temple;
+    let i = Math.floor(Math.random() * pool.length);
+    if (pool[i] === state.lastReply) i = (i + 1) % pool.length;
+    state.lastReply = pool[i];
+    return pool[i];
+  }
+  for (let i = 0; i < REPLY_RULES.length; i++) {
+    if (REPLY_RULES[i].re.test(msg)) return REPLY_RULES[i][key] || REPLY_RULES[i].temple;
+  }
+  const pool = REPLY_POOL[key] || REPLY_POOL.temple;
+  let j = Math.floor(Math.random() * pool.length);
+  if (pool[j] === state.lastReply) j = (j + 1) % pool.length;
+  state.lastReply = pool[j];
+  return pool[j];
+}
+function reactionOf(id) {
+  try { const o = JSON.parse(STORE.get(REACTION_STORE, '{}')); return (o && o[id]) || {}; } catch (e) { return {}; }
+}
+function addReaction(id, kind) {
+  let all = {};
+  try { all = JSON.parse(STORE.get(REACTION_STORE, '{}')) || {}; } catch (e) { all = {}; }
+  const cur = all[id] || {};
+  cur[kind] = (Number(cur[kind]) || 0) + 1;
+  cur.at = Date.now();
+  all[id] = cur;
+  try { STORE.set(REACTION_STORE, JSON.stringify(all)); } catch (e) {}
+  return cur;
+}
+function renderReactionCounts(id) {
+  const r = reactionOf(id);
+  const pc = $('#ksPrayCount'), lc = $('#ksLaughCount');
+  if (pc) { pc.textContent = r.p ? String(r.p) : ''; pc.hidden = !r.p; }
+  if (lc) { lc.textContent = r.l ? String(r.l) : ''; lc.hidden = !r.l; }
+  const pb = $('#ksPray'), lb = $('#ksLaugh');
+  if (pb) pb.classList.toggle('is-on', !!r.p);
+  if (lb) lb.classList.toggle('is-on', !!r.l);
+}
+function renderWishExtras(it) {
+  const reply = $('#ksModalReply');
+  if (reply) reply.textContent = wishReply(it);
+  const row = $('#ksReact');
+  const mine = it.id && state.myIds.indexOf(it.id) >= 0;
+  if (row) row.hidden = !!mine;
+  state.modalItem = it;
+  renderReactionCounts(it.id);
+}
+function reactToWish(kind) {
+  const it = state.modalItem;
+  if (!it) return;
+  addReaction(it.id, kind);
+  renderReactionCounts(it.id);
+  if (state.s3d) state.s3d.flashWish(it.id);
+  if (kind === 'p') {
+    audio.ritual('bell');
+    toast(T('같이 빌어 드렸어요. 이 마음은 이 기기에만 남습니다.', 'You prayed along. This stays on your device only.'));
+  } else {
+    audio.ritual('wood');
+    laughBurst();
+  }
+}
+function laughBurst() {
+  const panel = $('#ksModal .ks-modal__panel');
+  if (!panel) return;
+  const glyphs = ['🤣', '😂', '😆', '✨', '🤭'];
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement('span');
+    s.className = 'ks-lol';
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = (18 + Math.random() * 64) + '%';
+    s.style.animationDelay = (i * 0.06) + 's';
+    panel.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1600);
+  }
+  panel.classList.remove('is-lol');
+  void panel.offsetWidth;
+  panel.classList.add('is-lol');
 }
 function closeWish() {
   const modal = $('#ksModal');
@@ -1130,23 +1335,21 @@ function handleWriteError(err) {
     toast(T('글을 걸지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'Could not hang your wish. Please try again.'), true);
   }
 }
-async function postWish(e) {
-  if (e) e.preventDefault();
-  if (state.posting) return;
-  const nick = ($('#ksNick').value || '').trim();
-  const msg = ($('#ksMsg').value || '').trim();
-  if (!nick || !msg) { updateCounters(); return; }
-  if (cpLen(nick) > MAX_NICK || cpLen(msg) > MAX_MSG) return;
+async function submitWish(nick, msg, tag) {
+  if (state.posting) return false;
+  if (!nick || !msg) return false;
+  if (cpLen(nick) > MAX_NICK || cpLen(msg) > MAX_MSG) return false;
   if (cooldownLeft() > 0) {
     toast(T(Math.ceil(cooldownLeft() / 1000) + '초 뒤에 다시 걸 수 있어요.', 'You can post again in ' + Math.ceil(cooldownLeft() / 1000) + 's.'), true);
-    return;
+    return false;
   }
   if (!state.db) {
     toast(T('아직 소원함에 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.', 'Still connecting to the wish box. Please try again shortly.'), true);
-    return;
+    return false;
   }
   state.posting = true;
   refreshPostState();
+  refreshQuickState();
   try {
     const fs = state.db.fs;
     const payload = {
@@ -1154,26 +1357,171 @@ async function postWish(e) {
       nickname: nick,
       message: msg,
       avatar: encodeParts(state.parts),
-      tag: state.tag,
+      tag: tag || state.tag,
       createdAt: fs.serverTimestamp()
     };
     const ref = await fs.addDoc(fs.collection(state.db.db, 'wishes'), payload);
     state.lastPost = Date.now();
     STORE.set('koong_ks_lastpost', String(state.lastPost));
+    STORE.set('koong_ks_nick', nick);
     state.myIds.push(ref.id);
     STORE.set('koong_ks_myids', JSON.stringify(state.myIds.slice(-40)));
-    $('#ksMsg').value = '';
-    updateCounters();
     toast(T('소원을 걸었어요. 다른 사람도 이제 볼 수 있습니다.', 'Your wish is hanging. Others can see it now.'));
-    if (typeof audio !== 'undefined') audio.postChime();
+    if (typeof audio !== 'undefined') { audio.postChime(); audio.ritual(RITUAL[state.sanctuary].sound); }
+    if (state.s3d) state.s3d.celebrate();
     await loadWishes(state.sanctuary, { force: true });
     renderStageObjects();
+    return true;
   } catch (err) {
     handleWriteError(err);
+    return false;
   } finally {
     state.posting = false;
     refreshPostState();
+    refreshQuickState();
   }
+}
+async function postWish(e) {
+  if (e) e.preventDefault();
+  if (state.posting) return;
+  const nick = ($('#ksNick').value || '').trim();
+  const msg = ($('#ksMsg').value || '').trim();
+  if (!nick || !msg) { updateCounters(); return; }
+  if (cpLen(nick) > MAX_NICK || cpLen(msg) > MAX_MSG) return;
+  const ok = await submitWish(nick, msg, state.tag);
+  if (ok) {
+    $('#ksMsg').value = '';
+    updateCounters();
+  }
+}
+
+/* ---------- 무대에서 바로 소원 걸기 ---------- */
+function openQuickWish() {
+  const q = $('#ksQuick');
+  if (!q) return;
+  const nick = $('#ksQuickNick'), msg = $('#ksQuickMsg');
+  if (nick && !nick.value) nick.value = STORE.get('koong_ks_nick', '') || ($('#ksNick') ? $('#ksNick').value : '');
+  const sub = $('#ksQuickSub');
+  if (sub) sub.textContent = T(SANCTUARIES[state.sanctuary].subKo, SANCTUARIES[state.sanctuary].subEn);
+  q.hidden = false;
+  document.body.style.overflow = 'hidden';
+  refreshQuickCounters();
+  refreshQuickState();
+  setTimeout(function () { if (msg && !msg.value) msg.focus(); else if (nick && !nick.value) nick.focus(); }, 60);
+}
+function closeQuickWish() {
+  const q = $('#ksQuick');
+  if (!q || q.hidden) return;
+  q.hidden = true;
+  if ($('#ksModal').hidden) document.body.style.overflow = '';
+}
+function refreshQuickCounters() {
+  const nick = $('#ksQuickNick'), msg = $('#ksQuickMsg');
+  if (!nick || !msg) return;
+  const nc = $('#ksQuickNickCount'), mc = $('#ksQuickMsgCount');
+  const nl = cpLen(nick.value), ml = cpLen(msg.value);
+  if (nc) nc.textContent = nl + ' / ' + MAX_NICK;
+  if (mc) mc.textContent = ml + ' / ' + MAX_MSG;
+  if (nc) nc.parentElement.classList.toggle('is-over', nl > MAX_NICK);
+  if (mc) mc.parentElement.classList.toggle('is-over', ml > MAX_MSG);
+  refreshQuickState();
+}
+function refreshQuickState() {
+  const btn = $('#ksQuickPost'), hint = $('#ksQuickHint');
+  if (!btn) return;
+  const nick = ($('#ksQuickNick').value || '').trim();
+  const msg = ($('#ksQuickMsg').value || '').trim();
+  let disabled = false, label = '';
+  if (state.posting) { disabled = true; label = T('거는 중…', 'Hanging…'); }
+  else if (cooldownLeft() > 0) { disabled = true; label = T(Math.ceil(cooldownLeft() / 1000) + '초 후 다시', 'ready in ' + Math.ceil(cooldownLeft() / 1000) + 's'); }
+  else if (!nick) { disabled = true; label = T('닉네임을 적어 주세요', 'add a nickname'); }
+  else if (!msg) { disabled = true; label = T('소원을 적어 주세요', 'write your wish'); }
+  else if (!state.db) { disabled = true; label = T('소원함 연결 중', 'connecting'); }
+  else label = T(ITEM_ICON[state.sanctuary] + ' ' + SANCTUARIES[state.sanctuary].postKo, 'Hang it here');
+  btn.disabled = disabled;
+  if (hint) hint.textContent = label;
+}
+async function submitQuick(e) {
+  if (e) e.preventDefault();
+  if (state.posting) return;
+  const nick = ($('#ksQuickNick').value || '').trim();
+  const msg = ($('#ksQuickMsg').value || '').trim();
+  if (!nick || !msg) { refreshQuickCounters(); return; }
+  const ok = await submitWish(nick, msg, state.quickTag);
+  if (ok) {
+    $('#ksQuickMsg').value = '';
+    refreshQuickCounters();
+    closeQuickWish();
+    if (state.s3d) state.s3d.focusSpot();
+  }
+}
+
+/* ---------- 의식 · 오늘의 한마디 ---------- */
+function dayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function ritualCount() {
+  try {
+    const o = JSON.parse(STORE.get(RITUAL_STORE, '{}'));
+    return (o && o.d === dayKey()) ? (Number(o.n) || 0) : 0;
+  } catch (e) { return 0; }
+}
+function bumpRitual() {
+  const n = ritualCount() + 1;
+  try { STORE.set(RITUAL_STORE, JSON.stringify({ d: dayKey(), n: n })); } catch (e) {}
+  return n;
+}
+function renderRitualCount(n) {
+  const el = $('#ksRitualCount');
+  if (!el) return;
+  const v = n == null ? ritualCount() : n;
+  el.hidden = v <= 0;
+  const b = el.querySelector('b');
+  if (b) b.textContent = String(v);
+}
+function pickOracle(key, n) {
+  const rare = Math.random() < 0.12 || n === 3 || n === 7 || n === 12;
+  let m;
+  if (rare && ORACLE_RARE[key]) m = ORACLE_RARE[key];
+  else {
+    const pool = ORACLE[key] || ORACLE.temple;
+    let i = Math.floor(Math.random() * pool.length);
+    if (pool[i][LANG()] === state.lastOracle) i = (i + 1) % pool.length;
+    m = pool[i];
+  }
+  const text = m[LANG()] || m.ko;
+  state.lastOracle = text;
+  return text;
+}
+function showOracle(text, n, rare) {
+  const el = $('#ksOracle');
+  if (!el) return;
+  const msg = $('#ksOracleMsg');
+  if (msg) msg.textContent = text;
+  const cnt = $('#ksOracleCount');
+  if (cnt) cnt.textContent = T('오늘 마음 밝힘 ' + n + '회', 'lit ' + n + ' times today');
+  el.classList.toggle('is-rare', !!rare);
+  el.hidden = false;
+  requestAnimationFrame(function () { el.classList.add('is-on'); });
+  clearTimeout(state.oracleTimer);
+  state.oracleTimer = setTimeout(function () {
+    el.classList.remove('is-on');
+    setTimeout(function () { if (!el.classList.contains('is-on')) el.hidden = true; }, 320);
+  }, 6400);
+}
+function doRitual(key) {
+  key = key || state.sanctuary;
+  const r = RITUAL[key];
+  if (!r) return;
+  audio.unlock();
+  audio.ritual(r.sound);
+  const n = bumpRitual();
+  renderRitualCount(n);
+  const rare = Math.random() < 0.12 || n === 3 || n === 7 || n === 12;
+  const text = pickOracle(key, n);
+  showOracle(text, n, rare || /^🌟/.test(text));
+  if (state.s3d) state.s3d.ritualPulse();
 }
 
 /* ---------- Firebase ---------- */
@@ -1337,7 +1685,26 @@ const audio = (function () {
     unlocked = true;
     if (enabled) start(cur);
   }
-  return { setScene: setScene, setEnabled: setEnabled, postChime: postChime, unlock: unlock, get enabled() { return enabled; } };
+  function ritual(kind) {
+    if (!enabled || !ensure()) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    const n = now();
+    if (kind === 'wood') {
+      tone(196, 'sine', n, 0.5, 0.22);
+      tone(98, 'sine', n, 0.9, 0.13);
+      tone(392, 'triangle', n + 0.012, 0.18, 0.05);
+      tone(1318, 'sine', n + 0.5, 2.6, 0.018);
+    } else if (kind === 'bell') {
+      [523.25, 784, 1046.5, 1568].forEach(function (f, i) {
+        tone(f, 'sine', n + i * 0.018, 3.6 - i * 0.45, 0.055 / (i + 1));
+      });
+    } else {
+      [1568, 2093, 2637, 3136].forEach(function (f, i) {
+        tone(f, 'sine', n + i * 0.11, 1.7, 0.028);
+      });
+    }
+  }
+  return { setScene: setScene, setEnabled: setEnabled, postChime: postChime, unlock: unlock, ritual: ritual, get enabled() { return enabled; } };
 })();
 
 /* ---------- 인증샷 ---------- */
@@ -1650,6 +2017,49 @@ async function downloadCert() {
   }
 }
 
+/* ---------- 3D 성지 ---------- */
+async function init3D() {
+  const mount = $('#ks3d'), stage = $('#ksStage');
+  if (!mount || !stage) return;
+  try {
+    const mod = await import('./kfashion-3d.js');
+    const api = mod.createSanctuary3D({
+      host: stage,
+      mount: mount,
+      stick: $('#ksStick'),
+      stickNub: $('#ksStickNub'),
+      palette: { SKINS: SKINS, FURS: FURS, TOPS: TOPS, BOTTOMS: BOTTOMS, SHOES: SHOES, HATS: HATS, GLASSES: GLASSES, BAGS: BAGS, HAIR_COLORS: HAIR_COLORS, HAIRS: HAIRS, SPECIES: SPECIES, FACES: FACES, DEFAULTS: DEFAULTS, PATTERNS: PATTERNS },
+      getParts: function () { return state.parts; },
+      lang: LANG,
+      onPick: function (it) { audio.unlock(); openWish(it); },
+      onRitual: function (key) { doRitual(key); },
+      onAmbient: function (nick) {
+        toast(T((nick || '이 순례자') + '님은 그냥 산책 중이에요. 소원이 걸린 사람을 눌러 보세요.', (nick || 'This pilgrim') + ' is just strolling by. Tap someone with a wish.'));
+      },
+      onNearSpot: function (near) {
+        const b = $('#ksSpotBtn');
+        if (b) b.classList.toggle('is-near', !!near);
+      },
+      onEnter: function () { renderRitualButton(); }
+    });
+    state.s3d = api;
+    stage.classList.add('is-3d');
+    stage.classList.toggle('is-touch', window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
+    api.setParts(state.parts);
+    api.setSanctuary(state.sanctuary);
+    api.setWishes(currentItems(), state.myIds);
+    renderRitualButton();
+    const hint = $('#ksHint');
+    if (hint) setTimeout(function () { hint.classList.add('is-off'); }, 7500);
+    window.KOONG_KS_3D = api;
+  } catch (err) {
+    console.warn('[ks3d] disabled', err);
+    state.s3dError = err;
+    stage.classList.add('is-3d-failed');
+    renderStageObjects();
+  }
+}
+
 /* ---------- 초기화 ---------- */
 function bind() {
   $$('.ks-tab').forEach(function (b) {
@@ -1737,7 +2147,38 @@ function bind() {
     modal.addEventListener('click', function (e) { if (e.target === modal) closeWish(); });
     $('#ksModalClose').addEventListener('click', closeWish);
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWish(); });
+  const pray = $('#ksPray');
+  if (pray) pray.addEventListener('click', function () { reactToWish('p'); });
+  const laugh = $('#ksLaugh');
+  if (laugh) laugh.addEventListener('click', function () { reactToWish('l'); });
+  const ritual = $('#ksRitual');
+  if (ritual) ritual.addEventListener('click', function () { doRitual(state.sanctuary); });
+  const spot = $('#ksSpotBtn');
+  if (spot) spot.addEventListener('click', function () { audio.unlock(); openQuickWish(); });
+  const quick = $('#ksQuick');
+  if (quick) {
+    quick.addEventListener('click', function (e) { if (e.target === quick) closeQuickWish(); });
+    const qc = $('#ksQuickClose');
+    if (qc) qc.addEventListener('click', closeQuickWish);
+    const qf = $('#ksQuickForm');
+    if (qf) qf.addEventListener('submit', submitQuick);
+    ['#ksQuickNick', '#ksQuickMsg'].forEach(function (sel) {
+      const el = $(sel);
+      if (el) el.addEventListener('input', refreshQuickCounters);
+    });
+    const qt = $('#ksQuickTags');
+    if (qt) qt.addEventListener('click', function (e) {
+      const b = e.target.closest('.ks-tag');
+      if (!b) return;
+      state.quickTag = b.dataset.tag || 'wish';
+      $$('.ks-tag', qt).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeWish();
+    closeQuickWish();
+  });
   const form = $('#ksForm');
   if (form) form.addEventListener('submit', postWish);
   const nick = $('#ksNick'), msg = $('#ksMsg');
@@ -1754,7 +2195,9 @@ function bind() {
   document.addEventListener('koong:lang', function () {
     renderStudio();
     renderLook();
+    renderRitualButton();
     renderStageObjects();
+    if (state.s3d) state.s3d.setWishes(currentItems(), state.myIds);
     renderBoard();
     updateBoardMeta();
     const m = SANCTUARIES[state.sanctuary];
@@ -1786,8 +2229,14 @@ function init() {
   });
   setSanctuary('temple');
   updateCounters();
-  setInterval(refreshPostState, 500);
+  renderRitualButton();
+  setInterval(function () {
+    refreshPostState();
+    const q = $('#ksQuick');
+    if (q && !q.hidden) refreshQuickState();
+  }, 500);
   initDb();
+  init3D();
 }
 
 window.KOONG_KS = {
@@ -1801,7 +2250,9 @@ window.KOONG_KS = {
   loadWishes: loadWishes,
   openWishAt: function (i) { openWish(currentItems()[i]); },
   setParts: function (p) { state.parts = Object.assign({}, DEFAULTS, p); renderStudio(); applyAvatar(); },
-  version: '2.0.0'
+  ritual: doRitual,
+  openQuickWish: openQuickWish,
+  version: '3.0.0'
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
