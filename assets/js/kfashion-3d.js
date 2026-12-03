@@ -1544,7 +1544,10 @@ export function createSanctuary3D(cfg) {
       player.root.rotation.y = st.player.rot;
     }
     st.wishSig = null;
-    st.yaw = 0; st.pitch = 0.40; st.dist = 7.4; st.curDist = 7.4;
+    st.yaw = 0;
+    st.pitch = key === 'tree' ? 0.34 : 0.40;
+    st.dist = key === 'tree' ? 9.2 : 7.4;
+    st.curDist = st.dist;
     cfg.onEnter && cfg.onEnter(key);
   }
 
