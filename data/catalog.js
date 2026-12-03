@@ -35,47 +35,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep02',
+    id: 'dongsi-hoga-ep03',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 2화 · 냉각기간 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 2 · The Cooling Period'
+      ko: '《동시호가》 3화 · 지정인 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 3 · The Designee'
     },
     desc: {
-      ko: '공시 다음 날 시가 9퍼센트 하락. 서도윤은 닷새 동안 한 주도 살 수 없고, 3년 전 계약서의 공동보유자란에는 문세아의 이름이 등록돼 있다. 회사와 자신, 둘 다 지킬 수는 없다.',
-      en: 'The morning after the filing the stock opens nine per cent lower. Seo Do-yun cannot buy for five days — and the joint holder field of the contract she signed three years ago carries Moon Se-ah’s name.'
+      ko: '지정인이 회사를 떠나면 200억 전환사채는 잠긴 돈이 된다. 이사회를 하룻밤 앞당긴 정우진, 별지 제3조로 맞서는 문세아. 그리고 냉각기간 사흘째 밤, 12,600원이라는 숫자가 도착한다.',
+      en: 'If the designee leaves the company, the twenty-billion convertible bond becomes locked money. Woo-jin moves the board forward a night; Se-ah answers with Article 3 of the annex. On the third night of the cooling period, the number 12,600 arrives.'
     },
-    href: 'novels/dongsi-hoga-ep02.html',
+    href: 'novels/dongsi-hoga-ep03.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '2화 공개', en: 'Ep. 2 out' },
+      { ko: '3화 공개', en: 'Ep. 3 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-03',
+    date: '2026-12-04',
     new: true
   },
   {
-    id: 'taejun-seorin-ep02',
+    id: 'taejun-seorin-ep03',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 2화 · 서명 아래 숨은 이름 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 2 · The Name Beneath the Signature'
+      ko: '《냉혈의 온도》 3화 · 사흘의 첫 번째 밤 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 3 · The First Night of Three'
     },
     desc: {
-      ko: '서명은 화가의 것이 아니었다. 백 년 된 벽화 아래에서 나온 1996년의 이름, 그 이름을 태준은 이미 알고 있었고, 태준의 어머니는 그 이름을 남겼다.',
-      en: 'The signature was not the painter’s. Beneath the wall lay a name from 1996 — a name Tae-jun already knew, and a name his mother left behind.'
+      ko: '벽 아래에서 잘려 나온 문장, 이 벽을 지운 사람은. 사진 속 벽에는 아무 이름도 없었고, 그날 저녁 벽에는 먼저 다녀간 사람이 있었다.',
+      en: 'A sentence cut away beneath the plaster: the one who erased this wall. The wall in the photograph carried no name at all — and that evening someone had already been to the wall before her.'
     },
-    href: 'novels/taejun-seorin-ep02.html',
+    href: 'novels/taejun-seorin-ep03.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '2화 공개', en: 'Ep. 2 out' },
+      { ko: '3화 공개', en: 'Ep. 3 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-03',
+    date: '2026-12-04',
     new: true
   },
   {
