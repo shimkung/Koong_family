@@ -757,8 +757,20 @@ async function loadWishes(key, opts) {
   renderBoard();
   try {
     const fs = state.db.fs;
-    const q = fs.query(fs.collection(state.db.db, 'wishes'), fs.where('sanctuary', '==', s), fs.limit(READ_LIMIT));
-    const snap = await fs.getDocs(q);
+    const col = fs.collection(state.db.db, 'wishes');
+    const q = fs.query(col, fs.where('sanctuary', '==', s), fs.orderBy('createdAt', 'desc'), fs.limit(READ_LIMIT));
+    let snap;
+    try {
+      snap = await fs.getDocs(q);
+    } catch (err) {
+      /* 색인이 아직 준비 중이거나 사라졌을 때: 색인 없이 읽을 수 있는 질의로 한 번만 물러난다 */
+      if (String((err && err.code) || '').indexOf('failed-precondition') >= 0) {
+        console.warn('[wishbox] orderBy index unavailable — falling back', err.message);
+        snap = await fs.getDocs(fs.query(col, fs.where('sanctuary', '==', s), fs.limit(READ_LIMIT)));
+      } else {
+        throw err;
+      }
+    }
     const items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
     items.sort(function (a, b) { return toMillis(b.createdAt) - toMillis(a.createdAt); });
     state.cache[s] = { at: Date.now(), items: items };
