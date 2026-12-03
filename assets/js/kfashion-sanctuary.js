@@ -1468,6 +1468,7 @@ function bind() {
     if (!key || !Number.isFinite(idx)) return;
     state.parts[key] = idx;
     applyAvatar();
+    try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
   });
   const rnd = $('#ksRandom');
   if (rnd) rnd.addEventListener('click', function () {
