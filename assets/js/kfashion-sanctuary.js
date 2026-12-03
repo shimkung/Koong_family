@@ -115,7 +115,29 @@ const BAGS = [
   { ko: '소원 팔찌', en: 'Wish bracelet', swatch: '#D8B45A' },
   { ko: '없음', en: 'None', swatch: 'transparent' }
 ];
-const DEFAULTS = { skin: 1, face: 0, hair: 0, hairColor: 0, top: 0, bottom: 3, shoes: 0, hat: 5, glasses: 4, bag: 5 };
+const DEFAULTS = { species: 0, skin: 1, face: 0, hair: 0, hairColor: 0, top: 0, bottom: 3, shoes: 0, hat: 5, glasses: 4, bag: 5, pattern: 0 };
+
+/* ---------- 동물 캐릭터 ---------- */
+const SPECIES = [
+  { ko: '사람', en: 'Human', icon: '🧑', pattern: 0, thumb: '86 76 148 148' },
+  { ko: '치즈냥이', en: 'Cheese cat', icon: '🐱', pattern: 1, thumb: '96 78 128 128', eye: '#6E8B4A' },
+  { ko: '백구', en: 'White puppy', icon: '🐶', pattern: 0, thumb: '94 82 132 132', eye: '#4A3226' },
+  { ko: '아기호랑이', en: 'Baby tiger', icon: '🐯', pattern: 1, thumb: '96 76 128 128', eye: '#C08A2E' },
+  { ko: '달토끼', en: 'Moon rabbit', icon: '🐰', pattern: 0, thumb: '96 62 128 138', eye: '#B4556E' },
+  { ko: '아기여우', en: 'Baby fox', icon: '🦊', pattern: 0, thumb: '92 78 136 136', eye: '#B8742C' }
+];
+const FURS = [
+  { ko: '크림', en: 'Cream', base: '#FBF1E1', shade: '#EBDCC3', line: '#C0A582', light: '#FFFCF5' },
+  { ko: '버터', en: 'Butter', base: '#F8E3BA', shade: '#E9CE9C', line: '#B99A6C', light: '#FFF7E3' },
+  { ko: '치즈', en: 'Cheese', base: '#F1C778', shade: '#DEAC55', line: '#A87B38', light: '#FFE8B4' },
+  { ko: '캐러멜', en: 'Caramel', base: '#D5995E', shade: '#BE8048', line: '#8B5930', light: '#EFC08F' },
+  { ko: '코코아', en: 'Cocoa', base: '#8C5B3C', shade: '#73462C', line: '#4F2E1A', light: '#AC7554' }
+];
+const PATTERNS = [
+  { ko: '민무늬', en: 'Plain' },
+  { ko: '줄무늬', en: 'Stripes' },
+  { ko: '반점', en: 'Spots' }
+];
 
 /* ---------- 아바타 SVG 엔진 ---------- */
 const TORSO = 'M112 210 C120 199 138 193 160 193 C182 193 200 199 208 210 L200 302 C184 312 136 312 120 302 Z';
@@ -215,6 +237,115 @@ function faceSVG(i, sk) {
       <ellipse cx="137" cy="156" rx="6.6" ry="3.6" fill="#E88C82" opacity=".18"/>
       <ellipse cx="183" cy="156" rx="6.6" ry="3.6" fill="#E88C82" opacity=".18"/>
     </g>`;
+}
+
+function animalEars(sp, f) {
+  const pink = '#EFA9AE';
+  const one = {
+    1: `<path d="M125 129 L128 93 C129 88 133 87 136 91 L155 113 Z" fill="${f.base}"/><path d="M133 121 L136 101 L148 113 Z" fill="${pink}" opacity=".9"/>`,
+    2: `<path d="M129 113 C117 110 106 122 105 142 C104 162 111 178 121 177 C130 176 131 160 130 146 C129 130 131 119 129 113 Z" fill="${f.shade}"/><path d="M123 122 C116 130 113 146 115 164" fill="none" stroke="${f.light}" stroke-width="4" opacity=".55" stroke-linecap="round"/>`,
+    3: `<path d="M121 126 C118 108 125 95 136 95 C147 95 152 108 149 123 Z" fill="${f.base}"/><path d="M127 120 C125 108 130 100 137 100 C144 100 147 108 145 118 Z" fill="${f.line}" opacity=".3"/>`,
+    4: `<path d="M139 126 C129 104 129 78 138 70 C147 63 156 82 155 106 L154 126 Z" fill="${f.base}"/><path d="M143 119 C136 101 136 83 141 76 C146 72 149 88 149 106 L149 119 Z" fill="${pink}" opacity=".9"/>`,
+    5: `<path d="M123 129 L120 82 C120 76 124 74 128 78 L156 111 Z" fill="${f.base}"/><path d="M130 121 L129 93 L148 111 Z" fill="${f.light}"/>`
+  }[sp];
+  if (!one) return '';
+  return `<g>${one}</g>` + mirror(one);
+}
+
+function animalTail(sp, f, pattern) {
+  if (sp === 1) {
+    return `<g>
+      <path d="M196 322 C232 316 248 290 240 260 C236 244 222 241 218 252 C214 266 226 284 200 306" fill="none" stroke="${f.base}" stroke-width="17" stroke-linecap="round"/>
+      <path d="M240 260 C237 248 228 243 222 250" fill="none" stroke="${f.shade}" stroke-width="17" stroke-linecap="round" opacity=".7"/>
+      ${pattern === 1 ? `<g stroke="${f.line}" stroke-width="4" stroke-linecap="round" opacity=".5"><path d="M237 275 L227 279"/><path d="M241 293 L229 297"/><path d="M240 310 L230 314"/></g>` : ''}
+      ${pattern === 2 ? `<g fill="${f.line}" opacity=".45"><ellipse cx="236" cy="281" rx="3.4" ry="2.6"/><ellipse cx="240" cy="300" rx="3.2" ry="2.4"/></g>` : ''}
+    </g>`;
+  }
+  if (sp === 2) {
+    return `<g>
+      <path d="M196 318 C222 312 236 292 230 274" fill="none" stroke="${f.base}" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="230" cy="273" r="9" fill="${f.light}"/>
+    </g>`;
+  }
+  if (sp === 3) {
+    return `<g>
+      <path d="M198 320 C230 314 246 290 238 262 C234 246 220 244 217 256 C214 270 226 288 200 308" fill="none" stroke="${f.base}" stroke-width="14" stroke-linecap="round"/>
+      <g stroke="${f.line}" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M236 277 L226 281"/><path d="M241 295 L229 298"/><path d="M238 275 C236 265 229 258 223 258"/></g>
+    </g>`;
+  }
+  if (sp === 4) {
+    return `<g><circle cx="203" cy="330" r="16" fill="${f.light}"/><circle cx="203" cy="330" r="16" fill="none" stroke="${f.shade}" stroke-width="2" opacity=".7"/><circle cx="198" cy="325" r="5" fill="#fff" opacity=".5"/></g>`;
+  }
+  if (sp === 5) {
+    return `<g>
+      <path d="M194 324 C230 318 252 292 244 260 C240 245 226 242 222 253 C216 269 226 286 200 306" fill="none" stroke="${f.base}" stroke-width="21" stroke-linecap="round"/>
+      <path d="M244 260 C241 247 231 243 224 250" fill="none" stroke="${f.light}" stroke-width="21" stroke-linecap="round"/>
+    </g>`;
+  }
+  return '';
+}
+
+function animalHead(sp, f, pattern, face, u) {
+  const eye = SPECIES[sp].eye || '#4A3226';
+  const ink = '#3A2723';
+  const pink = '#F0A6A6';
+  const open = (cx) => `<g>
+      <ellipse cx="${cx}" cy="143" rx="6.3" ry="7" fill="${eye}"/>
+      <ellipse cx="${cx}" cy="144.6" rx="2.9" ry="3.6" fill="#20120E"/>
+      <circle cx="${cx + 2.1}" cy="140.2" r="2.2" fill="#fff" opacity=".92"/>
+      <circle cx="${cx - 2.3}" cy="146.4" r="1.1" fill="#fff" opacity=".45"/>
+    </g>`;
+  const shut = (cx) => `<path d="M${cx - 7.4} 145.5 Q${cx} 136.5 ${cx + 7.4} 145.5" stroke="${ink}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+  const half = (cx) => open(cx) + `<path d="M${cx - 7} 138.4 Q${cx} 136.2 ${cx + 7} 138.4" stroke="${f.line}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/>`;
+  let eyes = open(144) + open(176);
+  let mouth = `<path d="M153.5 176 Q160 181 166.5 176" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  let extra = '';
+  if (face === 1) {
+    eyes = shut(144) + shut(176);
+    mouth = `<path d="M152 174 Q160 183.5 168 174 Q160 178.5 152 174 Z" fill="#C0646C"/><path d="M155.5 179 Q160 181.5 164.5 179" stroke="#fff" stroke-width="1.1" opacity=".35" fill="none"/>`;
+    extra = `<ellipse cx="128" cy="169" rx="7" ry="4" fill="${pink}" opacity=".32"/><ellipse cx="192" cy="169" rx="7" ry="4" fill="${pink}" opacity=".32"/>`;
+  } else if (face === 2) {
+    eyes = open(144) + shut(176);
+  } else if (face === 3) {
+    eyes = half(144) + half(176);
+    mouth = `<path d="M155 177 H165" stroke="${ink}" stroke-width="2.1" stroke-linecap="round"/>`;
+  } else if (face === 4) {
+    eyes = `<g><ellipse cx="144" cy="143" rx="7.6" ry="8.2" fill="${eye}"/><ellipse cx="144" cy="144" rx="3.2" ry="4" fill="#20120E"/><circle cx="146.2" cy="139.6" r="2.4" fill="#fff"/><circle cx="142" cy="146.6" r="1.2" fill="#fff" opacity=".45"/></g>` +
+      `<g><ellipse cx="176" cy="143" rx="7.6" ry="8.2" fill="${eye}"/><ellipse cx="176" cy="144" rx="3.2" ry="4" fill="#20120E"/><circle cx="178.2" cy="139.6" r="2.4" fill="#fff"/><circle cx="174" cy="146.6" r="1.2" fill="#fff" opacity=".45"/></g>`;
+    mouth = `<ellipse cx="160" cy="177" rx="3.2" ry="3.6" fill="#B3565E"/>`;
+  }
+  const stripes = pattern === 1 ? `<g stroke="${f.line}" stroke-width="4.2" stroke-linecap="round" opacity=".72">
+      <path d="M150 117 L152 130"/><path d="M160 113 L160 128"/><path d="M170 117 L168 130"/>
+      <path d="M118 143 L133 145"/><path d="M119 153 L134 153"/>
+      <path d="M202 143 L187 145"/><path d="M201 153 L186 153"/>
+    </g>` : '';
+  const spots = pattern === 2 ? `<g fill="${f.line}" opacity=".5">
+      <ellipse cx="137" cy="126" rx="5" ry="4"/><ellipse cx="183" cy="126" rx="5" ry="4"/>
+      <ellipse cx="160" cy="119" rx="4" ry="3.2"/><ellipse cx="124" cy="155" rx="4.2" ry="3.2"/><ellipse cx="196" cy="155" rx="4.2" ry="3.2"/>
+    </g>` : '';
+  const whisk = `<g stroke="${f.line}" stroke-width="1.5" stroke-linecap="round" opacity=".5"><path d="M141 165 L121 161"/><path d="M141 170 L120 170"/><path d="M142 175 L123 180"/></g>` +
+    mirror(`<g stroke="${f.line}" stroke-width="1.5" stroke-linecap="round" opacity=".5"><path d="M141 165 L121 161"/><path d="M141 170 L120 170"/><path d="M142 175 L123 180"/></g>`);
+  const ruff = sp === 5 ? `<g fill="${f.light}">
+      <path d="M126 153 C119 154 113 159 111 167 C118 165 123 161 128 158 Z"/>
+      <path d="M194 153 C201 154 207 159 209 167 C202 165 197 161 192 158 Z"/>
+    </g>` : '';
+  return `<g>
+    <ellipse cx="160" cy="150" rx="42" ry="40" fill="${f.base}"/>
+    <ellipse cx="160" cy="150" rx="42" ry="40" fill="url(#${u}skin)" opacity=".85"/>
+    ${sp === 4 ? '' : animalEars(sp, f)}
+    ${ruff}
+    ${stripes}${spots}
+    <ellipse cx="160" cy="169" rx="20" ry="13.5" fill="${f.light}"/>
+    ${whisk}
+    ${eyes}
+    <path d="M160 158.4 L154.6 162.8 C156.7 166.6 163.3 166.6 165.4 162.8 Z" fill="#5A3F38"/>
+    <ellipse cx="157.8" cy="160.6" rx="1.6" ry="1" fill="#fff" opacity=".35"/>
+    <path d="M160 166.4 V169.6" stroke="${f.line}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    ${mouth}
+    <ellipse cx="127" cy="168" rx="7" ry="4" fill="${pink}" opacity=".22"/>
+    <ellipse cx="193" cy="168" rx="7" ry="4" fill="${pink}" opacity=".22"/>
+    ${extra}
+  </g>`;
 }
 
 function topSVG(i, sk) {
@@ -447,9 +578,13 @@ function clamp(v, n) { v = Number(v); return Number.isFinite(v) && v >= 0 && v <
 function buildAvatar(parts, opts = {}) {
   const u = 'ksg' + (++UID);
   const p = Object.assign({}, DEFAULTS, parts || {});
-  const sk = SKINS[clamp(p.skin, SKINS.length)];
+  const sp = clamp(p.species, SPECIES.length);
+  const animal = sp > 0;
+  const fur = animal ? FURS[clamp(p.skin, FURS.length)] : null;
+  const sk = animal ? fur : SKINS[clamp(p.skin, SKINS.length)];
   const hc = HAIR_COLORS[clamp(p.hairColor, HAIR_COLORS.length)];
   const face = clamp(p.face, FACES.length);
+  const pattern = clamp(p.pattern, PATTERNS.length);
   const hair = clamp(p.hair, HAIRS.length);
   const top = clamp(p.top, TOPS.length);
   const bottom = clamp(p.bottom, BOTTOMS.length);
@@ -466,6 +601,18 @@ function buildAvatar(parts, opts = {}) {
     ${mirror(`<path d="M126 212 C114 246 108 284 106 318 C105 336 105 346 106 352" fill="none" stroke="${sk.base}" stroke-linecap="round" stroke-width="16"/>`)}
     <circle cx="106" cy="356" r="7" fill="${sk.base}"/>
     <circle cx="214" cy="356" r="7" fill="${sk.base}"/>`;
+  const headSVG = animal
+    ? animalHead(sp, fur, pattern, face, u)
+    : `<ellipse cx="160" cy="140" rx="31" ry="37" fill="${sk.base}"/>
+    <ellipse cx="160" cy="140" rx="31" ry="37" fill="url(#${u}skin)"/>
+    <ellipse cx="129" cy="144" rx="5.4" ry="7" fill="${sk.base}"/>
+    <ellipse cx="191" cy="144" rx="5.4" ry="7" fill="${sk.base}"/>
+    <path d="M132 118 C140 106 180 106 188 118" fill="none" stroke="${sk.shade}" stroke-width="2" opacity=".35"/>
+    <g>${faceSVG(face, sk)}</g>
+    <g>${hairFront(hair, hc)}</g>`;
+  const hatSVGStr = animal
+    ? `<g transform="translate(160,122) scale(1.3,1.08) translate(-160,-122)">${hatSVG(hat)}</g>`
+    : hatSVG(hat);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="xMidYMid meet"${cls} role="img" aria-label="K-fashion avatar">
     <defs>
@@ -474,7 +621,7 @@ function buildAvatar(parts, opts = {}) {
       <radialGradient id="${u}shadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     </defs>
     <ellipse cx="160" cy="537" rx="88" ry="13" fill="url(#${u}shadow)"/>
-    <g>${hairBack(hair, hc)}</g>
+    ${animal ? animalTail(sp, fur, pattern) : `<g>${hairBack(hair, hc)}</g>`}
     <g fill="none" stroke="${sk.base}" stroke-linecap="round" stroke-width="23">
       <path d="M146 294 C144 356 143 432 144 496"/>
       <path d="M174 294 C176 356 177 432 176 496"/>
@@ -488,30 +635,24 @@ function buildAvatar(parts, opts = {}) {
     <g>${topSVG(top, sk)}</g>
     <circle cx="106" cy="356" r="7" fill="${sk.base}"/>
     <circle cx="214" cy="356" r="7" fill="${sk.base}"/>
-    <ellipse cx="160" cy="140" rx="31" ry="37" fill="${sk.base}"/>
-    <ellipse cx="160" cy="140" rx="31" ry="37" fill="url(#${u}skin)"/>
-    <ellipse cx="129" cy="144" rx="5.4" ry="7" fill="${sk.base}"/>
-    <ellipse cx="191" cy="144" rx="5.4" ry="7" fill="${sk.base}"/>
-    <path d="M132 118 C140 106 180 106 188 118" fill="none" stroke="${sk.shade}" stroke-width="2" opacity=".35"/>
-    <g>${faceSVG(face, sk)}</g>
-    <g>${hairFront(hair, hc)}</g>
+    ${headSVG}
     <g>${glassesSVG(gl)}</g>
-    <g>${hatSVG(hat)}</g>
+    ${hatSVGStr}
+    ${animal && sp === 4 ? animalEars(4, fur) : ''}
     <g>${bagSVG(bag)}</g>
   </svg>`;
 }
 
+const PART_KEYS = ['skin', 'face', 'hair', 'hairColor', 'top', 'bottom', 'shoes', 'hat', 'glasses', 'bag', 'species', 'pattern'];
 function encodeParts(p) {
-  const keys = ['skin', 'face', 'hair', 'hairColor', 'top', 'bottom', 'shoes', 'hat', 'glasses', 'bag'];
-  return 'v1|' + keys.map(function (k) { return clamp(p[k], 99); }).join('.');
+  return 'v1|' + PART_KEYS.map(function (k) { return clamp(p[k], 99); }).join('.');
 }
 function decodeParts(str) {
   const out = Object.assign({}, DEFAULTS);
   if (!str || typeof str !== 'string') return out;
   const body = str.indexOf('|') >= 0 ? str.split('|')[1] : str;
   const arr = String(body).split('.').map(function (n) { return parseInt(n, 10); });
-  const keys = ['skin', 'face', 'hair', 'hairColor', 'top', 'bottom', 'shoes', 'hat', 'glasses', 'bag'];
-  keys.forEach(function (k, i) { if (Number.isFinite(arr[i])) out[k] = arr[i]; });
+  PART_KEYS.forEach(function (k, i) { if (Number.isFinite(arr[i])) out[k] = arr[i]; });
   return out;
 }
 
@@ -539,21 +680,21 @@ const SAMPLES = {
   temple: [
     { nick: '밤산책', tag: 'wish', parts: { skin: 1, face: 0, hair: 2, hairColor: 0, top: 2, bottom: 2, shoes: 2, hat: 5, glasses: 4, bag: 2 }, ko: '올해는 조금 덜 애쓰고도 괜찮은 사람이 되고 싶어요. 잘하고 있는지 스스로에게 물어보는 밤입니다.', en: 'This year I want to be someone who is okay without trying so hard. Tonight I am asking myself whether I am doing fine.' },
     { nick: '느린오후', tag: 'worry', parts: { skin: 0, face: 3, hair: 4, hairColor: 2, top: 6, bottom: 4, shoes: 4, hat: 5, glasses: 1, bag: 0 }, ko: '잘 풀리지 않는 일이 있어도, 오늘 밤만큼은 편히 자기를. 내일의 나에게 미루는 것도 용기라고 생각해요.', en: 'Even when something will not work out, sleep well tonight. Leaving it to tomorrow’s self is its own kind of courage.' },
-    { nick: '소원한스푼', tag: 'advice', parts: { skin: 2, face: 1, hair: 0, hairColor: 1, top: 0, bottom: 0, shoes: 0, hat: 0, glasses: 4, bag: 1 }, ko: '서두르지 않아도 된다는 걸 알려 주고 싶어요. 다들 자기 속도가 있고, 늦게 피는 꽃도 있습니다.', en: 'I want to say that you don’t have to hurry. Everyone has their own pace, and some flowers bloom late.' }
+    { nick: '소원한스푼', tag: 'advice', parts: { species: 1, skin: 2, pattern: 1, face: 1, hair: 0, hairColor: 1, top: 0, bottom: 0, shoes: 0, hat: 5, glasses: 4, bag: 1 }, ko: '서두르지 않아도 된다는 걸 알려 주고 싶어요. 다들 자기 속도가 있고, 늦게 피는 꽃도 있습니다.', en: 'I want to say that you don’t have to hurry. Everyone has their own pace, and some flowers bloom late.' }
   ],
   church: [
     { nick: '오후세시', tag: 'wish', parts: { skin: 1, face: 0, hair: 1, hairColor: 2, top: 3, bottom: 5, shoes: 3, hat: 5, glasses: 4, bag: 1 }, ko: '가족 모두 병 없이 한 해를 보내게 해 주세요. 크게 바라지 않습니다. 밥 잘 먹고 잘 자는 것만으로 충분합니다.', en: 'Let my whole family get through the year without illness. I am not asking for much — eating well and sleeping well is enough.' },
-    { nick: '작은불빛', tag: 'worry', parts: { skin: 3, face: 3, hair: 6, hairColor: 0, top: 4, bottom: 3, shoes: 0, hat: 1, glasses: 0, bag: 5 }, ko: '면접 결과가 아직 안 나왔어요. 기다리는 게 제일 어렵네요. 좋은 결과가 아니어도 제가 부족해서만은 아니라고 믿고 싶어요.', en: 'The interview result is not out yet. Waiting is the hardest part. Even if it is not good news, I want to believe it is not only because I fell short.' },
+    { nick: '작은불빛', tag: 'worry', parts: { species: 2, skin: 0, pattern: 0, face: 3, hair: 6, hairColor: 0, top: 4, bottom: 3, shoes: 0, hat: 5, glasses: 0, bag: 5 }, ko: '면접 결과가 아직 안 나왔어요. 기다리는 게 제일 어렵네요. 좋은 결과가 아니어도 제가 부족해서만은 아니라고 믿고 싶어요.', en: 'The interview result is not out yet. Waiting is the hardest part. Even if it is not good news, I want to believe it is not only because I fell short.' },
     { nick: '천천히', tag: 'advice', parts: { skin: 0, face: 2, hair: 5, hairColor: 5, top: 5, bottom: 1, shoes: 2, hat: 3, glasses: 4, bag: 0 }, ko: '남과 비교하는 마음을 내려놓는 연습 중입니다. 오늘 하루 잘 버틴 것만으로도 충분히 잘한 일이라고 말해 주고 싶어요.', en: 'I am practising putting down the habit of comparing myself. Getting through today is already enough of an achievement.' }
   ],
   cathedral: [
     { nick: '파란장미', tag: 'wish', parts: { skin: 2, face: 0, hair: 3, hairColor: 3, top: 7, bottom: 4, shoes: 4, hat: 5, glasses: 2, bag: 5 }, ko: '오래 사랑하는 법을 배우고 있어요. 서로의 서툰 부분까지 천천히 알아 가는 사이가 되면 좋겠습니다.', en: 'I am learning how to love for a long time. I hope we become people who slowly learn even each other’s clumsy parts.' },
     { nick: '고요', tag: 'worry', parts: { skin: 4, face: 3, hair: 0, hairColor: 0, top: 8, bottom: 3, shoes: 1, hat: 5, glasses: 4, bag: 3 }, ko: '잊고 지낸 사람의 이름을 오늘은 불러 봅니다. 미안했다고, 고마웠다고 이제야 말할 수 있을 것 같아요.', en: 'Today I say the name of someone I had stopped remembering. I think I can finally say I am sorry, and thank you.' },
-    { nick: '별자리', tag: 'advice', parts: { skin: 1, face: 4, hair: 2, hairColor: 4, top: 1, bottom: 0, shoes: 3, hat: 0, glasses: 0, bag: 0 }, ko: '누군가의 하루에 작은 쉼표가 되어 주고 싶어요. 큰 위로가 아니어도, 잠깐 숨을 고르는 자리 하나면 충분합니다.', en: 'I want to be a small comma in someone’s day. Not grand comfort — just a place to catch a breath for a moment.' }
+    { nick: '별자리', tag: 'advice', parts: { species: 4, skin: 0, pattern: 0, face: 4, hair: 2, hairColor: 4, top: 1, bottom: 0, shoes: 3, hat: 5, glasses: 0, bag: 0 }, ko: '누군가의 하루에 작은 쉼표가 되어 주고 싶어요. 큰 위로가 아니어도, 잠깐 숨을 고르는 자리 하나면 충분합니다.', en: 'I want to be a small comma in someone’s day. Not grand comfort — just a place to catch a breath for a moment.' }
   ],
   tree: [
     { nick: '여름숲', tag: 'wish', parts: { skin: 0, face: 1, hair: 1, hairColor: 3, top: 4, bottom: 3, shoes: 0, hat: 5, glasses: 4, bag: 4 }, ko: '내년 봄에는 새 집에서 창문을 열고 아침을 맞고 싶어요. 이사 준비가 잘 되어서 그날이 조금만 빨리 오면 좋겠습니다.', en: 'Next spring I want to open a window in a new home and greet the morning. I hope the move goes well and that day comes a little sooner.' },
-    { nick: '반딧불', tag: 'worry', parts: { skin: 2, face: 0, hair: 6, hairColor: 1, top: 6, bottom: 2, shoes: 2, hat: 5, glasses: 3, bag: 2 }, ko: '지금의 불안이 오래가지 않기를. 아무 일도 일어나지 않는 하루가 왔으면 좋겠다고, 요즘은 자주 생각합니다.', en: 'I hope this unease does not last long. Lately I often wish for a day when nothing at all happens.' },
+    { nick: '반딧불', tag: 'worry', parts: { species: 5, skin: 3, pattern: 0, face: 0, hair: 6, hairColor: 1, top: 6, bottom: 2, shoes: 2, hat: 5, glasses: 3, bag: 2 }, ko: '지금의 불안이 오래가지 않기를. 아무 일도 일어나지 않는 하루가 왔으면 좋겠다고, 요즘은 자주 생각합니다.', en: 'I hope this unease does not last long. Lately I often wish for a day when nothing at all happens.' },
     { nick: '리본하나', tag: 'advice', parts: { skin: 3, face: 3, hair: 5, hairColor: 0, top: 2, bottom: 5, shoes: 1, hat: 1, glasses: 4, bag: 5 }, ko: '좋아하는 일을 계속할 용기가 생기면 좋겠어요. 누군가의 응원이 아니라 내 안에서 올라오는 마음으로 시작하고 싶습니다.', en: 'I hope I find the courage to keep doing what I love — not from someone’s encouragement, but from something rising inside me.' }
   ]
 };
@@ -616,23 +757,59 @@ function toast(msg, isErr) {
 }
 
 /* ---------- 아바타 ---------- */
-function applyAvatar() {
+function applyAvatar(opts) {
   const host = $('#ksModel');
   if (!host) return;
   host.innerHTML = '<span class="ks-model__glow" aria-hidden="true"></span>' + buildAvatar(state.parts);
   STORE.set('koong_ks_avatar', encodeParts(state.parts));
+  renderLook({ flash: !(opts && opts.quiet) });
   syncStudio();
 }
 function avatarThumb(parts) {
-  return buildAvatar(parts, { viewBox: '86 76 148 148' });
+  const p = Object.assign({}, DEFAULTS, parts || {});
+  const sp = SPECIES[clamp(p.species, SPECIES.length)];
+  return buildAvatar(p, { viewBox: (sp && sp.thumb) || '86 76 148 148' });
+}
+
+/* 모바일 상단 고정 프리뷰 */
+function renderLook(opts) {
+  const host = $('#ksLookModel');
+  if (!host) return;
+  const lang = LANG();
+  host.innerHTML = buildAvatar(state.parts);
+  const sp = SPECIES[clamp(state.parts.species, SPECIES.length)];
+  const kicker = $('#ksLookKicker');
+  if (kicker) kicker.textContent = 'MY LOOK · ' + (sp ? sp[lang] : '');
+  const name = $('#ksLookName');
+  if (name) {
+    const t = TOPS[clamp(state.parts.top, TOPS.length)];
+    const b = BOTTOMS[clamp(state.parts.bottom, BOTTOMS.length)];
+    name.textContent = t[lang] + ' · ' + b[lang];
+  }
+  const badge = $('#ksLookBadge');
+  if (badge) {
+    const m = SANCTUARIES[state.sanctuary];
+    badge.textContent = m ? (lang === 'en' ? m.shortEn : m.shortKo) : '';
+  }
+  const look = $('#ksLook');
+  if (look) {
+    look.dataset.sanctuary = state.sanctuary;
+    if (opts && opts.flash) {
+      look.classList.remove('is-flash');
+      void look.offsetWidth;
+      look.classList.add('is-flash');
+    }
+  }
 }
 
 /* ---------- 스튜디오 ---------- */
 const ROWS = [
-  { key: 'skin', label: ['피부톤', 'Skin tone'], items: SKINS, swatch: true },
+  { key: 'species', label: ['캐릭터', 'Character'], items: SPECIES },
+  { key: 'skin', label: ['피부톤', 'Skin tone'], animalLabel: ['털 색', 'Fur colour'], items: SKINS, animalItems: FURS, swatch: 'base' },
+  { key: 'pattern', label: ['무늬', 'Pattern'], items: PATTERNS, animalOnly: true },
   { key: 'face', label: ['표정', 'Expression'], items: FACES },
-  { key: 'hair', label: ['헤어 스타일', 'Hairstyle'], items: HAIRS },
-  { key: 'hairColor', label: ['헤어 컬러', 'Hair colour'], items: HAIR_COLORS, swatch: 'base' },
+  { key: 'hair', label: ['헤어 스타일', 'Hairstyle'], items: HAIRS, animalHide: true },
+  { key: 'hairColor', label: ['헤어 컬러', 'Hair colour'], items: HAIR_COLORS, swatch: 'base', animalHide: true },
   { key: 'top', label: ['상의 · K-패션', 'Top · K-fashion'], items: TOPS, swatch: true },
   { key: 'bottom', label: ['하의', 'Bottoms'], items: BOTTOMS, swatch: true },
   { key: 'shoes', label: ['신발', 'Shoes'], items: SHOES, swatch: true },
@@ -640,19 +817,39 @@ const ROWS = [
   { key: 'glasses', label: ['안경 · 선글라스', 'Glasses'], items: GLASSES, swatch: true },
   { key: 'bag', label: ['가방 · 장신구', 'Bag · charm'], items: BAGS, swatch: true }
 ];
+function isAnimal(parts) { return (((parts || state.parts).species) || 0) > 0; }
+function rowItems(row, parts) {
+  return (isAnimal(parts) && row.animalItems) ? row.animalItems : row.items;
+}
+function rowLabel(row, parts) {
+  return (isAnimal(parts) && row.animalLabel) ? row.animalLabel : row.label;
+}
+function rowHidden(row, parts) {
+  const animal = isAnimal(parts);
+  if (row.animalOnly) return !animal;
+  if (row.animalHide) return animal;
+  return false;
+}
 function renderStudio() {
   const host = $('#ksRows');
   if (!host) return;
-  host.innerHTML = ROWS.map(function (row) {
-    const lang = LANG();
-    const chips = row.items.map(function (it, i) {
-      const dot = row.swatch ? '<i class="ks-chip__dot" style="--dot:' + (row.swatch === 'base' ? it.base : it.swatch) + '"></i>' : '';
-      return '<button class="ks-chip" type="button" data-row="' + row.key + '" data-idx="' + i + '" aria-pressed="false">' + dot + esc(it[lang]) + '</button>';
+  const lang = LANG();
+  const animal = isAnimal();
+  host.innerHTML = ROWS.filter(function (row) { return !rowHidden(row); }).map(function (row) {
+    const items = rowItems(row), label = rowLabel(row);
+    const chips = items.map(function (it, i) {
+      const dot = row.swatch ? '<i class="ks-chip__dot" style="--dot:' + esc(String(row.swatch === 'base' ? it.base : it.swatch) || 'transparent') + '"></i>' : '';
+      const ico = it.icon ? '<i class="ks-chip__ico" aria-hidden="true">' + it.icon + '</i>' : '';
+      return '<button class="ks-chip" type="button" data-row="' + row.key + '" data-idx="' + i + '" aria-pressed="false">' + dot + ico + esc(it[lang]) + '</button>';
     }).join('');
+    const note = (row.key === 'species' && animal)
+      ? '<p class="ks-row__note">' + T('동물 캐릭터는 귀·꼬리·수염과 털 색·무늬로 꾸며요. 헤어 대신 무늬를 고를 수 있습니다.', 'Animal characters get ears, tails, whiskers, fur colour and a pattern instead of hairstyles.') + '</p>'
+      : '';
     return '<div class="ks-row" data-rowwrap="' + row.key + '">' +
-      '<div class="ks-row__head"><span class="ks-row__title">' + esc(row.label[lang === 'en' ? 1 : 0]) + '</span>' +
+      '<div class="ks-row__head"><span class="ks-row__title">' + esc(label[lang === 'en' ? 1 : 0]) + '</span>' +
       '<span class="ks-row__val" data-rowval="' + row.key + '"></span></div>' +
-      '<div class="ks-chips" role="group" aria-label="' + esc(row.label[lang === 'en' ? 1 : 0]) + '">' + chips + '</div>' +
+      '<div class="ks-chips" role="group" aria-label="' + esc(label[lang === 'en' ? 1 : 0]) + '">' + chips + '</div>' +
+      note +
       '</div>';
   }).join('');
   syncStudio();
@@ -660,9 +857,11 @@ function renderStudio() {
 function syncStudio() {
   const lang = LANG();
   ROWS.forEach(function (row) {
-    const idx = state.parts[row.key];
+    if (rowHidden(row)) return;
+    const items = rowItems(row);
+    const idx = clamp(state.parts[row.key], items.length);
     const val = $('[data-rowval="' + row.key + '"]');
-    if (val) val.textContent = row.items[idx] ? row.items[idx][lang] : '';
+    if (val) val.textContent = items[idx] ? items[idx][lang] : '';
     $$('[data-row="' + row.key + '"]').forEach(function (b) {
       b.setAttribute('aria-pressed', Number(b.dataset.idx) === idx ? 'true' : 'false');
     });
@@ -687,6 +886,7 @@ function setSanctuary(key, opts) {
   const pl = $('#ksPostLabel');
   if (pl) pl.textContent = ITEM_ICON[key] + ' ' + T(m.postKo, m.postEn);
   if (typeof audio !== 'undefined') audio.setScene(key);
+  renderLook();
   renderStageObjects();
   renderBoard();
   updateBoardMeta();
@@ -1467,21 +1667,38 @@ function bind() {
     const key = b.dataset.row, idx = Number(b.dataset.idx);
     if (!key || !Number.isFinite(idx)) return;
     state.parts[key] = idx;
+    if (key === 'species') {
+      const s = SPECIES[idx];
+      if (s && idx > 0) state.parts.pattern = s.pattern || 0;
+      renderStudio();
+    }
     applyAvatar();
-    try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    const nb = document.querySelector('.ks-chip[data-row="' + key + '"][data-idx="' + idx + '"]');
+    if (nb) { try { nb.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e2) {} }
   });
   const rnd = $('#ksRandom');
   if (rnd) rnd.addEventListener('click', function () {
     const next = {};
-    ROWS.forEach(function (row) { next[row.key] = Math.floor(Math.random() * row.items.length); });
-    ['hat', 'glasses', 'bag'].forEach(function (k) { if (Math.random() < 0.35) next[k] = ROWS.find(function (r) { return r.key === k; }).items.length - 1; });
+    next.species = Math.floor(Math.random() * SPECIES.length);
+    if (next.species > 0) next.pattern = SPECIES[next.species].pattern || 0;
+    ROWS.forEach(function (row) {
+      if (row.key === 'species' || row.key === 'pattern') return;
+      if (rowHidden(row, next)) return;
+      next[row.key] = Math.floor(Math.random() * rowItems(row, next).length);
+    });
+    ['hat', 'glasses', 'bag'].forEach(function (k) {
+      const row = ROWS.find(function (r) { return r.key === k; });
+      if (row && Math.random() < 0.35) next[k] = row.items.length - 1;
+    });
     state.parts = Object.assign({}, DEFAULTS, next);
+    renderStudio();
     applyAvatar();
     toast(T('랜덤 K-룩을 입혔어요.', 'Random K-look applied.'));
   });
   const reset = $('#ksReset');
   if (reset) reset.addEventListener('click', function () {
     state.parts = Object.assign({}, DEFAULTS);
+    renderStudio();
     applyAvatar();
     toast(T('처음 코디로 돌아왔어요.', 'Back to the first look.'));
   });
@@ -1536,6 +1753,7 @@ function bind() {
   if (cert) cert.addEventListener('click', downloadCert);
   document.addEventListener('koong:lang', function () {
     renderStudio();
+    renderLook();
     renderStageObjects();
     renderBoard();
     updateBoardMeta();
@@ -1582,8 +1800,8 @@ window.KOONG_KS = {
   currentItems: currentItems,
   loadWishes: loadWishes,
   openWishAt: function (i) { openWish(currentItems()[i]); },
-  setParts: function (p) { state.parts = Object.assign({}, DEFAULTS, p); applyAvatar(); },
-  version: '1.0.0'
+  setParts: function (p) { state.parts = Object.assign({}, DEFAULTS, p); renderStudio(); applyAvatar(); },
+  version: '2.0.0'
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
