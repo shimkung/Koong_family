@@ -359,6 +359,7 @@
   .ks-react__btn:active{transform:scale(.97)}
   .ks-react__btn.is-on{background:var(--ks-a-soft);border-color:var(--ks-a)}
   .ks-react__btn[disabled]{opacity:1;cursor:default}
+  .ks-react__btn > span:not([aria-hidden]){min-width:0;overflow:hidden;text-overflow:ellipsis}
   .ks-react__btn em{position:absolute;top:-6px;right:-4px;font-style:normal;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#F4F1E8;color:#0A0A0C;font-size:.55rem;font-weight:900;line-height:17px;text-align:center;box-shadow:0 0 0 2px rgba(10,10,12,.6)}
   .ks-react__btn em[hidden]{display:none}
   .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
@@ -1198,10 +1199,10 @@
         <span aria-hidden="true">🕯️</span><span data-ko="같이 빌어주기" data-en="Pray along">같이 빌어주기</span><em id="ksPrayCount" hidden></em>
       </button>
       <button class="ks-react__btn ks-react__btn--lol" id="ksLaugh" type="button" data-kind="laugh" aria-pressed="false">
-        <span aria-hidden="true">🤣</span><span data-ko="빵 터짐" data-en="Cracked me up">빵 터짐</span><em id="ksLaughCount" hidden></em>
+        <span aria-hidden="true">🤣</span><span data-ko="빵 터짐" data-en="LOL">빵 터짐</span><em id="ksLaughCount" hidden></em>
       </button>
       <button class="ks-react__btn ks-react__btn--heart" id="ksHeart" type="button" data-kind="heart" aria-pressed="false">
-        <span aria-hidden="true">💛</span><span data-ko="힘내요" data-en="Cheer them on">힘내요</span><em id="ksHeartCount" hidden></em>
+        <span aria-hidden="true">💛</span><span data-ko="힘내요" data-en="Cheer on">힘내요</span><em id="ksHeartCount" hidden></em>
       </button>
     </div>
     <p class="ks-react__note" data-ko="응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요." data-en="Cheers add up for everyone. One device can cheer each wish once.">응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요.</p>
@@ -1299,6 +1300,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204e"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204f"></script>
 </body>
 </html>
