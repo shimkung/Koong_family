@@ -850,10 +850,29 @@ function timeAgo(ts) {
   const dt = new Date(ms);
   return dt.getFullYear() + '.' + String(dt.getMonth() + 1).padStart(2, '0') + '.' + String(dt.getDate()).padStart(2, '0');
 }
-function tagLabel(tag) {
+function newYearForWish(ts) {
+  const ms = toMillis(ts);
+  const d = ms ? new Date(ms) : new Date();
+  /* 11~12월에 건 소원은 다가오는 새해, 1~10월에 건 소원은 그해 새해로 읽는다 */
+  return d.getMonth() >= 10 ? d.getFullYear() + 1 : d.getFullYear();
+}
+function tagLabel(tag, ts) {
+  if (tag === 'newyear') return '🌅 ' + newYearForWish(ts) + T(' 새해소원', ' New Year Wish');
   if (tag === 'worry') return T('고민', 'Worry');
   if (tag === 'advice') return T('인생조언', 'Advice');
   return T('소원', 'Wish');
+}
+/* 말머리 칩의 연도는 날짜를 따라 자동으로 바뀐다 (HTML에는 연도를 적지 않는다) */
+function syncNewYearChips() {
+  const y = newYearForWish();
+  const ko = y + ' 새해소원', en = y + ' New Year Wish';
+  $$('.ks-tag[data-tag="newyear"]').forEach(function (b) {
+    const sp = b.querySelector('span:not([aria-hidden])');
+    if (!sp) return;
+    sp.setAttribute('data-ko', ko);
+    sp.setAttribute('data-en', en);
+    sp.textContent = T(ko, en);
+  });
 }
 function toast(msg, isErr) {
   const el = $('#ksToast');
@@ -1170,7 +1189,7 @@ function cardHTML(it) {
     '<span class="ks-card__thumb" aria-hidden="true">' + avatarThumb(parts) + '</span>' +
     '<span class="ks-card__body">' +
     '<span class="ks-card__top"><span class="ks-card__name">' + esc(nick) + '</span>' +
-    '<span class="ks-card__tag">' + esc(tagLabel(it.tag)) + '</span>' +
+    '<span class="ks-card__tag">' + esc(tagLabel(it.tag, it.createdAt)) + '</span>' +
     (it.sample ? '<span class="ks-card__tag" style="border-style:dashed">' + T('샘플', 'Sample') + '</span>' : '') +
     (mine ? '<span class="ks-card__mine">' + T('내 소원', 'Mine') + '</span>' : '') +
     '</span>' +
@@ -1193,7 +1212,7 @@ function openWish(it) {
   $('#ksModalKicker').textContent = s.kicker;
   $('#ksModalName').textContent = nick;
   $('#ksModalMeta').innerHTML =
-    '<span class="ks-card__tag">' + esc(tagLabel(it.tag)) + '</span>' +
+    '<span class="ks-card__tag">' + esc(tagLabel(it.tag, it.createdAt)) + '</span>' +
     '<span>' + esc(T(s.itemKo, s.itemEn)) + '</span><span>·</span>' +
     '<span>' + esc(it.sample ? T('샘플 미리보기 — 실제 글이 아닙니다', 'Sample preview — not a real post') : timeAgo(it.createdAt)) + '</span>' +
     (state.myIds.indexOf(it.id) >= 0 ? '<span class="ks-card__mine">' + T('내 소원', 'Mine') + '</span>' : '');
@@ -1264,6 +1283,25 @@ function setReacted(id, key, on) {
 function reactCountsOf(id) {
   return state.reactCounts[id] || { candle: 0, laugh: 0, heart: 0 };
 }
+function isMyWish(id) {
+  return !!(id && state.myIds.indexOf(id) >= 0);
+}
+const REACT_NOTE = {
+  ko: '응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요.',
+  en: 'Cheers add up for everyone. One device can cheer each wish once.',
+  mineKo: '내 소원에는 직접 응원할 수 없어요 (받은 응원만 확인)',
+  mineEn: 'You can’t cheer your own wish — this only shows the cheers you received.'
+};
+/* 내 소원 모달은 응원 버튼을 잠그고 받은 숫자만 읽기 전용으로 보여 준다 */
+function setReactNote(mine) {
+  const note = $('#ksReactNote');
+  if (!note) return;
+  const ko = mine ? REACT_NOTE.mineKo : REACT_NOTE.ko;
+  const en = mine ? REACT_NOTE.mineEn : REACT_NOTE.en;
+  note.setAttribute('data-ko', ko);
+  note.setAttribute('data-en', en);
+  note.textContent = T(ko, en);
+}
 async function loadReactions(id, opts) {
   if (!id) return;
   if (String(id).indexOf('sample') === 0) { renderReactionCounts(id); return; }
@@ -1312,31 +1350,35 @@ function renderReactionCounts(id) {
   const c = reactCountsOf(id);
   const row = $('#ksReact');
   if (!row) return;
+  const mine = isMyWish(id);
   Array.prototype.forEach.call(row.querySelectorAll('[data-kind]'), function (btn) {
     const k = btn.getAttribute('data-kind');
     const n = Number(c[k]) || 0;
     const em = btn.querySelector('em');
     if (em) { em.textContent = n ? String(n) : ''; em.hidden = !n; }
     const on = hasReacted(id, k);
-    btn.classList.toggle('is-on', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.disabled = on;
+    btn.classList.toggle('is-on', on && !mine);
+    btn.setAttribute('aria-pressed', on && !mine ? 'true' : 'false');
+    btn.disabled = mine || on;
   });
+  row.classList.toggle('is-readonly', mine);
   row.classList.toggle('is-offline', !!state.reactOffline[id]);
 }
 function renderWishExtras(it) {
   const reply = $('#ksModalReply');
   if (reply) reply.textContent = wishReply(it);
   const row = $('#ksReact');
-  const mine = it.id && state.myIds.indexOf(it.id) >= 0;
-  if (row) row.hidden = !!mine;
+  const mine = isMyWish(it.id);
+  if (row) row.hidden = false;
+  setReactNote(mine);
   state.modalItem = it;
   renderReactionCounts(it.id);
-  loadReactions(it.id);
+  loadReactions(it.id, { force: mine });
 }
 async function reactToWish(kind) {
   const it = state.modalItem;
   if (!it || !it.id) return;
+  if (isMyWish(it.id)) return;
   if (hasReacted(it.id, kind)) return;
   const c = state.reactCounts[it.id] || (state.reactCounts[it.id] = { candle: 0, laugh: 0, heart: 0, at: 0 });
   c[kind] = (Number(c[kind]) || 0) + 1;   /* 낙관적 UI: 먼저 올리고 DB에 쓴다 */
@@ -2318,6 +2360,7 @@ function bind() {
     renderLook();
     renderRitualButton();
     renderStageObjects();
+    syncNewYearChips();
     if (state.s3d) state.s3d.setWishes(currentItems(), state.myIds);
     renderBoard();
     updateBoardMeta();
@@ -2349,6 +2392,7 @@ function init() {
     el.placeholder = el.getAttribute(LANG() === 'en' ? 'data-en-placeholder' : 'data-ko-placeholder') || '';
   });
   setSanctuary('temple');
+  syncNewYearChips();
   updateCounters();
   renderRitualButton();
   setInterval(function () {

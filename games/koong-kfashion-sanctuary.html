@@ -364,7 +364,10 @@
   .ks-react__btn em[hidden]{display:none}
   .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
   .ks-react__btn--heart{border-color:rgba(255,214,102,.28)}
+  .ks-react.is-readonly .ks-react__btn{border-style:dashed;cursor:default;opacity:.95}
+  .ks-react.is-readonly .ks-react__btn em{box-shadow:0 0 0 2px rgba(10,10,12,.6)}
   .ks-react__note{margin:6px 0 0;font-size:.58rem;line-height:1.5;color:var(--ink-faint)}
+  .ks-react.is-readonly + .ks-react__note{color:#FFE9BE}
   @media (max-width:379px){
     .ks-react{flex-wrap:wrap}
     .ks-react__btn{flex:1 1 88px;font-size:.66rem;padding:0 5px;gap:3px}
@@ -904,6 +907,7 @@
               <button class="ks-tag" type="button" data-tag="wish" aria-pressed="true">🌱 <span data-ko="소원" data-en="Wish">소원</span></button>
               <button class="ks-tag" type="button" data-tag="worry" aria-pressed="false">🌧️ <span data-ko="고민" data-en="Worry">고민</span></button>
               <button class="ks-tag" type="button" data-tag="advice" aria-pressed="false">🕊️ <span data-ko="인생조언" data-en="Advice">인생조언</span></button>
+              <button class="ks-tag" type="button" data-tag="newyear" aria-pressed="false">🌅 <span data-ko="새해소원" data-en="New Year Wish">새해소원</span></button>
             </div>
           </div>
           <button class="ks-post" id="ksPost" type="submit">
@@ -1209,7 +1213,7 @@
         <span aria-hidden="true">💛</span><span data-ko="힘내요" data-en="Cheer on">힘내요</span><em id="ksHeartCount" hidden></em>
       </button>
     </div>
-    <p class="ks-react__note" data-ko="응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요." data-en="Cheers add up for everyone. One device can cheer each wish once.">응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요.</p>
+    <p class="ks-react__note" id="ksReactNote" data-ko="응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요." data-en="Cheers add up for everyone. One device can cheer each wish once.">응원은 모두에게 함께 보여요. 한 기기에서는 같은 응원을 소원마다 한 번만 누를 수 있어요.</p>
     <div class="ks-modal__foot">
       <span id="ksModalStamp"></span>
       <span>beathousemusic.today</span>
@@ -1238,6 +1242,7 @@
           <button class="ks-tag" type="button" data-tag="wish" aria-pressed="true">🌱 <span data-ko="소원" data-en="Wish">소원</span></button>
           <button class="ks-tag" type="button" data-tag="worry" aria-pressed="false">🌧️ <span data-ko="고민" data-en="Worry">고민</span></button>
           <button class="ks-tag" type="button" data-tag="advice" aria-pressed="false">🕊️ <span data-ko="인생조언" data-en="Advice">인생조언</span></button>
+          <button class="ks-tag" type="button" data-tag="newyear" aria-pressed="false">🌅 <span data-ko="새해소원" data-en="New Year Wish">새해소원</span></button>
         </div>
       </div>
       <button class="ks-post" id="ksQuickPost" type="submit">
@@ -1304,6 +1309,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204h"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204i"></script>
 </body>
 </html>
