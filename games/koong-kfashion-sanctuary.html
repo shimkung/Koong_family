@@ -365,6 +365,10 @@
   .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
   .ks-react__btn--heart{border-color:rgba(255,214,102,.28)}
   .ks-react__note{margin:6px 0 0;font-size:.58rem;line-height:1.5;color:var(--ink-faint)}
+  @media (max-width:379px){
+    .ks-react{flex-wrap:wrap}
+    .ks-react__btn{flex:1 1 88px;font-size:.66rem;padding:0 5px;gap:3px}
+  }
   .ks-lol{position:absolute;bottom:24%;font-size:1.35rem;pointer-events:none;animation:ksLol 1.5s ease-out forwards;z-index:2}
   @keyframes ksLol{0%{opacity:0;transform:translateY(12px) scale(.7)}22%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.25) rotate(10deg)}}
   .ks-modal__panel.is-lol{animation:ksLolShake .42s ease}
@@ -1300,6 +1304,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204g"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204h"></script>
 </body>
 </html>
