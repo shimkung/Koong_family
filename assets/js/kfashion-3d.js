@@ -21,6 +21,15 @@ const THEME = {
   tree: { skyTop: '#0A1C26', skyBot: '#102420', fog: '#0F1E1A', ground: '#14241C', accent: '#9FE8C4', hemiSky: '#A6DCC8', hemiGround: '#0B1511', moon: '#EAF6FF', star: '#E4F6FF' }
 };
 
+/* 3인칭 카메라 리그 — 성지별 기본 거리와 실내 천장 높이 */
+const TARGET_Y = 1.70;               // 시선이 머리 위쪽을 향해 아바타가 화면 중앙 아래에 선다
+const SCENE_CAM = {
+  temple: { dist: 5.6, insideMax: 4.2, ceil: 2.90 },
+  church: { dist: 5.6, insideMax: 4.2, ceil: 3.80 },
+  cathedral: { dist: 6.0, insideMax: 4.8, ceil: 6.50 },
+  tree: { dist: 6.2, insideMax: 6.2, ceil: 99 }
+};
+
 const BUBBLES = {
   ko: ['오늘도 평안하길 ✨', '작은 행운이 오길 🍀', '여기 바람이 참 좋다 🌙', '다들 좋은 꿈 꾸길', '이 자리는 조금 따뜻하네', '내일은 좀 가벼워지길', '누군가도 웃고 있겠지 🙂', '소원 하나 걸고 갈까'],
   en: ['Peace to you today ✨', 'A little luck, please 🍀', 'The air is lovely here 🌙', 'Sweet dreams, everyone', 'This spot feels warm', 'May tomorrow be lighter', 'Someone else is smiling too 🙂', 'Maybe I’ll leave a wish']
@@ -359,8 +368,8 @@ export function createSanctuary3D(cfg) {
     key: 'temple', paused: false, ready: false, inside: false,
     player: { x: 0, z: 5.4, rot: Math.PI, speed: 0, phase: 0, target: null },
     keys: Object.create(null), stick: { x: 0, y: 0 },
-    yaw: 0, pitch: 0.40, dist: 7.4, curDist: 7.4,
-    camPos: new THREE.Vector3(0, 3.4, 11.6), camTarget: new THREE.Vector3(0, 1.15, 4.0),
+    yaw: 0, pitch: 0.40, pitchEff: 0.40, dist: 5.6, curDist: 5.6,
+    camPos: new THREE.Vector3(0, 3.9, 8.2), camTarget: new THREE.Vector3(0, 1.70, 2.6),
     npcs: [], wishItems: [], wishSlots: [], wishMap: new Map(), flashMap: new Map(),
     ritualGroup: null, ritualPos: new THREE.Vector3(), spotPos: new THREE.Vector3(),
     nearSpot: false, time: 0, frames: 0, fpsT: 0, fps: 60, quality: 1,
@@ -369,7 +378,7 @@ export function createSanctuary3D(cfg) {
   };
   let pickRoots = st.pickables;
 
-  const player = { root: null, nodes: null, parts: null };
+  const player = { root: null, nodes: null, parts: null, halo: null };
 
   /* ---------- build helpers ---------- */
   function clearGroup(g) {
@@ -1439,7 +1448,16 @@ export function createSanctuary3D(cfg) {
       const ch = buildCharacter(v.parts, { scale: 0.94 + Math.random() * 0.1 });
       const a = -Math.PI * 0.46 + (i / Math.max(1, total - 1)) * Math.PI * 0.92;
       const r = 2.8 + (i % 3) * 1.25;
-      ch.root.position.set(Math.sin(a) * r * 1.15, 0, Math.cos(a) * r + 0.8);
+      // 내 아바타 바로 앞·뒤를 막지 않도록 최소 간격을 둔다
+      let sx = Math.sin(a) * r * 1.15, sz = Math.cos(a) * r + 0.8;
+      const pdx = sx - st.player.x, pdz = sz - st.player.z;
+      const pd = Math.hypot(pdx, pdz);
+      if (pd < 2.7) {
+        const k = 2.7 / (pd || 0.001);
+        sx = st.player.x + (pd ? pdx * k : (Math.random() - 0.5) * 3);
+        sz = st.player.z + (pd ? pdz * k : 2.4);
+      }
+      ch.root.position.set(sx, 0, sz);
       ch.root.rotation.y = Math.PI + a * 0.4;
       actorGroup.add(ch.root);
       const npc = {
@@ -1491,8 +1509,15 @@ export function createSanctuary3D(cfg) {
     if (player.root) { actorGroup.remove(player.root); disposeChar(player.root); }
     const ch = buildCharacter(parts, {});
     player.root = ch.root; player.nodes = ch.nodes;
-    player.root.position.set(st.player.x, 0, st.player.z);
+    player.root.position.set(st.player.x, floorY(st.player.x, st.player.z), st.player.z);
     player.root.rotation.y = st.player.rot;
+    // 내 아바타 표시 — 발밑의 은은한 링 (다른 순례자와 구분)
+    const halo = new THREE.Mesh(G.ring, M('#FFF1CC', { basic: true, opacity: 0.30, side: 'both', depthWrite: false }));
+    halo.rotation.x = -Math.PI / 2;
+    halo.scale.set(0.52, 0.52, 1);
+    halo.position.y = 0.025;
+    player.root.add(halo);
+    player.halo = halo;
     actorGroup.add(player.root);
     st.playerChar = ch;
   }
@@ -1538,16 +1563,27 @@ export function createSanctuary3D(cfg) {
     else buildTree();
     // player reset position per scene
     st.player.x = 0; st.player.z = key === 'tree' ? 5.2 : key === 'temple' ? 2.6 : 3.4;
-    st.player.rot = Math.PI; st.player.target = null;
+    st.player.rot = Math.PI; st.player.target = null; st.player.speed = 0;
     if (player.root) {
-      player.root.position.set(st.player.x, 0, st.player.z);
+      // resetWorld()가 actorGroup을 비우므로 내 아바타를 성지 무대에 다시 올린다
+      actorGroup.add(player.root);
+      player.root.position.set(st.player.x, floorY(st.player.x, st.player.z), st.player.z);
       player.root.rotation.y = st.player.rot;
     }
     st.wishSig = null;
     st.yaw = 0;
     st.pitch = key === 'tree' ? 0.34 : 0.40;
-    st.dist = key === 'tree' ? 9.2 : 7.4;
+    st.pitchEff = st.pitch;
+    const camCfg = SCENE_CAM[key] || SCENE_CAM.temple;
+    st.dist = camCfg.dist;
     st.curDist = st.dist;
+    // 첫 프레임부터 아바타가 제자리에 보이도록 카메라를 바로 세팅한다
+    st.camTarget.set(st.player.x, floorY(st.player.x, st.player.z) + TARGET_Y, st.player.z);
+    st.camPos.set(
+      st.camTarget.x + Math.sin(st.yaw) * Math.cos(st.pitch) * st.dist,
+      st.camTarget.y + Math.sin(st.pitch) * st.dist,
+      st.camTarget.z + Math.cos(st.yaw) * Math.cos(st.pitch) * st.dist
+    );
     cfg.onEnter && cfg.onEnter(key);
   }
 
@@ -1759,6 +1795,10 @@ export function createSanctuary3D(cfg) {
       player.root.position.x = p.x;
       player.root.position.z = p.z;
       player.root.position.y = lerp(player.root.position.y, fy, Math.min(1, dt * 10));
+      if (player.halo) {
+        const k = 0.52 + Math.sin(st.time * 2.2) * 0.04;
+        player.halo.scale.set(k, k, 1);
+      }
       poseCharacter(st.playerChar, st.time, dt, p.speed, false);
     }
     // spot proximity
@@ -1782,6 +1822,29 @@ export function createSanctuary3D(cfg) {
           };
           n.mode = Math.random() < 0.18 ? 'admire' : 'walk';
           n.wait = 1.6 + Math.random() * 3.4;
+          // 내 아바타 시야를 가리지 않게 2m 안쪽은 비워 둔다
+          const adx = n.target.x - st.player.x, adz = n.target.z - st.player.z;
+          const ad = Math.hypot(adx, adz);
+          if (ad < 2.0) {
+            const k = 2.0 / (ad || 0.001);
+            n.target.x = st.player.x + (ad ? adx * k : 2.0);
+            n.target.z = st.player.z + (ad ? adz * k : 0);
+          }
+          // 카메라와 내 아바타 사이를 가로지르는 자리도 피한다
+          const Ldx = st.player.x - camera.position.x, Ldz = st.player.z - camera.position.z;
+          const L2 = Ldx * Ldx + Ldz * Ldz;
+          if (L2 > 0.01) {
+            const t0 = clamp(((n.target.x - camera.position.x) * Ldx + (n.target.z - camera.position.z) * Ldz) / L2, 0, 1);
+            const cx0 = camera.position.x + Ldx * t0, cz0 = camera.position.z + Ldz * t0;
+            const gap = Math.hypot(n.target.x - cx0, n.target.z - cz0);
+            if (gap < 1.15 && t0 > 0.08) {
+              const ll = Math.sqrt(L2);
+              const nx0 = -Ldz / ll, nz0 = Ldx / ll;
+              const side = ((n.target.x - cx0) * nx0 + (n.target.z - cz0) * nz0) >= 0 ? 1 : -1;
+              n.target.x = cx0 + nx0 * side * 1.25;
+              n.target.z = cz0 + nz0 * side * 1.25;
+            }
+          }
         }
       } else {
         const dx = n.target.x - n.ch.root.position.x, dz = n.target.z - n.ch.root.position.z;
@@ -1796,6 +1859,10 @@ export function createSanctuary3D(cfg) {
         }
       }
       poseCharacter(n.ch, t + n.seed, dt, n.speed, !n.target && (n.mode === 'admire' || n.mode === 'idle'));
+      // 카메라에 너무 가까운 순례자는 비춘다 (얼굴이 화면을 가리는 것을 방지)
+      const dcam = Math.hypot(n.ch.root.position.x - camera.position.x, n.ch.root.position.z - camera.position.z);
+      const vis = dcam > 1.6;
+      if (n.ch.root.visible !== vis) n.ch.root.visible = vis;
       if (!n.target && n.mode === 'admire') {
         // face the sanctuary center
         const dx = 0 - n.ch.root.position.x, dz = (st.spotPos.z) - n.ch.root.position.z;
@@ -1831,7 +1898,7 @@ export function createSanctuary3D(cfg) {
     for (let i = 0; i < st.npcs.length; i++) {
       const n = st.npcs[i];
       if (!n.bubble) continue;
-      if (n.bubbleShow <= 0) { n.bubble.style.opacity = '0'; continue; }
+      if (n.bubbleShow <= 0 || !n.ch.root.visible) { n.bubble.style.opacity = '0'; continue; }
       pv.set(n.ch.root.position.x, n.ch.root.position.y + 2.32, n.ch.root.position.z);
       const d = pv.distanceTo(camera.position);
       pv.project(camera);
@@ -1847,18 +1914,23 @@ export function createSanctuary3D(cfg) {
     const p = st.player;
     const inside = (st.key === 'temple' && p.z < -4.4) || (st.key === 'church' && p.z < -3.2) || (st.key === 'cathedral' && p.z < -2.6);
     st.inside = inside;
-    const wantDist = st.dist * (inside ? 0.62 : 1);
+    const camCfg = SCENE_CAM[st.key] || SCENE_CAM.temple;
+    const wantDist = inside ? Math.min(st.dist, camCfg.insideMax) : st.dist;
     st.curDist = lerp(st.curDist, wantDist, Math.min(1, dt * 4));
-    const ty = p.y || 0;
-    const target = new THREE.Vector3(p.x, floorY(p.x, p.z) + 1.2, p.z);
+    const fy = floorY(p.x, p.z);
+    const target = new THREE.Vector3(p.x, fy + TARGET_Y, p.z);
     st.camTarget.lerp(target, Math.min(1, dt * 8));
-    const cp = Math.cos(st.pitch), sp2 = Math.sin(st.pitch);
+    // 실내에서는 고개를 너무 들어 지붕·들보가 시야를 가리지 않게 한다
+    const pitchGoal = inside ? Math.min(st.pitch, 0.20) : st.pitch;
+    st.pitchEff = lerp(st.pitchEff, pitchGoal, Math.min(1, dt * 6));
+    const cp = Math.cos(st.pitchEff), sp2 = Math.sin(st.pitchEff);
     const desired = new THREE.Vector3(
       st.camTarget.x + Math.sin(st.yaw) * cp * st.curDist,
       st.camTarget.y + sp2 * st.curDist,
       st.camTarget.z + Math.cos(st.yaw) * cp * st.curDist
     );
-    desired.y = Math.max(0.7, desired.y);
+    desired.y = Math.max(fy + 0.75, desired.y);
+    if (inside) desired.y = Math.min(desired.y, camCfg.ceil);
     // occlusion: shorten if a wall is in the way
     if (st.occluders.length) {
       const dirv = desired.clone().sub(st.camTarget);
@@ -1931,7 +2003,7 @@ export function createSanctuary3D(cfg) {
   document.addEventListener('visibilitychange', function () { last = performance.now(); });
 
   const api = {
-    version: '3.0.0',
+    version: '3.1.0',
     setSanctuary: function (key) { if (THEME[key]) { buildScene(key); resize(); } },
     setParts: function (parts) { setPlayerParts(parts); },
     setWishes: function (items, myIds) { setWishesItems(items || [], myIds || []); },
@@ -1964,6 +2036,7 @@ export function createSanctuary3D(cfg) {
       return {
         key: st.key, fps: st.fps, ready: st.ready, inside: st.inside,
         player: { x: +st.player.x.toFixed(2), z: +st.player.z.toFixed(2) },
+        playerInScene: !!(player.root && player.root.parent), version: api.version,
         npcs: st.npcs.length, wishes: st.wishItems.length, species: st.playerSpecies || 0,
         calls: renderer.info.render.calls, tris: renderer.info.render.triangles,
         nearSpot: st.nearSpot, pixelRatio: renderer.getPixelRatio(),
@@ -1999,8 +2072,31 @@ export function createSanctuary3D(cfg) {
       setCam: function (o) {
         o = o || {};
         if (o.yaw != null) st.yaw = o.yaw;
-        if (o.pitch != null) st.pitch = o.pitch;
+        if (o.pitch != null) { st.pitch = o.pitch; st.pitchEff = o.pitch; }
         if (o.dist != null) { st.dist = o.dist; st.curDist = o.dist; }
+      },
+      playerInfo: function () {
+        const r = host.getBoundingClientRect();
+        const out = { inScene: !!(player.root && player.root.parent), dist: null, screen: null, heightPx: null };
+        if (!player.root) return out;
+        const feet = new THREE.Vector3();
+        const head = new THREE.Vector3();
+        player.root.getWorldPosition(feet);
+        head.copy(feet); head.y += 2.0;
+        out.dist = +camera.position.distanceTo(feet).toFixed(2);
+        feet.project(camera); head.project(camera);
+        out.screen = { x: +((feet.x * 0.5 + 0.5) * r.width).toFixed(0), y: +((-feet.y * 0.5 + 0.5) * r.height).toFixed(0) };
+        out.head = { x: +((head.x * 0.5 + 0.5) * r.width).toFixed(0), y: +((-head.y * 0.5 + 0.5) * r.height).toFixed(0) };
+        out.heightPx = +(out.screen.y - out.head.y).toFixed(0);
+        out.stage = { w: Math.round(r.width), h: Math.round(r.height) };
+        return out;
+      },
+      camInfo: function () {
+        return {
+          pos: { x: +camera.position.x.toFixed(2), y: +camera.position.y.toFixed(2), z: +camera.position.z.toFixed(2) },
+          target: { x: +st.camTarget.x.toFixed(2), y: +st.camTarget.y.toFixed(2), z: +st.camTarget.z.toFixed(2) },
+          pitch: +st.pitchEff.toFixed(2), yaw: +st.yaw.toFixed(2), dist: +st.curDist.toFixed(2), inside: st.inside
+        };
       },
       sceneKeys: function () { return Object.keys(THEME); }
     },

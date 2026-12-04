@@ -2183,7 +2183,7 @@ async function init3D() {
   const mount = $('#ks3d'), stage = $('#ksStage');
   if (!mount || !stage) return;
   try {
-    const mod = await import('./kfashion-3d.js');
+    const mod = await import('./kfashion-3d.js?v=20261204k');
     const api = mod.createSanctuary3D({
       host: stage,
       mount: mount,
