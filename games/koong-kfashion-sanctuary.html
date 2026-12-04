@@ -352,14 +352,14 @@
 
   /* 소원 모달 — 성지의 재치 답글 · 반응 */
   .ks-modal__reply{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ks-a-line);background:var(--ks-a-soft);font-size:.84rem;line-height:1.55;color:var(--ks-a2);font-weight:700;word-break:keep-all}
-  .ks-react{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap}
+  .ks-react{--ks-a:#F2D68C;--ks-a-soft:rgba(242,214,140,.16);--ks-a-line:rgba(255,255,255,.16);display:flex;gap:6px;margin-top:12px;flex-wrap:nowrap}
   .ks-react[hidden]{display:none}
   .ks-react.is-offline .ks-react__btn{opacity:.72}
-  .ks-react__btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:0;flex:1 1 0;padding:0 7px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(255,255,255,.03);color:#fff;font-size:.7rem;font-weight:800;white-space:nowrap;transition:transform .12s ease,background .15s ease}
+  .ks-react__btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;min-width:0;flex:1 1 0;padding:0 7px;border-radius:999px;border:1px solid var(--ks-a-line);background:rgba(255,255,255,.03);color:#fff;font-size:.7rem;font-weight:800;white-space:nowrap;transition:transform .12s ease,background .15s ease}
   .ks-react__btn:active{transform:scale(.97)}
   .ks-react__btn.is-on{background:var(--ks-a-soft);border-color:var(--ks-a)}
   .ks-react__btn[disabled]{opacity:1;cursor:default}
-  .ks-react__btn em{font-style:normal;padding:1px 5px;border-radius:999px;background:var(--ks-a);color:#0A0A0C;font-size:.56rem;font-weight:900;line-height:1.5}
+  .ks-react__btn em{position:absolute;top:-6px;right:-4px;font-style:normal;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#F4F1E8;color:#0A0A0C;font-size:.55rem;font-weight:900;line-height:17px;text-align:center;box-shadow:0 0 0 2px rgba(10,10,12,.6)}
   .ks-react__btn em[hidden]{display:none}
   .ks-react__btn--lol{border-color:rgba(255,255,255,.2)}
   .ks-react__btn--heart{border-color:rgba(255,214,102,.28)}
@@ -1299,6 +1299,6 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261203e"></script>
-<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204d"></script>
+<script type="module" src="../assets/js/kfashion-sanctuary.js?v=20261204e"></script>
 </body>
 </html>
