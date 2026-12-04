@@ -35,47 +35,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep03',
+    id: 'dongsi-hoga-ep04',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 3화 · 지정인 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 3 · The Designee'
+      ko: '《동시호가》 4화 · 12,600 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 4 · 12,600'
     },
     desc: {
-      ko: '지정인이 회사를 떠나면 200억 전환사채는 잠긴 돈이 된다. 이사회를 하룻밤 앞당긴 정우진, 별지 제3조로 맞서는 문세아. 그리고 냉각기간 사흘째 밤, 12,600원이라는 숫자가 도착한다.',
-      en: 'If the designee leaves the company, the twenty-billion convertible bond becomes locked money. Woo-jin moves the board forward a night; Se-ah answers with Article 3 of the annex. On the third night of the cooling period, the number 12,600 arrives.'
+      ko: '전환가액 12,600원 하한선 확정과 함께 청람의 합산 지분이 9.11퍼센트로 뛴다. 새 지정인 통지서 속 서명의 진실을 쫓던 세아는 오후 세 시 냉각기간 해제 직전 서도윤과 마주 선다.',
+      en: 'With the 12,600 won conversion price floor confirmed, Cheongram’s combined stake jumps to 9.11 per cent. Tracing the signature on the designee notice, Se-ah meets Do-yun minutes before the cooling-off period ends.'
     },
-    href: 'novels/dongsi-hoga-ep03.html',
+    href: 'novels/dongsi-hoga-ep04.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '3화 공개', en: 'Ep. 3 out' },
+      { ko: '4화 공개', en: 'Ep. 4 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-04',
+    date: '2026-12-05',
     new: true
   },
   {
-    id: 'taejun-seorin-ep03',
+    id: 'taejun-seorin-ep04',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 3화 · 사흘의 첫 번째 밤 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 3 · The First Night of Three'
+      ko: '《냉혈의 온도》 4화 · 눈에 띄지 마 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 4 · Don’t Be Seen'
     },
     desc: {
-      ko: '벽 아래에서 잘려 나온 문장, 이 벽을 지운 사람은. 사진 속 벽에는 아무 이름도 없었고, 그날 저녁 벽에는 먼저 다녀간 사람이 있었다.',
-      en: 'A sentence cut away beneath the plaster: the one who erased this wall. The wall in the photograph carried no name at all — and that evening someone had already been to the wall before her.'
+      ko: '강화 석고 보존 안이 회장실에 오른 아침, 두 사람은 어두운 복도에서 다시 마주친다. 강태오 일행을 피해 좁은 수납실에 갇힌 순간, 그의 손이 벽이 아니라 그녀의 손목으로 먼저 온다.',
+      en: 'On the morning the plastering order reaches the chairman, they meet again in the dark corridor. Trapped in a narrow closet to avoid Tae-oh’s party, his hand comes first to her wrist, not the wall.'
     },
-    href: 'novels/taejun-seorin-ep03.html',
+    href: 'novels/taejun-seorin-ep04.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '3화 공개', en: 'Ep. 3 out' },
+      { ko: '4화 공개', en: 'Ep. 4 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-04',
+    date: '2026-12-05',
     new: true
   },
   {
