@@ -362,12 +362,12 @@
 
         <h2>다섯 번째 링까지는 누구나 걸린다</h2>
         <p>
-          첫 링은 지름 132픽셀, 자장의 여유도 30픽셀입니다. 회전은 1초에 두 바퀴 남짓. 화살표가 링을 향할 때 아무렇게나 톡 해도 대부분 잡힙니다.
+          첫 링은 지름 140픽셀, 자장의 여유도 38픽셀입니다. 링을 한 바퀴 도는 데 3초 반쯤 걸립니다. 화살표가 링 근처를 향할 때 톡 하면 대부분 잡힙니다.
           두 번째, 세 번째도 크게 다르지 않습니다. 이 다섯 판은 일부러 넉넉하게 만들어 두었습니다.
           규칙을 설명하지 않아도 손이 먼저 알아듣게 하려는 것입니다.
         </p>
         <p>
-          여섯 번째부터 링이 조금씩 작아집니다. 스무 번째쯤이면 지름이 80픽셀 아래로 내려가고, 회전은 1초에 세 바퀴 반을 넘습니다.
+          여섯 번째부터 링이 조금씩 작아집니다. 스무 번째쯤이면 지름이 90픽셀 아래로 내려가고, 한 바퀴 도는 데 1.7초 남짓으로 짧아집니다.
           여덟 번째 링부터는 링 자체가 좌우로 천천히 흔들리기 시작하고, 링 사이의 거리도 조금씩 벌어집니다.
           같은 타이밍으로 계속 눌러 왔다면 이 근처에서 한 번쯤 놓치게 됩니다. 그때부터는 눈으로 각도를 재고, 손이 그 각도를 기억해야 합니다.
         </p>
@@ -517,9 +517,9 @@
 
         <h2>Everyone gets the first five rings</h2>
         <p>
-          The first ring is 132 pixels across with a 30-pixel cushion, turning a little over twice a second. Rings two to five are barely different; they exist so
-          your hand learns the rule without being told. From the sixth the rings shrink, and by the twentieth the diameter is under 80 pixels and the spin is past
-          three and a half turns a second. From the eighth the rings themselves drift left and right, and the gaps widen. Anyone who has been tapping on muscle
+          The first ring is 140 pixels across with a 38-pixel cushion and takes about three and a half seconds per turn. Rings two to five are barely different;
+          they exist so your hand learns the rule without being told. From the sixth the rings shrink, and by the twentieth the diameter is under 90 pixels and a
+          full turn takes about 1.7 seconds. From the eighth the rings themselves drift left and right, and the gaps widen. Anyone who has been tapping on muscle
           memory alone loses one around there.
         </p>
 
@@ -845,12 +845,12 @@
     var x = clamp(px + dx, -128, 128);
     var gap = 196 + rand(0, 42) + Math.min(i * 2.2, 28);
     var y = (prev ? prev.y : 0) - gap;
-    var r = clamp(66 - i * 1.6, 34, 66);
-    var tol = clamp(30 - i * 0.45, 16, 30);
+    var r = i < 5 ? 70 : clamp(66 - (i - 5) * 1.55, 34, 66);
+    var tol = i < 5 ? 38 : clamp(30 - (i - 5) * 0.5, 16, 30);
     return {
       i: i, x: x, y: y, r: r, tol: tol,
       dir: (i % 2 === 0) ? 1 : -1,
-      spd: 2.15 + Math.min(i * 0.085, 1.5),
+      spd: i < 5 ? 1.85 : 2.15 + Math.min((i - 5) * 0.1, 1.5),
       amp: i >= 8 ? Math.min(7 + (i - 8) * 2.2, 26) : 0,
       ph: Math.random() * TAU,
       dr: 0.42 + Math.random() * 0.3,
@@ -1086,11 +1086,11 @@
         var sp = Math.hypot(core.vx, core.vy);
 
         /* 자장 유도: 멀 때만 살짝 휘고, 링 근처에서는 손이 정한 각도 그대로 */
-        var prox = clamp((d - 118) / 190, 0, 1);
+        var prox = clamp((d - 150) / 220, 0, 1);
         if (prox > 0 && sp > 1) {
           var want = Math.atan2(dy, dx);
           var cur = Math.atan2(core.vy, core.vx);
-          var maxTurn = (G.cur < 6 ? 3.6 : 3.0) * prox * dt;
+          var maxTurn = 1.55 * prox * dt;
           cur += clamp(wrapPi(want - cur), -maxTurn, maxTurn);
           core.vx = Math.cos(cur) * sp;
           core.vy = Math.sin(cur) * sp;
@@ -1107,9 +1107,9 @@
           capture(Tg, nd, impact);
         } else if (core.y < Tg.y - Tg.r - 40) {
           fail('miss');
-        } else if (G.fl.t > 2.4) {
+        } else if (G.fl.t > 1.8) {
           fail('slow');
-        } else if (Math.abs(core.x - tc.x) > 620 || core.y > ring(G.cur).y + 420) {
+        } else if (Math.abs(core.x - tc.x) > 520 || core.y > ring(G.cur).y + 380) {
           fail('out');
         }
       }
