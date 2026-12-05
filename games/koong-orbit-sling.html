@@ -977,16 +977,16 @@
     Snd.launch();
   }
 
-  function capture(T, d, impact) {
+  function capture(Tg, d, impact) {
     /* 가장 가까운 통과 거리 b — 자장 경계(RR)를 지나는 각도로 역산한다 */
-    var RR = T.r + T.tol;
+    var RR = Tg.r + Tg.tol;
     var b = RR * Math.sqrt(Math.max(0, 1 - impact * impact));
     var perfect = b >= RR * 0.58;   /* 자장 바깥쪽 42%에 걸쳐 들어옴 */
     G.cur += 1;
     ensure(G.cur + 3);
-    T.flash = 1;
+    Tg.flash = 1;
 
-    core.ang = Math.atan2(core.y - T.y, core.x - rcx(T));
+    core.ang = Math.atan2(core.y - Tg.y, core.x - rcx(Tg));
     core.state = 'orbit';
     core.vx = 0; core.vy = 0;
     core.pulling = 1;
@@ -995,22 +995,26 @@
     if (perfect) {
       G.mult = Math.min(G.mult + 1, 9);
       G.maxMult = Math.max(G.maxMult, G.mult);
-      G.score += 10 * G.mult;
+      addScore(10 * G.mult);
       G.slow = SLOW_MS;
       if (!REDUCED) G.shake = 3 + G.mult * 0.9;
       G.flash = REDUCED ? 0 : 0.12;
-      addWave(T, 'perfect');
+      addWave(Tg, 'perfect');
       burst(core.x, core.y, 24, MAG, 1.2);
       burst(core.x, core.y, 10, NEON, 0.9);
       pop(core.x, core.y - 24, T().perfect + ' ×' + G.mult, NEON, 21);
       Snd.perfect(G.mult);
     } else {
       G.mult = 1;
-      G.score += 10;
-      addWave(T, 'normal');
+      addScore(10);
+      addWave(Tg, 'normal');
       burst(core.x, core.y, 10, NEON, 0.8);
       Snd.catchRing(G.cur);
     }
+  }
+
+  function addScore(n) {
+    G.score += n;
     setScore(G.score);
     updateCombo();
   }
@@ -1030,10 +1034,10 @@
     }
     if (parts.length > 340) parts.splice(0, parts.length - 340);
   }
-  function addWave(T, kind) {
+  function addWave(Rg, kind) {
     waves.push({
-      x: rcx(T), y: T.y, t: 0, dur: kind === 'perfect' ? 0.72 : 0.48,
-      r0: T.r, r1: T.r + (kind === 'perfect' ? 120 : 70),
+      x: rcx(Rg), y: Rg.y, t: 0, dur: kind === 'perfect' ? 0.72 : 0.48,
+      r0: Rg.r, r1: Rg.r + (kind === 'perfect' ? 120 : 70),
       color: kind === 'perfect' ? MAG : NEON, w: kind === 'perfect' ? 3 : 2
     });
   }
@@ -1075,8 +1079,8 @@
         }
       } else if (core.state === 'fly') {
         G.fl.t += dt;
-        var T = ring(G.cur + 1);
-        var tc = { x: rcx(T), y: T.y };
+        var Tg = ring(G.cur + 1);
+        var tc = { x: rcx(Tg), y: Tg.y };
         var dx = tc.x - core.x, dy = tc.y - core.y;
         var d = Math.hypot(dx, dy);
         var sp = Math.hypot(core.vx, core.vy);
@@ -1094,14 +1098,14 @@
         core.x += core.vx * dt;
         core.y += core.vy * dt;
 
-        var RR = T.r + T.tol;
+        var RR = Tg.r + Tg.tol;
         var nd = Math.hypot(tc.x - core.x, tc.y - core.y);
         if (nd <= RR) {
           var radial = Math.atan2(tc.y - core.y, tc.x - core.x);
           var vAng = Math.atan2(core.vy, core.vx);
           var impact = Math.abs(Math.cos(wrapPi(vAng - radial)));
-          capture(T, nd, impact);
-        } else if (core.y < T.y - T.r - 40) {
+          capture(Tg, nd, impact);
+        } else if (core.y < Tg.y - Tg.r - 40) {
           fail('miss');
         } else if (G.fl.t > 2.4) {
           fail('slow');
@@ -1423,8 +1427,8 @@
     last = t;
     if (!(dt > 0)) dt = 0.016;
     if (dt > 0.05) dt = 0.05;
-    update(dt);
-    render();
+    try { update(dt); } catch (e) { ERR.push('update: ' + (e && e.message)); }
+    try { render(); } catch (e) { ERR.push('render: ' + (e && e.message)); }
     requestAnimationFrame(frame);
   }
 
