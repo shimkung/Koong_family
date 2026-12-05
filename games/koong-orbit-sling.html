@@ -191,7 +191,7 @@
   .os-rec{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--os-m);color:#fff;
     font-size:.68rem;font-weight:800;letter-spacing:.12em}
   .os-rec[hidden]{display:none}
-  .os-veil--over{background:radial-gradient(90% 60% at 50% 40%, rgba(20,6,14,.62), rgba(9,9,11,.94) 76%)}
+  .os-veil--over{background:radial-gradient(90% 60% at 50% 40%, rgba(14,4,10,.86), rgba(9,9,11,.96) 76%)}
 </style>
 </head>
 <body>
@@ -1223,7 +1223,7 @@
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
       ctx.strokeStyle = 'rgba(226,255,0,0.12)'; ctx.lineWidth = 10;
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
-      ctx.strokeStyle = 'rgba(226,255,0,' + (0.26 + 0.14 * hp) + ')'; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = 'rgba(226,255,0,' + (0.32 + 0.16 * hp) + ')'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
       ctx.strokeStyle = 'rgba(226,255,0,' + (0.14 + 0.1 * hp) + ')'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
       for (var hk = 0; hk < 24; hk++) {
@@ -1431,10 +1431,17 @@
   /* ============================================================
      13) 입력
      ============================================================ */
+  function aimErr() {
+    var R = ring(G.cur), Tg = ring(G.cur + 1);
+    var tx = -Math.sin(core.ang) * R.dir, ty = Math.cos(core.ang) * R.dir;
+    return wrapPi(Math.atan2(Tg.y - core.y, rcx(Tg) - core.x) - Math.atan2(ty, tx));
+  }
+
   function tap() {
     var t = now();
     if (t - G.lastTap < TAP_LOCK) return;
     G.lastTap = t;
+    G.tapInfo = { t: t, mode: G.mode, err: core.state === 'orbit' ? aimErr() : null, cur: G.cur, score: G.score };
     Snd.init(); Snd.resume();
     if (G.mode === 'idle' || G.mode === 'over') {
       if (t >= G.lock) start();
@@ -1513,6 +1520,7 @@
     get rings() { return G.rings; },
     get cur() { return G.cur; },
     get coreState() { return core.state; },
+    get lastTap() { return G.tapInfo || null; },
     get errors() { return ERR.slice(); },
     aim: function () {
       var R = ring(G.cur), Tg = ring(G.cur + 1);
