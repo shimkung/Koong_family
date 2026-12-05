@@ -57,47 +57,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep04',
+    id: 'dongsi-hoga-ep05',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 4화 · 12,600 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 4 · 12,600'
+      ko: '《동시호가》 5화 · 이사회 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 5 · The Board Meeting'
     },
     desc: {
-      ko: '전환가액 12,600원 하한선 확정과 함께 청람의 합산 지분이 9.11퍼센트로 뛴다. 새 지정인 통지서 속 서명의 진실을 쫓던 세아는 오후 세 시 냉각기간 해제 직전 서도윤과 마주 선다.',
-      en: 'With the 12,600 won conversion price floor confirmed, Cheongram’s combined stake jumps to 9.11 per cent. Tracing the signature on the designee notice, Se-ah meets Do-yun minutes before the cooling-off period ends.'
+      ko: '죽은 사람의 이름으로 300억이 예치되고, 인수자란에 낯선 이름이 오른다. 세아는 위조된 동의서를 꺼내지 않고, 서도윤은 자기 서명을 인정한 뒤 아무 권한도 넘기지 않는다.',
+      en: 'Thirty billion is deposited under a dead woman’s name and an unfamiliar name takes the subscriber field. Se-ah withholds the forged consent, and Do-yun admits his signature while handing over no authority at all.'
     },
-    href: 'novels/dongsi-hoga-ep04.html',
+    href: 'novels/dongsi-hoga-ep05.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '4화 공개', en: 'Ep. 4 out' },
+      { ko: '5화 공개', en: 'Ep. 5 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-05',
+    date: '2026-12-06',
     new: true
   },
   {
-    id: 'taejun-seorin-ep04',
+    id: 'taejun-seorin-ep05',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 4화 · 눈에 띄지 마 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 4 · Don’t Be Seen'
+      ko: '《냉혈의 온도》 5화 · 벽 속의 벽 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 5 · The Wall Behind the Wall'
     },
     desc: {
-      ko: '강화 석고 보존 안이 회장실에 오른 아침, 두 사람은 어두운 복도에서 다시 마주친다. 강태오 일행을 피해 좁은 수납실에 갇힌 순간, 그의 손이 벽이 아니라 그녀의 손목으로 먼저 온다.',
-      en: 'On the morning the plastering order reaches the chairman, they meet again in the dark corridor. Trapped in a narrow closet to avoid Tae-oh’s party, his hand comes first to her wrist, not the wall.'
+      ko: '정오 석고 시공을 앞두고 오서린은 1996년 덧칠 아래에서 두 번째 그림을 찾아낸다. 짙은 초록 저고리의 여인 초상, 그리고 벽 안에서 나온 아이의 리본과 1996년 신문 조각.',
+      en: 'Before the noon plastering, Seo-rin uncovers a second painting beneath the 1996 overpaint — a woman in dark green — and a child’s ribbon and a 1996 newspaper clipping hidden inside the wall.'
     },
-    href: 'novels/taejun-seorin-ep04.html',
+    href: 'novels/taejun-seorin-ep05.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '4화 공개', en: 'Ep. 4 out' },
+      { ko: '5화 공개', en: 'Ep. 5 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-05',
+    date: '2026-12-06',
     new: true
   },
   {
