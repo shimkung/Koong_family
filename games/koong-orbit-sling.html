@@ -940,6 +940,7 @@
     elOvMult.textContent = '×' + G.maxMult;
     elOvNew.hidden = !G.isNewBest;
     elWhy.textContent = reason === 'out' ? T().whyOut : (reason === 'slow' ? T().whySlow : T().whyMiss);
+    elCombo.classList.remove('on');
     elOver.hidden = false;
     consoleEl.classList.remove('is-idle');
     G.lock = now() + RESTART_LOCK;
