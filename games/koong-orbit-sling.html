@@ -188,8 +188,8 @@
     display:flex;flex-direction:column;gap:3px}
   .os-stats span{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:700}
   .os-stats strong{font-family:var(--font-latin);font-size:1.45rem;line-height:1;color:var(--ink);letter-spacing:.03em}
-  .os-rec{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--os-m);color:#fff;
-    font-size:.68rem;font-weight:800;letter-spacing:.12em}
+  .os-rec{display:inline-block;padding:5px 14px 4px;border-radius:999px;background:var(--os-m);color:#fff;
+    font-size:.7rem;font-weight:800;letter-spacing:.1em;line-height:1.5}
   .os-rec[hidden]{display:none}
   .os-veil--over{background:radial-gradient(90% 60% at 50% 40%, rgba(14,4,10,.86), rgba(9,9,11,.96) 76%)}
 </style>
@@ -981,7 +981,7 @@
     /* 가장 가까운 통과 거리 b — 자장 경계(RR)를 지나는 각도로 역산한다 */
     var RR = Tg.r + Tg.tol;
     var b = RR * Math.sqrt(Math.max(0, 1 - impact * impact));
-    var perfect = b >= RR * 0.58;   /* 자장 바깥쪽 42%에 걸쳐 들어옴 */
+    var perfect = b >= RR * 0.52;   /* 자장 바깥 절반에 걸쳐 들어옴 */
     G.cur += 1;
     ensure(G.cur + 3);
     Tg.flash = 1;
