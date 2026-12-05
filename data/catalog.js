@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'koong-orbit-sling',
+    cat: 'game',
+    emoji: '🪐',
+    title: {
+      ko: '네온 궤도 슬링 — 링을 도는 코어를 톡 하고 던지는 한 손 게임',
+      en: 'Neon Orbit Sling — a one-thumb ring-slinging arcade'
+    },
+    desc: {
+      ko: '빛나는 링을 도는 코어를 화면 아무 곳이나 톡 해서 접선 방향으로 날려, 다음 링의 자장에 걸어 보세요. 다음 링 가장자리에 아슬아슬하게 걸치면 0.4초 슬로우모션이 터지고 콤보 배수가 ×2, ×3으로 올라갑니다. 링을 놓치면 끝, 바로 다시. 출퇴근길 한 손, 설치 없이 무료.',
+      en: 'A glowing core circles a ring — tap anywhere and it flies off along the tangent into the next ring’s pull. Graze that ring’s edge and time drops into 0.4 seconds of slow motion while your combo climbs ×2, ×3. Miss and the run ends; retry instantly. One thumb, no install, free.'
+    },
+    href: 'games/koong-orbit-sling.html',
+    tag: { ko: '무료 원터치 게임', en: 'Free One-Tap Game' },
+    meta: [
+      { ko: '한 손 · 톡', en: 'One thumb · tap' },
+      { ko: '슬로우모션 콤보', en: 'Slow-mo combo' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-06',
+    new: true
+  },
+  {
     id: 'koong-kfashion-sanctuary',
     cat: 'game',
     emoji: '👗',
