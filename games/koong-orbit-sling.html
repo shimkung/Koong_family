@@ -103,6 +103,9 @@
   @media (min-width:761px){ .os-band{padding:26px 0 6px} .os-wrap{max-width:668px;margin:0 auto;padding:0 22px} }
   @media (max-width:760px){ .os-band{padding:0} .os-wrap{padding:0} }
 
+  .os-hud{transition:opacity .3s ease}
+  .os-console.is-idle .os-hud{opacity:0;pointer-events:none}
+
   .os-console{
     position:relative;display:block;width:100%;overflow:hidden;
     height:calc(100vh - var(--header-h) - 1px);height:calc(100svh - var(--header-h) - 1px);
@@ -865,17 +868,19 @@
   function sx(x) { return x - cam.x + W / 2; }
   function sy(y) { return y - cam.y + H / 2; }
 
-  function resetWorld() {
+  function resetWorld(idleRing) {
     G.ringList = [];
     ensure(4);
     G.cur = 0;
     var R = G.ringList[0];
-    core.ang = Math.PI / 2;
+    if (idleRing) { R.r = Math.min(W * 0.36, H * 0.26, 165); R.tol = 0; R.amp = 0; }
+    core.ang = -Math.PI / 2;
     core.rx = R.r; core.ry = R.y;
     core.x = rcx(R) + Math.cos(core.ang) * R.r;
     core.y = R.y + Math.sin(core.ang) * R.r;
     core.vx = 0; core.vy = 0; core.state = 'orbit'; core.pulling = 0;
-    cam.x = rcx(R); cam.y = R.y - H * 0.10;
+    cam.x = rcx(R);
+    cam.y = idleRing ? R.y : R.y - H * 0.10;
     trail = []; pops = []; parts = []; waves = [];
     G.time = 0; G.ts = 1; G.slow = 0; G.shake = 0; G.flash = 0;
     G.fl = { t: 0 };
@@ -909,6 +914,7 @@
     G.hintUntil = now() + 2600;
     elIdle.hidden = true;
     elOver.hidden = true;
+    consoleEl.classList.remove('is-idle');
     elCombo.classList.remove('on');
     elOvNew.hidden = true;
     setScore(0);
@@ -935,6 +941,7 @@
     elOvNew.hidden = !G.isNewBest;
     elWhy.textContent = reason === 'out' ? T().whyOut : (reason === 'slow' ? T().whySlow : T().whyMiss);
     elOver.hidden = false;
+    consoleEl.classList.remove('is-idle');
     G.lock = now() + RESTART_LOCK;
   }
 
@@ -1049,7 +1056,7 @@
 
     if (G.mode === 'idle') {
       var R0 = ring(0);
-      core.ang += 1.15 * dt;
+      core.ang += 0.62 * dt;
       core.x = rcx(R0) + Math.cos(core.ang) * R0.r;
       core.y = R0.y + Math.sin(core.ang) * R0.r;
     } else if (G.mode === 'playing') {
@@ -1210,6 +1217,23 @@
         ctx.lineTo(x + Math.cos(a) * (r + 11), y + Math.sin(a) * (r + 11));
         ctx.stroke();
       }
+    } else if (kind === 'halo') {
+      var hp = 0.5 + 0.5 * Math.sin(G.time * 1.6);
+      ctx.strokeStyle = 'rgba(226,255,0,0.06)'; ctx.lineWidth = 22;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,255,0,0.12)'; ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,255,0,' + (0.26 + 0.14 * hp) + ')'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(226,255,0,' + (0.14 + 0.1 * hp) + ')'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+      for (var hk = 0; hk < 24; hk++) {
+        var ha = hk / 24 * TAU + G.time * 0.35;
+        var hl = hk % 3 === 0 ? 12 : 6;
+        ctx.beginPath();
+        ctx.moveTo(x + Math.cos(ha) * (r + 10), y + Math.sin(ha) * (r + 10));
+        ctx.lineTo(x + Math.cos(ha) * (r + 10 + hl), y + Math.sin(ha) * (r + 10 + hl));
+        ctx.stroke();
+      }
     } else if (kind === 'cur') {
       ctx.strokeStyle = 'rgba(77,243,255,0.14)'; ctx.lineWidth = 12;
       ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke();
@@ -1229,7 +1253,8 @@
   }
 
   function drawRings() {
-    var base = G.mode === 'idle' ? 0 : G.cur;
+    if (G.mode === 'idle') { drawRing(ring(0), 'halo', 1); return; }
+    var base = G.cur;
     var i, R, kind;
     /* 먼 링부터 */
     for (i = base + 3; i >= base; i--) {
@@ -1448,7 +1473,8 @@
 
   window.addEventListener('resize', function () {
     resize();
-    if (G.mode !== 'playing') { var R = ring(G.cur); cam.x = rcx(R); cam.y = R.y - H * 0.10; }
+    if (G.mode === 'idle') { resetWorld(true); }
+    else if (G.mode === 'over') { var R = ring(G.cur); cam.x = rcx(R); cam.y = R.y - H * 0.10; }
   });
   window.addEventListener('orientationchange', function () { setTimeout(resize, 250); });
 
@@ -1468,7 +1494,8 @@
      14) 부팅
      ============================================================ */
   resize();
-  resetWorld();
+  resetWorld(true);
+  consoleEl.classList.add('is-idle');
   elSnd.setAttribute('aria-pressed', Snd.muted ? 'false' : 'true');
   setBest(G.best);
   updateIdleBest();
