@@ -57,47 +57,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep05',
+    id: 'dongsi-hoga-ep06',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 5화 · 이사회 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 5 · The Board Meeting'
+      ko: '《동시호가》 6화 · 주주명부 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 6 · The Shareholder Register'
     },
     desc: {
-      ko: '죽은 사람의 이름으로 300억이 예치되고, 인수자란에 낯선 이름이 오른다. 세아는 위조된 동의서를 꺼내지 않고, 서도윤은 자기 서명을 인정한 뒤 아무 권한도 넘기지 않는다.',
-      en: 'Thirty billion is deposited under a dead woman’s name and an unfamiliar name takes the subscriber field. Se-ah withholds the forged consent, and Do-yun admits his signature while handing over no authority at all.'
+      ko: '주주명부 등사본에서 죽은 이름의 백이십만 주와, 그 위에 걸린 질권자 문세아가 드러난다. 세아는 삼 년 전 금고를 연 카드가 누구 것인지 확인한다.',
+      en: 'A copy of the shareholder register shows a dead woman’s 1.2 million shares — and a pledge in Se-ah’s own name. She checks whose card opened the vault three years ago.'
     },
-    href: 'novels/dongsi-hoga-ep05.html',
+    href: 'novels/dongsi-hoga-ep06.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '5화 공개', en: 'Ep. 5 out' },
+      { ko: '6화 공개', en: 'Ep. 6 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-06',
+    date: '2026-12-07',
     new: true
   },
   {
-    id: 'taejun-seorin-ep05',
+    id: 'taejun-seorin-ep06',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 5화 · 벽 속의 벽 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 5 · The Wall Behind the Wall'
+      ko: '《냉혈의 온도》 6화 · 태성家 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 6 · The House of Taesung'
     },
     desc: {
-      ko: '정오 석고 시공을 앞두고 오서린은 1996년 덧칠 아래에서 두 번째 그림을 찾아낸다. 짙은 초록 저고리의 여인 초상, 그리고 벽 안에서 나온 아이의 리본과 1996년 신문 조각.',
-      en: 'Before the noon plastering, Seo-rin uncovers a second painting beneath the 1996 overpaint — a woman in dark green — and a child’s ribbon and a 1996 newspaper clipping hidden inside the wall.'
+      ko: '두 겹의 석고가 벽을 덮은 날, 태준은 1996년의 신문 조각과 리본을 들고 본가로 향한다. 회장은 이미 철거 명령서에 서명해 두었고, 태오는 다음 날 감정관을 들인다.',
+      en: 'The day two coats of plaster seal the wall, Tae-jun carries a 1996 clipping and a ribbon to the family house. The chairman has already signed the demolition order — and Tae-oh brings in appraisers the next morning.'
     },
-    href: 'novels/taejun-seorin-ep05.html',
+    href: 'novels/taejun-seorin-ep06.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '5화 공개', en: 'Ep. 5 out' },
+      { ko: '6화 공개', en: 'Ep. 6 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-06',
+    date: '2026-12-07',
     new: true
   },
   {
