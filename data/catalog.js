@@ -79,47 +79,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep06',
+    id: 'dongsi-hoga-ep07',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 6화 · 주주명부 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 6 · The Shareholder Register'
+      ko: '《동시호가》 7화 · 3년 전, 그 밤 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 7 · Three Years Ago, That Night'
     },
     desc: {
-      ko: '주주명부 등사본에서 죽은 이름의 백이십만 주와, 그 위에 걸린 질권자 문세아가 드러난다. 세아는 삼 년 전 금고를 연 카드가 누구 것인지 확인한다.',
-      en: 'A copy of the shareholder register shows a dead woman’s 1.2 million shares — and a pledge in Se-ah’s own name. She checks whose card opened the vault three years ago.'
+      ko: '삼 년 전 금고를 연 카드와 두 장짜리 별지의 서명 출처를 세아가 쫓는다. 서도윤이 처음으로 그 밤을 말하고, 그녀가 서명한 것의 정체가 드러난다.',
+      en: 'Se-ah traces the card that opened the vault and the signature on the two-page annex. Do-yun finally speaks of that night — and of what she actually signed.'
     },
-    href: 'novels/dongsi-hoga-ep06.html',
+    href: 'novels/dongsi-hoga-ep07.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '6화 공개', en: 'Ep. 6 out' },
-      { ko: '총 60화 예정', en: '60 planned' },
-      { ko: '약 9분', en: '9 min' }
-    ],
-    date: '2026-12-07',
-    new: true
-  },
-  {
-    id: 'taejun-seorin-ep06',
-    cat: 'novel',
-    emoji: '📖',
-    title: {
-      ko: '《냉혈의 온도》 6화 · 태성家 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 6 · The House of Taesung'
-    },
-    desc: {
-      ko: '두 겹의 석고가 벽을 덮은 날, 태준은 1996년의 신문 조각과 리본을 들고 본가로 향한다. 회장은 이미 철거 명령서에 서명해 두었고, 태오는 다음 날 감정관을 들인다.',
-      en: 'The day two coats of plaster seal the wall, Tae-jun carries a 1996 clipping and a ribbon to the family house. The chairman has already signed the demolition order — and Tae-oh brings in appraisers the next morning.'
-    },
-    href: 'novels/taejun-seorin-ep06.html',
-    tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
-    meta: [
-      { ko: '6화 공개', en: 'Ep. 6 out' },
+      { ko: '7화 공개', en: 'Ep. 7 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-07',
+    date: '2026-12-08',
+    new: true
+  },
+  {
+    id: 'taejun-seorin-ep07',
+    cat: 'novel',
+    emoji: '📖',
+    title: {
+      ko: '《냉혈의 온도》 7화 · 위작 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 7 · The Forgery'
+    },
+    desc: {
+      ko: '재단 감정관 두 사람이 월하당에 들어온다. 태준은 그림을 보지 않고 벽이 위작이 아님을 세우고, 감정서 첫 줄에 서린의 아버지 이름이 오른다.',
+      en: 'Two foundation appraisers enter Wolhadang. Tae-jun makes his case without looking at the painting — and the first line of their report carries Seo-rin’s father’s name.'
+    },
+    href: 'novels/taejun-seorin-ep07.html',
+    tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
+    meta: [
+      { ko: '7화 공개', en: 'Ep. 7 out' },
+      { ko: '총 60화 예정', en: '60 planned' },
+      { ko: '약 8분', en: '8 min' }
+    ],
+    date: '2026-12-08',
     new: true
   },
   {
