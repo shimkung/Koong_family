@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'koong-gravity-flip',
+    cat: 'game',
+    emoji: '🌀',
+    title: {
+      ko: '중력 반전 루프 — 누르면 위로, 떼면 아래로 달리는 한 손 게임',
+      en: 'Gravity Flip Loop — hold to rise, release to fall'
+    },
+    desc: {
+      ko: '화면을 누르고 있는 동안 중력이 뒤집혀 천장으로 떠오르고, 손을 떼면 바닥으로 떨어집니다. 천장과 바닥 두 레일 사이를 오가며 시안빛 루프 코어를 먹어 콤보를 쌓고, 핑크 레이저 기둥·떠 있는 회전 코어·상하 게이트를 피해 최대한 멀리 달려 보세요. 조작은 누르기와 떼기 둘뿐이라 지하철 손잡이를 잡은 한 손으로도 됩니다. 설치 없이 무료, 기록은 기기에만.',
+      en: 'Hold the screen and gravity flips, lifting you to the ceiling; let go and you drop to the floor. Ride between the two rails, eat cyan loop cores to build a combo, and weave past pink laser pillars, drifting cores and gap gates. Two states — hold and release — so one thumb is enough on the way to work. Free, no install, records kept on your device.'
+    },
+    href: 'games/koong-gravity-flip.html',
+    tag: { ko: '무료 한 손 게임', en: 'Free One-Thumb Game' },
+    meta: [
+      { ko: '누르고 있기', en: 'Hold to rise' },
+      { ko: '코어 콤보', en: 'Core combo' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-08',
+    new: true
+  },
+  {
     id: 'koong-orbit-sling',
     cat: 'game',
     emoji: '🪐',
