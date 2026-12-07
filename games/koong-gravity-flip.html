@@ -119,6 +119,8 @@
   #gflCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 
   /* 상단 HUD */
+  .gfl-hud{transition:opacity .3s ease}
+  .gfl-console.is-veiled .gfl-hud{opacity:0;pointer-events:none}
   .gfl-hud{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;
     gap:8px;padding:14px 12px 18px 16px;pointer-events:none;
     background:linear-gradient(180deg, rgba(7,7,11,.72), rgba(7,7,11,0));}
@@ -244,7 +246,7 @@
 <main>
 <section class="gfl-band" id="play">
   <div class="gfl-wrap">
-    <div class="gfl-console" id="gflConsole" role="application" aria-label="중력 반전 루프 게임" data-ko-aria="중력 반전 루프 게임" data-en-aria="Gravity Flip Loop game">
+    <div class="gfl-console is-veiled" id="gflConsole" role="application" aria-label="중력 반전 루프 게임" data-ko-aria="중력 반전 루프 게임" data-en-aria="Gravity Flip Loop game">
 
       <canvas id="gflCanvas" role="img" aria-label="천장과 바닥 레일 사이를 달리는 빛의 구슬이 그려지는 게임 화면. 화면을 누르고 있으면 위로, 떼면 아래로 움직입니다" data-ko-aria="천장과 바닥 레일 사이를 달리는 빛의 구슬이 그려지는 게임 화면. 화면을 누르고 있으면 위로, 떼면 아래로 움직입니다" data-en-aria="Game screen with a glowing orb running between ceiling and floor rails. Hold anywhere to rise, release to fall."></canvas>
 
@@ -954,6 +956,7 @@
     comboEl.classList.remove('on');
     idleVeil.hidden = true;
     overVeil.hidden = true;
+    stageEl.classList.remove('is-veiled');
     hintEl.style.opacity = '1';
     playTone(340, 680, 0.12, 'triangle', 0.08);
   }
@@ -1077,6 +1080,7 @@
     idleVeil.hidden = true;
     hintEl.style.opacity = '0';
     overVeil.hidden = false;
+    stageEl.classList.add('is-veiled');
     comboEl.classList.remove('on');
   }
 
