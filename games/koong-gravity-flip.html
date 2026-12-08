@@ -106,17 +106,30 @@
   .gfl-console{
     position:relative;display:block;width:100%;overflow:hidden;
     height:calc(100vh - var(--header-h) - 1px);height:calc(100svh - var(--header-h) - 1px);
-    min-height:520px;max-height:900px;background:radial-gradient(circle at 50% 50%, #121220 0%, #07070B 72%);
+    min-height:520px;min-height:min(520px, calc(100svh - var(--header-h) - 1px));
+    max-height:900px;background:radial-gradient(circle at 50% 50%, #121220 0%, #07070B 72%);
     border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
-    touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
-    cursor:pointer;
+    /* 대기·결과 화면: 세로 스크롤은 살려 두고(본문으로 내려갈 수 있게) 더블탭 확대만 막는다
+       (overscroll-behavior 를 여기 걸면 크롬이 페이지 스크롤까지 막아 버려서 플레이 중에만 건다) */
+    touch-action:manipulation;overscroll-behavior:auto;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;
+    -webkit-tap-highlight-color:transparent;cursor:pointer;
   }
+  /* 플레이 중: 스크롤·당겨서 새로고침·롱프레스 메뉴·확대를 전부 차단 */
+  .gfl-console.is-live{touch-action:none;overscroll-behavior:none}
+  .gfl-console.is-live .gfl-hud{padding-top:calc(14px + env(safe-area-inset-top, 0px))}
   @media (min-width:761px){
     .gfl-console{border:1px solid rgba(255,255,255,.12);border-radius:22px;
       height:min(calc(100svh - var(--header-h) - 46px), 860px);
       box-shadow:0 40px 90px -60px rgba(0,240,255,.4)}
   }
-  #gflCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+  /* 모바일에서 한 손으로 할 때는 플레이 동안 스테이지를 화면 전체로 띄운다 */
+  @media (max-width:760px){
+    body.gfl-live{overflow:hidden;overscroll-behavior:none;touch-action:none}
+    body.gfl-live .gfl-band{position:fixed;inset:0;z-index:70;background:#07070B;padding:0}
+    body.gfl-live .gfl-console{height:100dvh;height:100svh;max-height:none;min-height:0;border-top:0;border-bottom:0}
+  }
+  #gflCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;touch-action:none}
 
   /* 상단 HUD */
   .gfl-hud{transition:opacity .3s ease}
@@ -891,13 +904,14 @@
     var rect = stageEl.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = Math.max(240, rect.width);
-    H = Math.max(360, rect.height);
+    H = Math.max(300, rect.height);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    railTop = Math.max(78, Math.round(H * 0.15));
-    railBot = Math.min(H - 54, Math.round(H * 0.85));
+    railTop = Math.max(70, Math.round(H * 0.15));
+    railBot = Math.min(H - 48, Math.round(H * 0.85));
+    if (railBot - railTop < 190) { railTop = Math.round(H * 0.14); railBot = Math.round(H * 0.86); }
 
     player.x = Math.max(44, Math.round(W * 0.24));
     if (player.y < railTop + player.r) player.y = railTop + player.r;
@@ -936,13 +950,20 @@
     }
   }
 
+  function setLive(on) {
+    stageEl.classList.toggle('is-live', !!on);
+    if (document.body) document.body.classList.toggle('gfl-live', !!on);
+  }
+
   function startGame() {
     state = 'playing';
     holding = false;
+    holdPointer = null;
     score = 0; distScore = 0; combo = 0; maxCombo = 0;
     speed = 235; elapsed = 0;
     spawnTimer = 1.25; coreTimer = 0.5; shake = 0;
 
+    setLive(true);
     resize();
     player.y = railBot - player.r;
     player.vy = 0;
@@ -958,6 +979,8 @@
     overVeil.hidden = true;
     stageEl.classList.remove('is-veiled');
     hintEl.style.opacity = '1';
+    /* 고정 전체화면으로 바뀐 뒤의 실제 크기를 한 프레임 뒤에 다시 잰다 */
+    requestAnimationFrame(resize);
     playTone(340, 680, 0.12, 'triangle', 0.08);
   }
 
@@ -973,27 +996,62 @@
     }
   }
 
-  stageEl.addEventListener('pointerdown', function (e) {
-    if (e.target.closest && e.target.closest('button')) return;
-    if (state === 'playing') {
-      if (e.cancelable) e.preventDefault();
-      setHold(true);
-    } else if (state === 'idle') {
-      startGame();
-    } else if (state === 'over' && performance.now() - overAt > LOCK_MS) {
-      startGame();
-    }
-  }, { passive: false });
+  /* ----------------------------------------------------------
+     입력 — 누르고 있는 동안이 유일한 조작.
+     게임 중에는 이 스테이지 위에서 페이지가 스크롤·새로고침·확대되지 않는다.
+     ---------------------------------------------------------- */
+  var holdPointer = null;   /* 지금 누르고 있는 포인터 id (없으면 null) */
 
-  window.addEventListener('pointerup', function () { setHold(false); });
-  window.addEventListener('pointercancel', function () { setHold(false); });
+  function isUiTarget(el) { return !!(el && el.closest && el.closest('button')); }
+
+  function beginHold(e) {
+    if (holdPointer !== null) return;                 /* 이미 누른 손가락이 있으면 무시(멀티터치) */
+    holdPointer = (e && e.pointerId !== undefined) ? e.pointerId : 'key';
+    setHold(true);
+  }
+  function endHold() {
+    if (holdPointer === null) return;
+    holdPointer = null;
+    setHold(false);
+  }
+
+  stageEl.addEventListener('pointerdown', function (e) {
+    if (isUiTarget(e.target)) return;                 /* 소리·시작·다시하기 버튼은 그대로 동작 */
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (state === 'playing') beginHold(e);
+  }, { passive: true });
+
+  window.addEventListener('pointerup', function (e) {
+    if (holdPointer === null) return;
+    if (e.pointerId === undefined || holdPointer === e.pointerId) endHold();
+  });
+  window.addEventListener('pointercancel', endHold);
+  window.addEventListener('blur', endHold);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) endHold(); });
+
+  /* touch-action:none 을 무시하는 브라우저를 위한 이중 차단 */
+  function stopGesture(e) {
+    if (state !== 'playing' || isUiTarget(e.target)) return;
+    if (e.cancelable) e.preventDefault();
+  }
+  stageEl.addEventListener('touchstart', stopGesture, { passive: false });
+  stageEl.addEventListener('touchmove', stopGesture, { passive: false });
+  stageEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* 시작·재시작은 '톡'(click)으로만 — 본문 보려고 끌어내렸을 때 판이 시작되지 않게 */
+  stageEl.addEventListener('click', function (e) {
+    if (isUiTarget(e.target)) return;
+    if (state === 'idle') startGame();
+    else if (state === 'over' && performance.now() - overAt > LOCK_MS) startGame();
+  });
 
   window.addEventListener('keydown', function (e) {
     if (e.code !== 'Space' && e.code !== 'ArrowUp' && e.code !== 'Enter') return;
+    if (isUiTarget(e.target)) return;
     if (e.repeat) { if (state === 'playing') e.preventDefault(); return; }
     if (state === 'playing') {
       e.preventDefault();
-      setHold(true);
+      beginHold(null);
     } else if (state === 'idle') {
       e.preventDefault();
       startGame();
@@ -1003,7 +1061,7 @@
     }
   });
   window.addEventListener('keyup', function (e) {
-    if (e.code === 'Space' || e.code === 'ArrowUp') setHold(false);
+    if (e.code === 'Space' || e.code === 'ArrowUp') endHold();
   });
 
   startBtn.addEventListener('click', function (e) { e.stopPropagation(); ensureAudio(); startGame(); });
@@ -1057,8 +1115,10 @@
   function gameOver() {
     state = 'over';
     holding = false;
+    holdPointer = null;
     overAt = performance.now();
     shake = 14;
+    setLive(false);
     playTone(190, 58, 0.32, 'sawtooth', 0.11);
     spawnParticles(player.x, player.y, '#FF2A85', 26, 240);
 
@@ -1336,6 +1396,23 @@
 
     ctx.restore();
   }
+
+  /* 라이브 검증용 상태 노출 (다른 쿵미니게임과 같은 방식) */
+  window.__gfl = {
+    getState: function () {
+      return {
+        state: state, holding: holding, score: Math.floor(score), best: bestScore,
+        combo: combo, maxCombo: maxCombo, elapsed: +elapsed.toFixed(2),
+        player: { x: Math.round(player.x), y: Math.round(player.y), vy: Math.round(player.vy), onRail: player.onRail },
+        rails: { top: railTop, bot: railBot }, size: { W: Math.round(W), H: Math.round(H) },
+        scroll: Math.round(window.scrollY || document.documentElement.scrollTop || 0),
+        live: stageEl.classList.contains('is-live'),
+        bodyLive: document.body.classList.contains('gfl-live'),
+        errors: ERR.slice()
+      };
+    },
+    crash: function () { if (state === 'playing') gameOver(); }
+  };
 
   requestAnimationFrame(loop);
 })();
