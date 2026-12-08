@@ -133,6 +133,10 @@ git add . && git commit -m "게임 v2 적용" && git push
 
 ## 4. Google AdSense 켜는 순서
 
+> **현재 상태 (2026-12-09)**: 게시자 ID `ca-pub-1426035192568928` 확정.
+> ①~③ 단계는 이미 적용되어 있습니다 — 모든 HTML 38개 `<head>` 에 애드센스 스크립트가 들어가 있고,
+> `ads.txt` 도 활성화되어 있습니다. 남은 일은 애드센스 심사 통과 후 ④ 광고 슬롯 켜기입니다.
+
 1. **사이트 승인 신청** — https://adsense.google.com 에서 사이트 URL
    `https://beathousemusic.today/` 추가 → 소유 확인(사이트에 코드 삽입 또는 Search Console 인증).
 2. **게시자 ID 확인** — `ca-pub-XXXXXXXXXXXXXXXX` 형식의 ID를 발급받습니다.
@@ -145,7 +149,13 @@ git add . && git commit -m "게임 v2 적용" && git push
    ```
 
    주석 기호를 지우고 `ca-pub-...` 를 실제 ID로 바꿉니다.
-   (index, 게임 소개, 테스트, 글 2편, about, privacy, terms, contact 전부)
+   (index, 게임 소개·실행, 테스트, 글, 소설, about, privacy, terms, contact, 404 전부)
+
+   새 페이지를 만들 때는 `<head>` 안에 아래 한 줄을 그대로 복사해 넣으면 됩니다.
+
+   ```html
+   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1426035192568928" crossorigin="anonymous"></script>
+   ```
 
 4. **광고 슬롯 켜기** — 페이지 안의 아래 형태를 찾아 `data-ad-ready="false"` → `"true"` 로 바꾸고,
    그 안에 애드센스 광고 단위 코드를 넣습니다.
@@ -157,7 +167,7 @@ git add . && git commit -m "게임 v2 적용" && git push
 
    기본 CSS는 `display:none` 이라, 승인 전에는 빈 회색 박스가 보이지 않습니다.
 
-5. **ads.txt 활성화** — `ads.txt` 안의 마지막 줄 주석을 풀고 `pub-...` 를 실제 ID로 바꿉니다.
+5. **ads.txt 활성화** — `ads.txt` 에 `google.com, pub-1426035192568928, DIRECT, f08c47fec0942fa0` 한 줄이 들어 있습니다(활성).
 
 ### 현재 광고 슬롯 위치
 
