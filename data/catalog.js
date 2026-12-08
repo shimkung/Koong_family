@@ -79,47 +79,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep07',
+    id: 'dongsi-hoga-ep08',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 7화 · 3년 전, 그 밤 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 7 · Three Years Ago, That Night'
+      ko: '《동시호가》 8화 · 공동보유자 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 8 · Joint Holder'
     },
     desc: {
-      ko: '삼 년 전 금고를 연 카드와 두 장짜리 별지의 서명 출처를 세아가 쫓는다. 서도윤이 처음으로 그 밤을 말하고, 그녀가 서명한 것의 정체가 드러난다.',
-      en: 'Se-ah traces the card that opened the vault and the signature on the two-page annex. Do-yun finally speaks of that night — and of what she actually signed.'
+      ko: '삼 년 전 보고서에 이미 오른 자기 이름. 세아는 보고의무자가 된 자리에서 처음으로 회사를 상대로 수를 두고, 도윤은 그녀가 감당해야 할 숫자를 말한다.',
+      en: 'Her name is already on a filing from three years ago. Now a reporting party in her own right, Se-ah plays against the company — and Do-yun tells her the numbers she will carry.'
     },
-    href: 'novels/dongsi-hoga-ep07.html',
+    href: 'novels/dongsi-hoga-ep08.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '7화 공개', en: 'Ep. 7 out' },
+      { ko: '8화 공개', en: 'Ep. 8 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-08',
+    date: '2026-12-09',
     new: true
   },
   {
-    id: 'taejun-seorin-ep07',
+    id: 'taejun-seorin-ep08',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 7화 · 위작 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 7 · The Forgery'
+      ko: '《냉혈의 온도》 8화 · 민재의 선택 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 8 · Min-jae’s Choice'
     },
     desc: {
-      ko: '재단 감정관 두 사람이 월하당에 들어온다. 태준은 그림을 보지 않고 벽이 위작이 아님을 세우고, 감정서 첫 줄에 서린의 아버지 이름이 오른다.',
-      en: 'Two foundation appraisers enter Wolhadang. Tae-jun makes his case without looking at the painting — and the first line of their report carries Seo-rin’s father’s name.'
+      ko: '감정서 첫 줄에 오른 이름 앞에서 서린은 아버지의 마지막 밤을 캔다. 1996년 일지와 2006년 사본이 서로 다른 밤을 적고, 민재는 처음으로 자기 몫을 고른다.',
+      en: 'In front of the name in the report, Seo-rin digs into her father’s last night. Two files describe two different nights — and Min-jae chooses his own part for the first time.'
     },
-    href: 'novels/taejun-seorin-ep07.html',
+    href: 'novels/taejun-seorin-ep08.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '7화 공개', en: 'Ep. 7 out' },
+      { ko: '8화 공개', en: 'Ep. 8 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-08',
+    date: '2026-12-09',
     new: true
   },
   {
