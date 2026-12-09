@@ -79,47 +79,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep08',
+    id: 'dongsi-hoga-ep09',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 8화 · 공동보유자 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 8 · Joint Holder'
+      ko: '《동시호가》 9화 · 아홉 시 십이 분 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 9 · Nine Twelve'
     },
     desc: {
-      ko: '삼 년 전 보고서에 이미 오른 자기 이름. 세아는 보고의무자가 된 자리에서 처음으로 회사를 상대로 수를 두고, 도윤은 그녀가 감당해야 할 숫자를 말한다.',
-      en: 'Her name is already on a filing from three years ago. Now a reporting party in her own right, Se-ah plays against the company — and Do-yun tells her the numbers she will carry.'
+      ko: '청람 명의로 먼저 올라간 정정 보고서 앞에서, 세아의 보고서는 근거를 잃는다. 도윤은 모든 숫자를 자기 이름 위로 옮기고, 금고는 다시 열린다.',
+      en: 'Ahead of her filing sits a correction already made under Cheongram's name, and hers loses its ground. Do-yun moves every number onto his own name — and the vault is opened again.'
     },
-    href: 'novels/dongsi-hoga-ep08.html',
+    href: 'novels/dongsi-hoga-ep09.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '8화 공개', en: 'Ep. 8 out' },
+      { ko: '9화 공개', en: 'Ep. 9 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-09',
+    date: '2026-12-10',
     new: true
   },
   {
-    id: 'taejun-seorin-ep08',
+    id: 'taejun-seorin-ep09',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 8화 · 민재의 선택 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 8 · Min-jae’s Choice'
+      ko: '《냉혈의 온도》 9화 · 아이가 본 것 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 9 · What the Child Saw'
     },
     desc: {
-      ko: '감정서 첫 줄에 오른 이름 앞에서 서린은 아버지의 마지막 밤을 캔다. 1996년 일지와 2006년 사본이 서로 다른 밤을 적고, 민재는 처음으로 자기 몫을 고른다.',
-      en: 'In front of the name in the report, Seo-rin digs into her father’s last night. Two files describe two different nights — and Min-jae chooses his own part for the first time.'
+      ko: '판 뒷면의 연필 일지가 1996년 11월 8일 새벽을 가리킨다. 서린은 두 번째 말의 문장을 기억해 내고, 새벽 여섯 시 중장비가 대문 앞에 선다.',
+      en: 'The pencil log on the back of the panel points to the small hours of 8 November 1996. Seo-rin remembers the second sentence — and at six the excavators stand at the gate.'
     },
-    href: 'novels/taejun-seorin-ep08.html',
+    href: 'novels/taejun-seorin-ep09.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '8화 공개', en: 'Ep. 8 out' },
+      { ko: '9화 공개', en: 'Ep. 9 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-09',
+    date: '2026-12-10',
     new: true
   },
   {
