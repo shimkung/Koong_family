@@ -88,7 +88,7 @@ window.KOONG_CATALOG = [
     },
     desc: {
       ko: '청람 명의로 먼저 올라간 정정 보고서 앞에서, 세아의 보고서는 근거를 잃는다. 도윤은 모든 숫자를 자기 이름 위로 옮기고, 금고는 다시 열린다.',
-      en: 'Ahead of her filing sits a correction already made under Cheongram's name, and hers loses its ground. Do-yun moves every number onto his own name — and the vault is opened again.'
+      en: 'Ahead of her filing sits a correction already made under Cheongram’s name, and hers loses its ground. Do-yun moves every number onto his own name — and the vault is opened again.'
     },
     href: 'novels/dongsi-hoga-ep09.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
