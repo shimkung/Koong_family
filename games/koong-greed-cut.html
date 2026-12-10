@@ -133,7 +133,7 @@
 
 /* ---------- HUD ---------- */
 .gc-hud{
-  position:absolute; left:0; right:0; top:0; z-index:3;
+  position:absolute; left:0; right:0; top:0; z-index:6;
   display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
   padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;
   pointer-events:none;
@@ -188,9 +188,9 @@
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; gap:0;
   padding:calc(22px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
-  background:radial-gradient(115% 78% at 50% 40%, rgba(255,42,95,.13), rgba(9,9,11,.86) 58%, rgba(9,9,11,.96) 100%);
+  background:radial-gradient(105% 72% at 50% 42%, rgba(18,18,24,.97), rgba(9,9,11,.96) 55%, rgba(9,9,11,.99) 100%);
 }
-.gc-veil--over{ background:radial-gradient(115% 78% at 50% 40%, rgba(255,42,95,.3), rgba(9,9,11,.9) 60%, rgba(9,9,11,.98) 100%); }
+.gc-veil--over{ background:radial-gradient(110% 74% at 50% 42%, rgba(48,10,22,.96), rgba(9,9,11,.96) 58%, rgba(9,9,11,.99) 100%); }
 .gc-veil__inner{ display:flex; flex-direction:column; align-items:center; max-width:340px; }
 
 .gc-eyebrow{
@@ -275,9 +275,9 @@
 @keyframes gcRec{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
 
 .gc-hint{
-  position:absolute; left:0; right:0; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:3;
+  position:absolute; left:0; right:0; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:5;
   margin:0; text-align:center; font-size:11px; font-weight:700; letter-spacing:.02em;
-  color:rgba(255,255,255,.42); pointer-events:none;
+  color:rgba(255,255,255,.55); pointer-events:none;
   transition:opacity .4s ease;
 }
 .gc-hint.is-off{ opacity:0; }
@@ -1949,13 +1949,16 @@
 
     drawBg(now);
     drawDanger(risk, now);
-    drawStream(g.cx, g.cy, g.R, gapHalf, now, risk);
     drawJaw(edgeTop, -1, risk, now);
     drawJaw(edgeBot, 1, risk, now);
-    drawCore(g.cx, g.cy, g.R, gapHalf, now, risk);
-    drawRing(g.cx, g.cy, g.R, now, risk);
-    drawZoneLabel(g.cx, g.cy, g.R, now, risk);
-    drawChargeText(g.cx, g.cy, g.R, gapHalf, now, risk);
+    var veilUp = (S.mode === 'idle' || S.mode === 'over');
+    if (!veilUp) {
+      drawStream(g.cx, g.cy, g.R, gapHalf, now, risk);
+      drawCore(g.cx, g.cy, g.R, gapHalf, now, risk);
+      drawRing(g.cx, g.cy, g.R, now, risk);
+      drawZoneLabel(g.cx, g.cy, g.R, now, risk);
+      drawChargeText(g.cx, g.cy, g.R, gapHalf, now, risk);
+    }
     drawEffects(now);
 
     /* 플래시 */
