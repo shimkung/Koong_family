@@ -101,47 +101,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep09',
+    id: 'dongsi-hoga-ep10',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 9화 · 아홉 시 십이 분 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 9 · Nine Twelve'
+      ko: '《동시호가》 10화 · 전환청구 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 10 · The Conversion Notice'
     },
     desc: {
-      ko: '청람 명의로 먼저 올라간 정정 보고서 앞에서, 세아의 보고서는 근거를 잃는다. 도윤은 모든 숫자를 자기 이름 위로 옮기고, 금고는 다시 열린다.',
-      en: 'Ahead of her filing sits a correction already made under Cheongram’s name, and hers loses its ground. Do-yun moves every number onto his own name — and the vault is opened again.'
+      ko: '금고에서 사라진 건 종이였고, 남은 건 장부였다. 전환청구 한 장이 청람의 지분을 구 점 일이 퍼센트로 바꾸고, 세아의 담보와 이름이 같은 숫자 위에 선다.',
+      en: 'What vanished from the vault was paper; what remained was the register. One conversion notice turns Cheongram’s stake into nine point one two per cent — and puts Se-ah’s collateral and her name on the same number.'
     },
-    href: 'novels/dongsi-hoga-ep09.html',
+    href: 'novels/dongsi-hoga-ep10.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '9화 공개', en: 'Ep. 9 out' },
+      { ko: '10화 공개', en: 'Ep. 10 out' },
       { ko: '총 60화 예정', en: '60 planned' },
-      { ko: '약 8분', en: '8 min' }
+      { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-10',
+    date: '2026-12-11',
     new: true
   },
   {
-    id: 'taejun-seorin-ep09',
+    id: 'taejun-seorin-ep10',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 9화 · 아이가 본 것 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 9 · What the Child Saw'
+      ko: '《냉혈의 온도》 10화 · 안료 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 10 · The Pigment'
     },
     desc: {
-      ko: '판 뒷면의 연필 일지가 1996년 11월 8일 새벽을 가리킨다. 서린은 두 번째 말의 문장을 기억해 내고, 새벽 여섯 시 중장비가 대문 앞에 선다.',
-      en: 'The pencil log on the back of the panel points to the small hours of 8 November 1996. Seo-rin remembers the second sentence — and at six the excavators stand at the gate.'
+      ko: '판의 청색은 일본산이 아니라 조선산 쪽빛이었고, 벽의 청색과 같은 통에서 나왔다. 회장은 철거를 멈추고, 태오는 서린에게 다른 값을 내민다.',
+      en: 'The blue on the panel is not Japanese pigment but Joseon indigo, dipped from the same pot as the wall. The chairman halts the demolition — and Tae-oh offers Seo-rin a different price.'
     },
-    href: 'novels/taejun-seorin-ep09.html',
+    href: 'novels/taejun-seorin-ep10.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '9화 공개', en: 'Ep. 9 out' },
+      { ko: '10화 공개', en: 'Ep. 10 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-10',
+    date: '2026-12-11',
     new: true
   },
   {
