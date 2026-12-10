@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'koong-greed-cut',
+    cat: 'game',
+    emoji: '⚡',
+    title: {
+      ko: '욕심 커팅 — 셔터가 닫히기 직전에 떼는 한 손 타이밍 게임',
+      en: 'Greed Cut — release a breath before the shutters snap'
+    },
+    desc: {
+      ko: '화면을 꾹 누르고 있으면 고압 코어에서 전력을 훔쳐 점수가 실시간으로 차오르고, 위아래 셔터가 닫히기 직전에 떼면 퍼펙트 컷으로 2~3배 보너스와 콤보가 붙습니다. 0.1초만 늦어도 즉시 감전 게임오버. 라운드가 올라갈수록 셔터가 빨라지고, 멈칫하다 닫히는 페인트와 2배 골든 볼트가 섞여 나옵니다. 출퇴근길 한 손, 설치 없이 무료.',
+      en: 'Hold the screen and power pours out of the high-voltage core, your score climbing with it; release a breath before the shutters snap for a perfect cut worth ×2–3 and a combo. A tenth of a second late and you are electrocuted. Each round the shutters speed up, with stalling feints and double-charge golden volts. One thumb, no install, free.'
+    },
+    href: 'games/koong-greed-cut.html',
+    tag: { ko: '무료 한 손 게임', en: 'Free One-Thumb Game' },
+    meta: [
+      { ko: '꾹 누르기', en: 'Hold to charge' },
+      { ko: '퍼펙트 컷', en: 'Perfect cut' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-10',
+    new: true
+  },
+  {
     id: 'koong-gravity-flip',
     cat: 'game',
     emoji: '🌀',
