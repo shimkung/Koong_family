@@ -371,7 +371,7 @@
           <div class="gc-guide">
             <div>
               <strong class="lang-ko">👆 꾹 누르기</strong><strong class="lang-en">👆 HOLD</strong>
-              <span class="lang-ko">전력을 훔쳐 점수가 차오름</span><span class="lang-en">Steal power, score climbs</span>
+              <span class="lang-ko">전력 훔쳐 점수 상승</span><span class="lang-en">Steal power, score climbs</span>
             </div>
             <div>
               <strong class="lang-ko">🖐️ 직전에 떼기</strong><strong class="lang-en">🖐️ CUT</strong>
@@ -502,7 +502,7 @@
         </div>
         <p>
           첫 판을 예로 들면, 일찍 떼면 한 번에 100점 남짓이지만 마지막 순간까지 버틴 퍼펙트 컷은 600~900점이 한 번에 들어옵니다.
-          콤보가 다섯 번만 이어져도 한 컷에 1,000점에 가까워집니다. 반대로 감전되면 그 판에서 모은 점수는 전부 사라지지 않고 0에서 다시 시작합니다.
+          콤보가 다섯 번만 이어져도 한 컷에 1,000점에 가까워집니다. 반대로 감전되면 그 판은 거기서 끝나고, 확정해 둔 점수만 남습니다.
         </p>
 
         <h2>조작법</h2>
@@ -948,7 +948,7 @@
       zone: 'PERFECT ZONE', gold: '골든 볼트 2×',
       noteLate: function (s) { return '셔터까지 ' + s.toFixed(2) + '초 남기고 컷'; },
       noteEarly: function (s) { return '셔터까지 ' + s.toFixed(2) + '초 — 일찍 뗐어요'; },
-      noteZap: function (s) { return '셔터가 ' + s.toFixed(2) + '초 늦게 닫혔어요'; }
+      noteZap: function (s) { return '퍼펙트 존에서 ' + s.toFixed(2) + '초 더 버텼어요'; }
     },
     en: {
       sndOn: 'Mute sound', sndOff: 'Unmute sound',
@@ -958,7 +958,7 @@
       zone: 'PERFECT ZONE', gold: 'GOLDEN VOLT 2×',
       noteLate: function (s) { return 'Cut with ' + s.toFixed(2) + 's left'; },
       noteEarly: function (s) { return s.toFixed(2) + 's early — timid'; },
-      noteZap: function (s) { return 'You were ' + s.toFixed(2) + 's too late'; }
+      noteZap: function (s) { return 'Held ' + s.toFixed(2) + 's past the perfect zone'; }
     }
   };
   function T() { return TXT[lang()]; }
@@ -1328,7 +1328,7 @@
     S.hitstopUntil = now + (p > 0.93 ? 115 : 80);
 
     /* 화이트 플래시 + 슬래시 + 충격파 + 스파크 */
-    doFlash(0.62, WHITE);
+    doFlash(0.50, WHITE);
     kick(11 + (p - PERFECT_P) * 60);
     var ang = -0.06;
     slash(g.cx, g.cy, ang, vw * 1.05, 0.26, WHITE, 9);
@@ -1373,7 +1373,7 @@
     stage.classList.remove('is-live');
     stopCharge();
     var g = geom();
-    S.note = T().noteZap(Math.max(0.01, (now - S.cycleStart - S.W) / 1000));
+    S.note = T().noteZap(Math.max(0.01, (now - S.cycleStart - S.W * PERFECT_P) / 1000));
     doFlash(0.9, RED);
     kick(20);
     wave(g.cx, g.cy, 8, Math.max(vw, vh) * 0.8, 0.7, 'rgba(255,42,95,.85)', 6);
@@ -1968,7 +1968,7 @@
       ctx.fillStyle = flash.col;
       ctx.fillRect(-40, -40, vw + 80, vh + 80);
       ctx.restore();
-      flash.a *= 0.82;
+      flash.a *= 0.79;
     }
   }
 
