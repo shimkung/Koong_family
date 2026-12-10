@@ -16,18 +16,18 @@ window.KOONG_CATALOG = [
     cat: 'game',
     emoji: '⚡',
     title: {
-      ko: '욕심 커팅 — 셔터가 닫히기 직전에 떼는 한 손 타이밍 게임',
-      en: 'Greed Cut — release a breath before the shutters snap'
+      ko: '욕심 커팅 — 3컷마다 STAGE UP, 셔터에 닿으면 즉시 감전',
+      en: 'Greed Cut — a stage every 3 cuts, one touch from death'
     },
     desc: {
-      ko: '화면을 꾹 누르고 있으면 고압 코어에서 전력을 훔쳐 점수가 실시간으로 차오르고, 위아래 셔터가 닫히기 직전에 떼면 퍼펙트 컷으로 2~3배 보너스와 콤보가 붙습니다. 0.1초만 늦어도 즉시 감전 게임오버. 라운드가 올라갈수록 셔터가 빨라지고, 멈칫하다 닫히는 페인트와 2배 골든 볼트가 섞여 나옵니다. 출퇴근길 한 손, 설치 없이 무료.',
-      en: 'Hold the screen and power pours out of the high-voltage core, your score climbing with it; release a breath before the shutters snap for a perfect cut worth ×2–3 and a combo. A tenth of a second late and you are electrocuted. Each round the shutters speed up, with stalling feints and double-charge golden volts. One thumb, no install, free.'
+      ko: '화면을 꾹 누르면 위아래 고압 셔터가 코어를 향해 조여들며 점수가 폭등하고, 코어에 닿기 직전에 떼야 합니다. 닿으면 즉시 감전, 제한 시간 안에 누르지 않으면 압사 — 가만히 버티는 꼼수가 없습니다. 3컷마다 STAGE UP하며 속도와 배율(×1→×2→×3)이 함께 오르고, 급가속·페인트·더블 압박 셔터와 시안→마젠타→네온→레드 테마가 바뀝니다. 출퇴근길 한 손, 설치 없이 무료.',
+      en: 'Hold the screen and the high-voltage shutters close in on the core while your score soars; let go before the blade bites. Touch the core and you are electrocuted; skip the press and the shutters crush you — there is no safe way to wait. Every 3 cuts the stage rises with faster blades and a bigger multiplier (×1, ×2, ×3), through rush, feint and double-pressure shutters and cyan → magenta → neon → red themes. One thumb, no install, free.'
     },
     href: 'games/koong-greed-cut.html',
     tag: { ko: '무료 한 손 게임', en: 'Free One-Thumb Game' },
     meta: [
       { ko: '꾹 누르기', en: 'Hold to charge' },
-      { ko: '퍼펙트 컷', en: 'Perfect cut' },
+      { ko: '스테이지 돌파', en: 'Stage climb' },
       { ko: '모바일·PC', en: 'Mobile & PC' }
     ],
     date: '2026-12-10',
