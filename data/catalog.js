@@ -101,47 +101,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep10',
+    id: 'dongsi-hoga-ep11',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 10화 · 전환청구 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 10 · The Conversion Notice'
+      ko: '《동시호가》 11화 · 대차잔고 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 11 · The Lending Balance'
     },
     desc: {
-      ko: '금고에서 사라진 건 종이였고, 남은 건 장부였다. 전환청구 한 장이 청람의 지분을 구 점 일이 퍼센트로 바꾸고, 세아의 담보와 이름이 같은 숫자 위에 선다.',
-      en: 'What vanished from the vault was paper; what remained was the register. One conversion notice turns Cheongram’s stake into nine point one two per cent — and puts Se-ah’s collateral and her name on the same number.'
+      ko: '빌려 간 주식은 이틀 뒤 돌아와야 하고, 돌아올 주식은 질권이 잡고 있다. 냉각기간에 묶인 도윤 대신 세아가 자기 이름으로 통지서를 내고, 오후 시장은 사는 쪽으로 뒤집힌다.',
+      en: 'Borrowed shares must come back in two days, and the shares that must come back are held by a pledge. With Do-yun locked by the cooling period, Se-ah files the notice under her own name — and the afternoon market turns into the buying side.'
     },
-    href: 'novels/dongsi-hoga-ep10.html',
+    href: 'novels/dongsi-hoga-ep11.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '10화 공개', en: 'Ep. 10 out' },
+      { ko: '11화 공개', en: 'Ep. 11 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-11',
+    date: '2026-12-12',
     new: true
   },
   {
-    id: 'taejun-seorin-ep10',
+    id: 'taejun-seorin-ep11',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 10화 · 안료 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 10 · The Pigment'
+      ko: '《냉혈의 온도》 11화 · 태오의 제안 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 11 · Tae-oh’s Offer'
     },
     desc: {
-      ko: '판의 청색은 일본산이 아니라 조선산 쪽빛이었고, 벽의 청색과 같은 통에서 나왔다. 회장은 철거를 멈추고, 태오는 서린에게 다른 값을 내민다.',
-      en: 'The blue on the panel is not Japanese pigment but Joseon indigo, dipped from the same pot as the wall. The chairman halts the demolition — and Tae-oh offers Seo-rin a different price.'
+      ko: '회장은 판을 남기고 그 문장을 지우라고 했다. 서린은 지우기 전에 남기는 방법을 택하고, 저녁에 혼자 남은 방에서 태오가 사고 조사 원본과 복원 사업을 값으로 내민다.',
+      en: 'The chairman keeps the panel and orders the sentence erased. Seo-rin chooses to keep it before it goes, and that evening Tae-oh offers an accident file and a restoration contract as the price.'
     },
-    href: 'novels/taejun-seorin-ep10.html',
+    href: 'novels/taejun-seorin-ep11.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '10화 공개', en: 'Ep. 10 out' },
+      { ko: '11화 공개', en: 'Ep. 11 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-11',
+    date: '2026-12-12',
     new: true
   },
   {
