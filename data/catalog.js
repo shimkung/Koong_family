@@ -101,47 +101,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep11',
+    id: 'dongsi-hoga-ep12',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 11화 · 대차잔고 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 11 · The Lending Balance'
+      ko: '《동시호가》 12화 · 5일째 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 12 · Day Five'
     },
     desc: {
-      ko: '빌려 간 주식은 이틀 뒤 돌아와야 하고, 돌아올 주식은 질권이 잡고 있다. 냉각기간에 묶인 도윤 대신 세아가 자기 이름으로 통지서를 내고, 오후 시장은 사는 쪽으로 뒤집힌다.',
-      en: 'Borrowed shares must come back in two days, and the shares that must come back are held by a pledge. With Do-yun locked by the cooling period, Se-ah files the notice under her own name — and the afternoon market turns into the buying side.'
+      ko: '닷새 동안 그를 묶고 있던 것은 규칙이 아니라 그 자신이었다. 심문과 납입과 조사가 한 아침에 몰린 날, 세아는 증인석에 서고 도윤은 처음으로 매수 버튼을 누른다.',
+      en: 'What held him for five days was not the rule but himself. On the morning when the hearing, the payment and the questioning all land together, Se-ah takes the witness stand and Do-yun presses buy for the first time.'
     },
-    href: 'novels/dongsi-hoga-ep11.html',
+    href: 'novels/dongsi-hoga-ep12.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '11화 공개', en: 'Ep. 11 out' },
+      { ko: '12화 공개', en: 'Ep. 12 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-12',
+    date: '2026-12-13',
     new: true
   },
   {
-    id: 'taejun-seorin-ep11',
+    id: 'taejun-seorin-ep12',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 11화 · 태오의 제안 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 11 · Tae-oh’s Offer'
+      ko: '《냉혈의 온도》 12화 · 아버지의 벽 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 12 · The Father’s Wall'
     },
     desc: {
-      ko: '회장은 판을 남기고 그 문장을 지우라고 했다. 서린은 지우기 전에 남기는 방법을 택하고, 저녁에 혼자 남은 방에서 태오가 사고 조사 원본과 복원 사업을 값으로 내민다.',
-      en: 'The chairman keeps the panel and orders the sentence erased. Seo-rin chooses to keep it before it goes, and that evening Tae-oh offers an accident file and a restoration contract as the price.'
+      ko: '사진 속 남자의 얼굴은 칼끝으로 긁혀 지워져 있었다. 새벽 네 시 칠 분의 사진 한 장이 어머니의 죽음과 아버지의 추락 사이 삼십 분을 드러내고, 그 삼십 분이 서린과 태준 사이에 놓인다.',
+      en: 'The man in the photograph has no face — it was scraped away with the point of a blade. One frame from four oh seven in the morning opens the thirty minutes between a mother’s death and a father’s fall, and those thirty minutes come down between Seo-rin and Tae-jun.'
     },
-    href: 'novels/taejun-seorin-ep11.html',
+    href: 'novels/taejun-seorin-ep12.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '11화 공개', en: 'Ep. 11 out' },
+      { ko: '12화 공개', en: 'Ep. 12 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-12',
+    date: '2026-12-13',
     new: true
   },
   {
