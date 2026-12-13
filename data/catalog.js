@@ -12,6 +12,28 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'cosmic-surfer',
+    cat: 'game',
+    emoji: '⚡',
+    title: {
+      ko: '코스믹 광속 서퍼 — 3D 은하 레일을 빛으로 질주하는 우주 러너',
+      en: 'Cosmic Surfer — a 3D galactic rail runner made of light'
+    },
+    desc: {
+      ko: '세 갈래 네온 은하 레일을 빛의 글라이더로 달리는 3D 우주 게임. 장애물에 부딪히지 않으면서 바로 옆을 스치면 빛 스파크가 터지고 콤보·점수·부스트 게이지가 한 번에 붙는 니어미스 보상이 있습니다. 스타 코어로 게이지를 100% 채우면 시야각이 넓어지고 무지개빛으로 번지며 앞의 장애물을 빛 폭발로 부수는 하이퍼 부스트가 자동 발동. 600m마다 시안 성운 → 마젠타 펄서 → 골드 초신성으로 섹터가 바뀌고 카메라가 한 바퀴 구르며, 공중의 금빛 링을 통과하면 추가 부스트를 받습니다. 좌우 스와이프·점프·슬라이드의 세 동작, 설치·로그인 없이 무료.',
+      en: 'A 3D space runner on three neon galactic rails, flown with a glider of light. Shave past an obstacle without touching it and sparks burst as combo, score and hyper gauge all jump at once — the near-miss reward. Fill the gauge with star cores and the Hyper Boost fires itself: a wider field of view, rainbow bloom, and obstacles ahead bursting into light. Every 600 m the sector turns from Cyan Nebula to Magenta Pulsar to Gold Supernova as the camera rolls, and gold air rings give an extra boost. Three moves — swipe, jump, slide — free, no install, no sign-in.'
+    },
+    href: 'games/cosmic-surfer.html',
+    tag: { ko: '무료 3D 우주 게임', en: 'Free 3D Space Game' },
+    meta: [
+      { ko: '니어미스 보상', en: 'Near-miss bonus' },
+      { ko: '하이퍼 부스트', en: 'Hyper boost' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-13',
+    new: true
+  },
+  {
     id: 'koong-greed-cut',
     cat: 'game',
     emoji: '⚡',
@@ -31,7 +53,7 @@ window.KOONG_CATALOG = [
       { ko: '모바일·PC', en: 'Mobile & PC' }
     ],
     date: '2026-12-10',
-    new: true
+    new: false
   },
   {
     id: 'koong-gravity-flip',
