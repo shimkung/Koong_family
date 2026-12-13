@@ -123,47 +123,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep12',
+    id: 'dongsi-hoga-ep13',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 12화 · 5일째 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 12 · Day Five'
+      ko: '《동시호가》 13화 · 임시주총 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 13 · The Extraordinary Meeting'
     },
     desc: {
-      ko: '닷새 동안 그를 묶고 있던 것은 규칙이 아니라 그 자신이었다. 심문과 납입과 조사가 한 아침에 몰린 날, 세아는 증인석에 서고 도윤은 처음으로 매수 버튼을 누른다.',
-      en: 'What held him for five days was not the rule but himself. On the morning when the hearing, the payment and the questioning all land together, Se-ah takes the witness stand and Do-yun presses buy for the first time.'
+      ko: '소집 청구서가 정정되고 회일은 이주 뒤로 잡힌다. 이사 해임 특별결의의 문턱은 천삼백구십칠만 칠천이백팔십이 주, 그중 칠십삼만 팔천백육십구 주가 비어 있다. 그 표를 세는 서류는 세아의 가방 안에 있다.',
+      en: 'The requisition is corrected and the meeting is set two weeks out. A special resolution to remove a director needs 13,977,282 shares, and 738,169 of them are missing. The papers that count them are in Se-ah’s bag.'
     },
-    href: 'novels/dongsi-hoga-ep12.html',
+    href: 'novels/dongsi-hoga-ep13.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '12화 공개', en: 'Ep. 12 out' },
+      { ko: '13화 공개', en: 'Ep. 13 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-13',
+    date: '2026-12-14',
     new: true
   },
   {
-    id: 'taejun-seorin-ep12',
+    id: 'taejun-seorin-ep13',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 12화 · 아버지의 벽 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 12 · The Father’s Wall'
+      ko: '《냉혈의 온도》 13화 · 마지막으로 만진 벽 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 13 · The Wall He Touched Last'
     },
     desc: {
-      ko: '사진 속 남자의 얼굴은 칼끝으로 긁혀 지워져 있었다. 새벽 네 시 칠 분의 사진 한 장이 어머니의 죽음과 아버지의 추락 사이 삼십 분을 드러내고, 그 삼십 분이 서린과 태준 사이에 놓인다.',
-      en: 'The man in the photograph has no face — it was scraped away with the point of a blade. One frame from four oh seven in the morning opens the thirty minutes between a mother’s death and a father’s fall, and those thirty minutes come down between Seo-rin and Tae-jun.'
+      ko: '얼굴을 지운 이유를 회장은 말하지 않고, 대신 누가 찍었느냐고 되묻는다. 태준은 이십구 년 만에 아버지 앞에서 그 벽을 가리키고, 회장은 그날 밤 열한 시 굴착기를 명한다.',
+      en: 'The chairman will not say why the face was erased; he asks instead who took the photograph. Tae-jun points at that wall in front of his father for the first time in twenty-nine years, and the chairman orders the machines in at eleven that night.'
     },
-    href: 'novels/taejun-seorin-ep12.html',
+    href: 'novels/taejun-seorin-ep13.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '12화 공개', en: 'Ep. 12 out' },
+      { ko: '13화 공개', en: 'Ep. 13 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-13',
+    date: '2026-12-14',
     new: true
   },
   {
