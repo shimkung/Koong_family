@@ -89,11 +89,11 @@ const LANES = [-2.3, 0, 2.3];
 const TRACK_HALF = 3.75;
 const BASE_Y = 0.86;          /* 호버 고도 */
 const PLAY = {
-  halfW: 0.38, halfH: 0.42, halfZ: 0.50,
+  halfW: 0.52, halfH: 0.42, halfZ: 0.62,
   slideHalfH: 0.24
 };
 const GATE_BOTTOM = 1.34, GATE_TOP = 2.50;   /* 슬라이드 통과 또는 높은 점프로 넘기 */
-const CRYSTAL_HALF_H = 0.68, CRYSTAL_HALF_W = 0.60, CRYSTAL_HALF_Z = 0.56;
+const CRYSTAL_HALF_H = 0.68, CRYSTAL_HALF_W = 0.68, CRYSTAL_HALF_Z = 0.65;
 const SECTOR_LEN = 600;       /* m */
 const BOOST_MAX = 100;
 
@@ -1147,10 +1147,14 @@ function bannerSmall(text) {
   }, 620);
 }
 
-function hitBox(px, py, pz, ox, oy, oz, hw, hh, hz) {
+function hitBox(px, py, pz, ox, oy, oz, prevOz, hw, hh, hz) {
+  const zSpan = PLAY.halfZ + hz;
+  const zMin = Math.min(prevOz, oz);
+  const zMax = Math.max(prevOz, oz);
+  const zHit = zMax >= (pz - zSpan) && zMin <= (pz + zSpan);
   return Math.abs(px - ox) < (PLAY.halfW + hw) &&
          Math.abs(py - oy) < ((player.sliding ? PLAY.slideHalfH : PLAY.halfH) + hh) &&
-         Math.abs(pz - oz) < (PLAY.halfZ + hz);
+         zHit;
 }
 
 function checkNearMiss(o) {
@@ -1163,7 +1167,7 @@ function checkNearMiss(o) {
     return;
   }
   const dx = Math.abs(player.x - o.position.x);
-  const lateralGap = dx - (PLAY.halfW + (kind === 'drifter' ? 0.50 : CRYSTAL_HALF_W));
+  const lateralGap = dx - (PLAY.halfW + (kind === 'drifter' ? 0.58 : CRYSTAL_HALF_W));
   const top = (kind === 'drifter' ? o.position.y + 0.50 : 0.86 + CRYSTAL_HALF_H);
   const verticalGap = (player.y - (player.sliding ? PLAY.slideHalfH : PLAY.halfH)) - top;
   if ((lateralGap >= 0 && lateralGap < 0.62) || (verticalGap >= 0 && verticalGap < 0.55)) nearMiss();
@@ -1375,6 +1379,7 @@ function update(dt) {
 
   for (let i = act.crystals.length - 1; i >= 0; i--) {
     const o = act.crystals[i];
+    const prevZ = o.position.z;
     o.position.z += moveSpeed * dt;
     o.rotation.y += o.userData.spin * dt;
     o.userData.wire.rotation.y -= o.userData.spin * 1.7 * dt;
@@ -1382,7 +1387,7 @@ function update(dt) {
       o.userData.passed = true;
       checkNearMiss(o);
     }
-    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, 0.86, o.position.z, CRYSTAL_HALF_W, CRYSTAL_HALF_H, CRYSTAL_HALF_Z)) {
+    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, 0.86, o.position.z, prevZ, CRYSTAL_HALF_W, CRYSTAL_HALF_H, CRYSTAL_HALF_Z)) {
       endGame(); return;
     }
     if (o.position.z > 12) { o.visible = false; act.crystals.splice(i, 1); }
@@ -1390,6 +1395,7 @@ function update(dt) {
 
   for (let i = act.gates.length - 1; i >= 0; i--) {
     const o = act.gates[i];
+    const prevZ = o.position.z;
     o.position.z += moveSpeed * dt;
     o.userData.beam.scale.y = 1 + Math.sin(elapsed * 6) * 0.02;
     if (!o.userData.passed && o.position.z > 1.0) {
@@ -1398,7 +1404,9 @@ function update(dt) {
     }
     const isUnder = (player.y + slideHH) <= (GATE_BOTTOM + 0.08);
     const isOver = (player.y - PLAY.halfH) >= (GATE_TOP - 0.12);
-    if (player.invuln <= 0 && Math.abs(o.position.z) < (PLAY.halfZ + 0.28) && !isUnder && !isOver) {
+    const gateSpan = PLAY.halfZ + 0.30;
+    const gateZHit = Math.max(prevZ, o.position.z) >= -gateSpan && Math.min(prevZ, o.position.z) <= gateSpan;
+    if (player.invuln <= 0 && gateZHit && !isUnder && !isOver) {
       endGame(); return;
     }
     if (o.position.z > 12) { o.visible = false; act.gates.splice(i, 1); }
@@ -1407,6 +1415,7 @@ function update(dt) {
   for (let i = act.drifters.length - 1; i >= 0; i--) {
     const o = act.drifters[i];
     const u = o.userData;
+    const prevZ = o.position.z;
     o.position.z += moveSpeed * dt;
     u.phase += dt * 1.5;
     o.position.x = LANES[u.lane] + Math.sin(u.phase) * 1.15;
@@ -1414,7 +1423,7 @@ function update(dt) {
     o.rotation.y += dt * 0.9;
     u.wire.rotation.y -= dt * 1.4;
     if (!u.passed && o.position.z > 1.0) { u.passed = true; checkNearMiss(o); }
-    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, o.position.y, o.position.z, 0.50, 0.48, 0.50)) {
+    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, o.position.y, o.position.z, prevZ, 0.58, 0.48, 0.58)) {
       endGame(); return;
     }
     if (o.position.z > 12) { o.visible = false; act.drifters.splice(i, 1); }
