@@ -123,47 +123,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep13',
+    id: 'dongsi-hoga-ep14',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 13화 · 임시주총 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 13 · The Extraordinary Meeting'
+      ko: '《동시호가》 14화 · 연단 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 14 · The Podium'
     },
     desc: {
-      ko: '소집 청구서가 정정되고 회일은 이주 뒤로 잡힌다. 이사 해임 특별결의의 문턱은 천삼백구십칠만 칠천이백팔십이 주, 그중 칠십삼만 팔천백육십구 주가 비어 있다. 그 표를 세는 서류는 세아의 가방 안에 있다.',
-      en: 'The requisition is corrected and the meeting is set two weeks out. A special resolution to remove a director needs 13,977,282 shares, and 738,169 of them are missing. The papers that count them are in Se-ah’s bag.'
+      ko: '이십팔 일 총회, 세아가 청람의 삼백오십칠만 팔천사백사십일 주를 들고 연단에 선다. 출석 이천백만 주, 문턱 천사백만 주. 그 문턱을 넘긴 표에서 이백육십팔만 이천이백사십구 주가 빠진다.',
+      en: 'On the twenty-eighth Se-ah takes the podium with Cheongram’s 3,578,841 shares. Twenty-one million present, a threshold of fourteen million — and then 2,682,249 shares are struck from the count above it.'
     },
-    href: 'novels/dongsi-hoga-ep13.html',
+    href: 'novels/dongsi-hoga-ep14.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '13화 공개', en: 'Ep. 13 out' },
+      { ko: '14화 공개', en: 'Ep. 14 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-14',
+    date: '2026-12-15',
     new: true
   },
   {
-    id: 'taejun-seorin-ep13',
+    id: 'taejun-seorin-ep14',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 13화 · 마지막으로 만진 벽 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 13 · The Wall He Touched Last'
+      ko: '《냉혈의 온도》 14화 · 철거 재개 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 14 · Demolition Resumes'
     },
     desc: {
-      ko: '얼굴을 지운 이유를 회장은 말하지 않고, 대신 누가 찍었느냐고 되묻는다. 태준은 이십구 년 만에 아버지 앞에서 그 벽을 가리키고, 회장은 그날 밤 열한 시 굴착기를 명한다.',
-      en: 'The chairman will not say why the face was erased; he asks instead who took the photograph. Tae-jun points at that wall in front of his father for the first time in twenty-nine years, and the chairman orders the machines in at eleven that night.'
+      ko: '회장의 명령대로 그날 밤 열한 시 굴착기가 들어온다. 서린은 계약서의 특약 한 줄에 기대어 벽 앞에 눕고, 태준은 아버지가 지운 벽을 치우라는 명을 받은 채 그 기계 앞에 선다.',
+      en: 'At eleven that night the machines come in as the chairman ordered. Seo-rin lies down in front of the wall on the strength of one clause, and Tae-jun stands before the excavators, ordered to clear away the wall his father erased.'
     },
-    href: 'novels/taejun-seorin-ep13.html',
+    href: 'novels/taejun-seorin-ep14.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '13화 공개', en: 'Ep. 13 out' },
+      { ko: '14화 공개', en: 'Ep. 14 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-14',
+    date: '2026-12-15',
     new: true
   },
   {
