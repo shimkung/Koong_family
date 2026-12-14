@@ -92,7 +92,7 @@ const PLAY = {
   halfW: 0.52, halfH: 0.42, halfZ: 0.62,
   slideHalfH: 0.24
 };
-const GATE_BOTTOM = 1.34, GATE_TOP = 2.50;   /* 슬라이드 통과 또는 높은 점프로 넘기 */
+const GATE_BOTTOM = 1.18, GATE_TOP = 2.50;   /* 슬라이드 통과 또는 높은 점프로 넘기 */
 const CRYSTAL_HALF_H = 0.68, CRYSTAL_HALF_W = 0.68, CRYSTAL_HALF_Z = 0.65;
 const SECTOR_LEN = 600;       /* m */
 const BOOST_MAX = 100;
@@ -1298,11 +1298,14 @@ function update(dt) {
   }
 
   /* 하이퍼 */
+  if (player.invuln > 0) {
+    player.invuln = Math.max(0, player.invuln - dt);
+  }
   if (hyperT > 0) {
     hyperT -= dt;
     boost = Math.max(0, BOOST_MAX * (hyperT / 3.6));
     if (hyperT <= 0) {
-      hyperT = 0; boost = 0;
+      hyperT = 0; boost = 0; player.invuln = 0;
       el.boostBox.classList.remove('on', 'full');
       el.hyper.classList.remove('on');
       Audio.duck(0.5);
