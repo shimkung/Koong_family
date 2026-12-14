@@ -89,11 +89,11 @@ const LANES = [-2.3, 0, 2.3];
 const TRACK_HALF = 3.75;
 const BASE_Y = 0.86;          /* 호버 고도 */
 const PLAY = {
-  halfW: 0.40, halfH: 0.54, halfZ: 0.55,
-  slideHalfH: 0.26
+  halfW: 0.38, halfH: 0.42, halfZ: 0.50,
+  slideHalfH: 0.24
 };
-const GATE_BOTTOM = 1.34, GATE_TOP = 2.62;   /* 슬라이드로만 통과 */
-const CRYSTAL_HALF_H = 0.82, CRYSTAL_HALF_W = 0.66, CRYSTAL_HALF_Z = 0.62;
+const GATE_BOTTOM = 1.34, GATE_TOP = 2.50;   /* 슬라이드 통과 또는 높은 점프로 넘기 */
+const CRYSTAL_HALF_H = 0.68, CRYSTAL_HALF_W = 0.60, CRYSTAL_HALF_Z = 0.56;
 const SECTOR_LEN = 600;       /* m */
 const BOOST_MAX = 100;
 
@@ -744,15 +744,15 @@ function doJump() {
   if (player.jumping) return;
   if (player.sliding) { player.sliding = false; player.slideT = 0; }
   player.jumping = true;
-  player.vy = 8.9;
-  player.squash = 0.22;
+  player.vy = 12.8;
+  player.squash = 0.28;
   Audio.sfx.jump();
   addRingPulse(player.x, player.y - 0.3, 0.7, THEMES[sector].glow);
 }
 
 function doSlide() {
   if (state !== 'playing' || !player.alive) return;
-  if (player.jumping) { player.vy = Math.min(player.vy, -9); return; }
+  if (player.jumping) { player.vy = Math.min(player.vy, -14); return; }
   if (player.sliding) { player.slideT = Math.max(player.slideT, 0.42); return; }
   player.sliding = true;
   player.slideT = 0.62;
@@ -928,7 +928,7 @@ function spawnCore(z) {
   const o = pick(pool.cores, 'core');
   const lane = Math.floor(Math.random() * 3);
   const air = Math.random() < 0.34;
-  o.position.set(LANES[lane], air ? 2.0 : BASE_Y, z);
+  o.position.set(LANES[lane], air ? 2.35 : BASE_Y, z);
   o.userData.taken = false;
   o.userData.phase = Math.random() * Math.PI * 2;
   o.userData.air = air;
@@ -1157,15 +1157,16 @@ function checkNearMiss(o) {
   if (!player.alive || hyperT > 0) return;
   const kind = o.userData.kind;
   if (kind === 'gate') {
-    const clearance = GATE_BOTTOM - (player.y + (player.sliding ? PLAY.slideHalfH : PLAY.halfH));
-    if (clearance >= 0 && clearance < 0.34) nearMiss();
+    const clearanceUnder = GATE_BOTTOM - (player.y + (player.sliding ? PLAY.slideHalfH : PLAY.halfH));
+    const clearanceOver = (player.y - PLAY.halfH) - GATE_TOP;
+    if ((clearanceUnder >= 0 && clearanceUnder < 0.38) || (clearanceOver >= 0 && clearanceOver < 0.45)) nearMiss();
     return;
   }
   const dx = Math.abs(player.x - o.position.x);
-  const lateralGap = dx - (PLAY.halfW + (kind === 'drifter' ? 0.55 : CRYSTAL_HALF_W));
-  const top = (kind === 'drifter' ? o.position.y + 0.6 : 0.86 + CRYSTAL_HALF_H);
+  const lateralGap = dx - (PLAY.halfW + (kind === 'drifter' ? 0.50 : CRYSTAL_HALF_W));
+  const top = (kind === 'drifter' ? o.position.y + 0.50 : 0.86 + CRYSTAL_HALF_H);
   const verticalGap = (player.y - (player.sliding ? PLAY.slideHalfH : PLAY.halfH)) - top;
-  if ((lateralGap >= 0 && lateralGap < 0.62) || (verticalGap >= 0 && verticalGap < 0.30)) nearMiss();
+  if ((lateralGap >= 0 && lateralGap < 0.62) || (verticalGap >= 0 && verticalGap < 0.55)) nearMiss();
 }
 
 /* ---------------------------------------------------------------- 21) 하이퍼 */
@@ -1317,7 +1318,7 @@ function update(dt) {
   player.bank += ((-(targetX - player.x) * 0.42) - player.bank) * Math.min(1, dt * 9);
 
   if (player.jumping) {
-    player.vy -= 26 * dt;
+    player.vy -= 28 * dt;
     player.y += player.vy * dt;
     if (player.y <= BASE_Y) {
       player.y = BASE_Y; player.vy = 0; player.jumping = false;
@@ -1395,8 +1396,9 @@ function update(dt) {
       o.userData.passed = true;
       checkNearMiss(o);
     }
-    if (player.invuln <= 0 && Math.abs(o.position.z) < (PLAY.halfZ + 0.28) &&
-        (player.y + slideHH) > GATE_BOTTOM) {
+    const isUnder = (player.y + slideHH) <= (GATE_BOTTOM + 0.08);
+    const isOver = (player.y - PLAY.halfH) >= (GATE_TOP - 0.12);
+    if (player.invuln <= 0 && Math.abs(o.position.z) < (PLAY.halfZ + 0.28) && !isUnder && !isOver) {
       endGame(); return;
     }
     if (o.position.z > 12) { o.visible = false; act.gates.splice(i, 1); }
@@ -1412,7 +1414,7 @@ function update(dt) {
     o.rotation.y += dt * 0.9;
     u.wire.rotation.y -= dt * 1.4;
     if (!u.passed && o.position.z > 1.0) { u.passed = true; checkNearMiss(o); }
-    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, o.position.y, o.position.z, 0.55, 0.58, 0.58)) {
+    if (player.invuln <= 0 && hitBox(player.x, player.y, 0, o.position.x, o.position.y, o.position.z, 0.50, 0.48, 0.50)) {
       endGame(); return;
     }
     if (o.position.z > 12) { o.visible = false; act.drifters.splice(i, 1); }
@@ -1426,11 +1428,11 @@ function update(dt) {
     o.rotation.y += dt * 2.2;
     o.userData.ring.rotation.z += dt * 1.6;
     const bob = Math.sin(o.userData.phase) * 0.12;
-    o.position.y = (o.userData.air ? 2.05 : BASE_Y) + bob;
+    o.position.y = (o.userData.air ? 2.35 : BASE_Y) + bob;
     if (!o.userData.taken &&
-        Math.abs(o.position.z) < 1.0 &&
-        Math.abs(o.position.x - player.x) < 0.78 &&
-        Math.abs(o.position.y - player.y) < 0.95) {
+        Math.abs(o.position.z) < 1.1 &&
+        Math.abs(o.position.x - player.x) < 0.85 &&
+        Math.abs(o.position.y - player.y) < 1.25) {
       o.userData.taken = true;
       combo += 1;
       maxCombo = Math.max(maxCombo, combo);
@@ -1452,8 +1454,9 @@ function update(dt) {
     const o = act.rings[i];
     o.position.z += moveSpeed * dt;
     o.userData.torus.rotation.z += dt * 1.1;
-    if (!o.userData.used && Math.abs(o.position.z) < 1.2 && Math.abs(o.position.x - player.x) < 1.5) {
+    if (!o.userData.used && Math.abs(o.position.z) < 1.4 && Math.abs(o.position.x - player.x) < 1.6 && Math.abs(o.position.y - player.y) < 1.8) {
       o.userData.used = true;
+      if (player.jumping) player.vy = Math.max(player.vy, 10);
       bonus += 150;
       boost = Math.min(BOOST_MAX, boost + 30);
       combo += 1;
@@ -1507,8 +1510,9 @@ function updateCamera(dt) {
   const camX = px * 0.52;
   camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 4.5);
   const camY = camera.aspect < 0.85 ? 3.55 : 3.15;
-  camera.position.y += ((hyperT > 0 ? camY - 0.35 : camY) - camera.position.y) * Math.min(1, dt * 2.5);
-  camera.lookAt(px * 0.36, 1.0 + (player.y - BASE_Y) * 0.32, -7.5);
+  const targetCamY = hyperT > 0 ? camY - 0.35 : (camY + Math.max(0, player.y - BASE_Y) * 0.35);
+  camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 4.5);
+  camera.lookAt(px * 0.36, 1.0 + (player.y - BASE_Y) * 0.40, -7.5);
   if (rollAngle) camera.rotateZ(rollAngle);
   if (shake > 0 && state === 'playing') {
     camera.rotateZ((Math.random() - 0.5) * shake * 0.09);
