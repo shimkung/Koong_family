@@ -30,12 +30,14 @@
 ├─ assets/
 │   ├─ css/style.css               공용 디자인
 │   └─ js/site.js                  메뉴 · 카드 렌더 · 필터
+│      js/ksbti-engine.js          K-SBTI 생존유형 테스트 엔진
 ├─ games/
 │   ├─ pickle-gakoongi-rhythm.html    쿵이 게임 소개 · 조작법 · 공략 (긴 글)
 │   ├─ pickle-gakoongi-rhythm-app.html 게임 실행 파일 (단일 HTML, 주소 유지)
 │   ├─ koong-3d-runway.html           쿵이 3D 무대 소개 · 조작법 (긴 글)
 │   └─ koong-3d-runway-app.html       3D 무대 실행 파일 (단일 HTML, 주소 유지)
 ├─ tests/
+│   ├─ ksbti-survival-test.html    K-SBTI 생존유형 테스트 (12문항 / 12유형, KR·EN · 결과 카드 PNG)
 │   └─ ai-persona-test.html        심리테스트 (10문항 / 6유형, KR·EN)
 └─ articles/
     ├─ remarried-empress-review.html   《재혼황후》 드라마 리뷰

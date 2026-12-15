@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'ksbti-survival-test',
+    cat: 'test',
+    emoji: '🧪',
+    title: {
+      ko: 'K-SBTI 생존유형 테스트 — 12문항으로 보는 2026→2027 연말 생존 유형',
+      en: 'K-SBTI survival type test — your year-end survival mode in four letters'
+    },
+    desc: {
+      ko: 'SBTI식 네 글자 코드에 에겐·테토와 연말 생존 유형을 섞은 12문항 테스트. 연말 모임·카톡 답장·카드값 문자·새해 계획 같은 열두 상황에서 고르면 CTRL·ZZZZ·GOGO·TETO·EGEN·POOR·SOLO·CHILL·BOSS·MONK·FAKE·LOVER 12유형 중 하나와 5축 능력치 레이더, 한 줄 팩폭, 찰떡 궁합·상극이 나옵니다. 결과 카드는 PNG로 저장하거나 텍스트로 복사해 단톡방에 바로 붙일 수 있고, 약 2분·로그인 없이 무료.',
+      en: 'Twelve scenes — the year-end dinner, an unanswered message, the card statement, the New Year plan — point to one of twelve four-letter types (CTRL, ZZZZ, GOGO, TETO, EGEN, POOR, SOLO, CHILL, BOSS, MONK, FAKE, LOVER), with a five-axis radar, one line that stings, and a best and worst match. Save the result card as a PNG or copy the text for a group chat. About two minutes, free, no sign-up.'
+    },
+    href: 'tests/ksbti-survival-test.html',
+    tag: { ko: '무료 심리테스트', en: 'Free Personality Test' },
+    meta: [
+      { ko: '12문항 · 약 2분', en: '12 questions · 2 min' },
+      { ko: '12유형 · 5축 레이더', en: '12 types · 5-axis radar' },
+      { ko: '결과 카드 PNG', en: 'PNG result card' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-16',
+    new: true
+  },
+  {
     id: 'cosmic-surfer',
     cat: 'game',
     emoji: '⚡',
