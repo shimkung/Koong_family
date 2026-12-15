@@ -146,47 +146,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep14',
+    id: 'dongsi-hoga-ep15',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 14화 · 연단 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 14 · The Podium'
+      ko: '《동시호가》 15화 · 부결 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 15 · The Motion Fails'
     },
     desc: {
-      ko: '이십팔 일 총회, 세아가 청람의 삼백오십칠만 팔천사백사십일 주를 들고 연단에 선다. 출석 이천백만 주, 문턱 천사백만 주. 그 문턱을 넘긴 표에서 이백육십팔만 이천이백사십구 주가 빠진다.',
-      en: 'On the twenty-eighth Se-ah takes the podium with Cheongram’s 3,578,841 shares. Twenty-one million present, a threshold of fourteen million — and then 2,682,249 shares are struck from the count above it.'
+      ko: '가처분 결정으로 이백육십팔만 이천이백사십구 주가 빠지고 해임안은 부결된다. 오후에는 백기사가 사백억을 들고 나타나고, 세아는 확약서 별지에서 자기 이름을 본다.',
+      en: 'The injunction strikes 2,682,249 shares and the removal fails. That afternoon a white knight arrives with forty billion won — and Se-ah finds her own name in the annex of the commitment letter.'
     },
-    href: 'novels/dongsi-hoga-ep14.html',
+    href: 'novels/dongsi-hoga-ep15.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '14화 공개', en: 'Ep. 14 out' },
+      { ko: '15화 공개', en: 'Ep. 15 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-15',
+    date: '2026-12-16',
     new: true
   },
   {
-    id: 'taejun-seorin-ep14',
+    id: 'taejun-seorin-ep15',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 14화 · 철거 재개 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 14 · Demolition Resumes'
+      ko: '《냉혈의 온도》 15화 · 찢어진 계약서 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 15 · The Torn Contract'
     },
     desc: {
-      ko: '회장의 명령대로 그날 밤 열한 시 굴착기가 들어온다. 서린은 계약서의 특약 한 줄에 기대어 벽 앞에 눕고, 태준은 아버지가 지운 벽을 치우라는 명을 받은 채 그 기계 앞에 선다.',
-      en: 'At eleven that night the machines come in as the chairman ordered. Seo-rin lies down in front of the wall on the strength of one clause, and Tae-jun stands before the excavators, ordered to clear away the wall his father erased.'
+      ko: '태준이 계약서를 가로로 찢고, 회장이 스물아홉 해 만에 그 마당에 내려온다. 옮겨진 경비 일지 원본과 지시자의 이름이 남는 밤, 서린은 침묵을 대답으로 읽기 시작한다.',
+      en: 'Tae-jun tears the contract across, and the chairman comes down into that yard for the first time in twenty-nine years. Behind the moved security log and the name on the order, Seo-rin begins to read silence as an answer.'
     },
-    href: 'novels/taejun-seorin-ep14.html',
+    href: 'novels/taejun-seorin-ep15.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '14화 공개', en: 'Ep. 14 out' },
+      { ko: '15화 공개', en: 'Ep. 15 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-15',
+    date: '2026-12-16',
     new: true
   },
   {
