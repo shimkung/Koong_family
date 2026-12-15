@@ -1,7 +1,7 @@
 /* ============================================================================
    K-SBTI 생존유형 테스트 — 엔진 (KR / EN)
    tests/ksbti-survival-test.html 전용.
-   12문항 · 3지선다 · 결과 12유형 · 5축 능력치 레이더 · 결과 카드 PNG
+   12문항 · 4지선다 · 결과 12유형 · 5축 능력치 레이더 · 결과 카드 PNG
    선택지마다 주 유형 2점 + 함께 어울리는 유형 1점, 다섯 축 능력치는 고른 답에서 계산.
    모든 계산은 브라우저 안에서만 이루어집니다.
    ========================================================================== */
@@ -31,8 +31,8 @@
         role: '날짜와 자리를 먼저 정하는 사람',
         quote: '괜찮다고 했지, 포기했다고는 안 했어.',
         body: [
-          '당신은 판이 흐려지는 순간을 견디지 못합니다. 여덟 명이 각자 다른 날짜를 말하는 단톡방에서 투표 링크를 만들고, 반나절이 지나도 결론이 안 나면 혼자 확정합니다. 그때 “왜 또 나야” 하는 생각은 잠깐이고, 정리가 끝나면 마음이 편해집니다. 사심이 아니라 <strong>불확실함이 몸에 안 맞는 것</strong>입니다.',
-          '그래서 곳곳에서 총무를 맡습니다. 송년회 예약, 회비, 선물, 좌석. 아무도 시키지 않았지만 아무도 안 하면 결국 당신이 합니다. 문제는 그 “결국”이 열두 달 내내 반복되면서, 당신이 없으면 아무것도 안 돌아가는 구조를 스스로 만들어 버린다는 것. 그리고 그 구조는 당신이 아픈 날에도 그대로 남아 있습니다.',
+          '당신은 판이 흐려지는 순간을 견디지 못합니다. 여덟 명이 각자 다른 날짜를 말하는 단톡방에서 투표 링크를 만들고, 반나절이 지나도 결론이 안 나면 혼자 확정합니다. 그때 “왜 또 나야” 싶은 생각은 잠깐이고, 정리가 끝나면 마음이 편해집니다. 사심이 아니라 <strong>불확실함이 몸에 안 맞는 것</strong>입니다.',
+          '그래서 어딜 가나 총무를 맡습니다. 송년회 예약, 회비, 선물, 좌석. 아무도 시키지 않았지만 아무도 안 하면 결국 당신이 합니다. 문제는 그 “결국”이 열두 달 내내 반복되면서, 당신이 없으면 아무것도 안 돌아가는 구조를 스스로 만들어 버린다는 것. 그리고 그 구조는 당신이 아픈 날에도 그대로 남아 있습니다.',
           '당신의 통제는 남을 이기려는 게 아니라 <strong>내일이 오늘처럼 굴러가게 하려는 장치</strong>입니다. 한 번만, 아무것도 정하지 않은 하루를 보내 보세요. 세상이 안 무너지는 걸 확인하면 그게 당신에게 필요한 두 번째 안전장치입니다.'
         ],
         plus: ['정해지지 않은 것을 정해 버리는 실행력', '눈에 안 보이는 일을 먼저 치운다', '약속을 안 깨는 신뢰'],
@@ -71,7 +71,7 @@
         role: '“일단 가자”를 먼저 말하는 사람',
         quote: '고민 3초, 결제 1초, 후회는 내일.',
         body: [
-          '당신은 생각이 행동보다 늦습니다. 좋아 보이면 일단 예약하고, 재미있을 것 같으면 일단 삽니다. 후회도 빠르지만 회복도 빠릅니다. 다음 날이면 그 물건을 쓸모 있게 만드는 방법을 이미 찾아뒀습니다. 사람들은 당신이 가벼운 줄 알지만, 실제로는 <strong>움직이면서 배우는 쪽</strong>입니다.',
+          '당신은 생각보다 손이 먼저 나갑니다. 좋아 보이면 일단 예약하고, 재미있을 것 같으면 일단 삽니다. 후회도 빠르지만 회복도 빠릅니다. 다음 날이면 그 물건을 쓸모 있게 만드는 방법을 이미 찾아 두었습니다. 사람들은 당신이 가벼운 줄 알지만, 실제로는 <strong>움직이면서 배우는 쪽</strong>입니다.',
           '그래서 판이 벌어지는 자리의 첫 문은 대개 당신이 엽니다. 다만 벌려 놓은 일의 절반은 옆 사람 몫으로 남습니다. 마무리가 필요한 순간이면 이미 다른 재미를 찾았기 때문입니다. 취소되지 않은 약속, 안 쓰는 정기 구독, 열두 개의 단톡방이 당신의 12월입니다.',
           '당신의 속도는 고칠 문제가 아니라 쓸 곳이 있는 힘입니다. 다만 한 번만, 결제 버튼 앞에서 30초를 세어 보세요. 안 사도 되는 것이 거의 다 걸러집니다. 그 30초만으로도 1월의 당신이 고마워합니다.'
         ],
@@ -111,9 +111,9 @@
         role: '답장이 늦지만 마음은 순한 사람',
         quote: '안 읽은 게 아니라, 읽고 나서 안 답한 거야.',
         body: [
-          '당신은 에너지가 없어서가 아니라 <strong>에너지를 아껴서</strong> 삽니다. 알림은 쌓이고, 결론이 나면 알려 달라고 마음속으로 말한 뒤 다시 눕습니다. 급하지 않은 일에 끌려가지 않는 재주가 있고, 그 덕분에 남들이 다 흥분할 때 혼자만 조용합니다. 그 조용함을 사람들은 무관심으로 오해합니다.',
+          '당신은 에너지가 없어서가 아니라 <strong>에너지를 아껴 쓰는</strong> 쪽입니다. 알림은 쌓이고, 결론이 나면 알려 달라고 마음속으로 말한 뒤 다시 눕습니다. 급하지 않은 일에 끌려가지 않는 재주가 있고, 그 덕분에 남들이 다 흥분할 때 혼자만 조용합니다. 그 조용함을 사람들은 무관심으로 오해합니다.',
           '답장을 못 한 채 사흘이 지나면 이제는 사과할 말을 고민하다가 더 못 보냅니다. 마음은 이미 여러 번 갔는데 말이 안 나옵니다. 미루는 게 귀찮아서가 아니라, <strong>한 번 붙잡으면 제대로 해야 한다는 부담</strong>이 먼저 오기 때문입니다.',
-          '당신의 저속은 힘이 빠진 게 아니라 낮은 기어로 오래 가는 방식입니다. 다만 기어를 올려야 하는 날에는 알림을 하나만 켜 두세요. 당신이 답을 안 한다는 걸 모르는 사람이 세상에서 제일 걱정합니다.'
+          '당신의 느린 속도는 힘이 빠진 게 아니라 낮은 기어로 오래 가는 방식입니다. 다만 기어를 올려야 하는 날에는 알림을 하나만 켜 두세요. 당신의 답을 기다리는 사람이, 생각보다 오래 기다리고 있습니다.'
         ],
         plus: ['남의 급함에 휘둘리지 않는 평정', '판을 키우지 않는 조용함', '혼자서도 잘 노는 능력'],
         minus: ['읽고 안 답한 카톡의 무게', '시작만 하면 되는데 시작을 안 함', '“괜찮아”라고 눕는 버릇'],
@@ -147,11 +147,11 @@
       ax: { c: -1, e: -1, s: 2, p: 0, m: 2 },
       ko: {
         name: '감성 에겐',
-        epithet: '연말 다정러 · 매듭을 짓는 사람',
+        epithet: '연말 다정러 · 마음을 먼저 읽는 사람',
         role: '“괜찮아?”를 먼저 묻는 사람',
         quote: '괜찮아? 세 번 물어보고, 정작 내 얘기는 못 했어.',
         body: [
-          '당신은 목소리가 평소와 다르면 먼저 알아챕니다. 새벽 한 시에 온 “나 요즘 좀 힘들어”에 이미 이불 밖으로 나왔을 것이고, 모임에서는 아무도 앉지 않은 자리에 앉습니다. 대신 갈등은 피합니다. 불편한 말을 삼키고, 삼킨 걸 잊은 척하다가 혼자 새벽에 정리합니다.',
+          '당신은 목소리 톤이 어제와 다르면 먼저 알아챕니다. 새벽 한 시에 온 “나 요즘 좀 힘들어”에 이미 이불 밖으로 나왔을 것이고, 모임에서는 아무도 앉지 않은 자리에 앉습니다. 대신 갈등은 피하는 쪽입니다. 불편한 말을 삼키고, 삼킨 걸 잊은 척하다가 혼자 새벽에 정리합니다.',
           '그래서 사람들은 당신에게 기댑니다. 다만 기대는 사람이 많아질수록 당신의 몫이 늘어납니다. 거절을 못 해서가 아니라, 거절하는 순간 그 사람이 상처받을 얼굴이 먼저 그려지기 때문입니다. 그 얼굴을 상상하지 않아도 되는 연습이 필요합니다.',
           '당신의 다정함은 약함이 아니라 <strong>관계를 오래 쓰는 방식</strong>입니다. 다만 다정함을 나눠 주는 목록에 자기 이름을 한 줄 넣어 두세요. 12월의 당신은 늘 그 줄이 비어 있습니다.'
         ],
@@ -191,7 +191,7 @@
         role: '돌려 말하지 않는 사람',
         quote: '돌려 말하면 못 알아. 그래서 더 아픈 말도 해.',
         body: [
-          '당신은 오늘 할 말을 내일로 넘기지 않습니다. 좋으면 좋다고, 싫으면 싫다고 말합니다. 그 솔직함이 사람을 편하게 만들 때도 있고, 한 번에 관계를 정리할 때도 있습니다. 대신 뒤끝이 없어서 화내고 나면 잊습니다. 잊은 걸 상대는 아직 기억하고 있을 뿐입니다.',
+          '당신은 오늘 할 말을 내일로 넘기지 않습니다. 좋으면 좋다고, 싫으면 싫다고 말합니다. 그 솔직함이 사람을 편하게 만들 때도 있고, 한 번에 관계를 정리할 때도 있습니다. 대신 뒤끝이 없어서 화내고 나면 잊습니다. 다만 당신이 잊은 그 말을, 상대는 아직 기억하고 있습니다.',
           '그래서 당신 곁에는 말을 아끼는 사람이 남기 어렵고, 대신 일이 빨리 굴러갑니다. 연말 모임은 당신이 오겠다고 하면 진짜 열립니다. 결정을 미루는 사람을 보면 손이 근질거리고, 결국 당신이 정합니다.',
           '당신의 직진은 배려가 없어서가 아니라 <strong>돌려 말할 시간이 아깝기 때문</strong>입니다. 같은 말 앞에 “괜찮아?” 한 마디만 붙이면 그 말이 훨씬 멀리 갑니다.'
         ],
@@ -311,7 +311,7 @@
         role: '결국 괜찮을 거라고 믿는 사람',
         quote: '계획은 없는데 왜 이렇게 든든하지.',
         body: [
-          '당신은 세상이 대체로 괜찮은 쪽으로 흘러간다고 믿습니다. 카드값이 두 배가 나와도 “다음 달에 아끼면 되지”가 먼저 나오고, 그 말이 틀린 적도 있지만 맞은 적도 많습니다. 걱정을 오래 붙잡는 대신, 걱정이 실제로 일어났을 때 빠르게 움직입니다.',
+          '당신은 세상이 대체로 괜찮은 쪽으로 흘러간다고 믿습니다. 카드값이 두 배로 나와도 “다음 달에 아끼면 되지”가 먼저 나오고, 그 말이 틀린 적도 있지만 맞은 적도 많습니다. 걱정을 오래 붙잡는 대신, 걱정이 실제로 일어났을 때 빠르게 움직입니다.',
           '그래서 당신 곁은 편안합니다. 불안을 옮기지 않으니까요. 다만 준비가 필요한 순간에도 같은 태도가 나와서, 남이 대신 준비하게 됩니다. 당신이 “괜찮을 거야”라고 말할 때 옆 사람은 조용히 보험을 들어 둡니다.',
           '당신의 낙천은 무책임이 아니라 <strong>오래 버티는 체력</strong>입니다. 다만 중요한 일 하나에는 마감을 적어 두세요. 낙관에 날짜를 붙이면 그 낙관이 실제로 이루어집니다.'
         ],
@@ -502,102 +502,114 @@
     }
   };
 
-  /* ---------- 2) 문항 (12) ---------- */
+/* ---------- 2) 문항 (12) · 4지선다 ---------- */
   var Q = [
-    { ko: '12월 셋째 주, 여덟 명짜리 연말 모임 단톡. 각자 다른 날짜를 말하고 있다.',
-      en: 'Third week of December. Eight people in a group chat, eight different dates for the year-end dinner.',
+    { ko: '12월 셋째 주. 여덟 명이 모인 연말 모임 단톡방에서, 각자 다른 날짜를 말하고 있다.',
+      en: 'Third week of December. Eight people in one group chat, each naming a different date for the year-end dinner.',
       o: [
-        { t: 'gogo', x: 'chill', ko: '“난 아무 날이나 좋아” 하고 제일 빠른 날을 바로 예약한다.', en: 'Say “any day works for me” and book the earliest one on the spot.' },
-        { t: 'ctrl', x: 'boss', ko: '투표 링크를 만들고, 반나절 안에 안 정해지면 내가 확정한다.', en: 'Build the poll, and if it is not settled by the afternoon, settle it yourself.' },
-        { t: 'zzzz', x: 'monk', ko: '읽음. 결론 나면 알려 달라고 남기고 다시 눕는다.', en: 'Read. Ask them to ping you when it is decided, and lie back down.' }
+        { t: 'ctrl', x: 'boss', ko: '투표 링크부터 만든다. 반나절 안에 안 정해지면 내가 날짜를 찍어 확정한다.', en: 'Make the poll first — and if nothing is settled by the afternoon, I pick the date and confirm it.' },
+        { t: 'egen', x: 'lover', ko: '말이 없는 사람부터 따로 물어본다. 사정이 있어서 조용한 걸 테니까.', en: 'Ask the quiet ones one by one. There is probably a reason they said nothing.' },
+        { t: 'zzzz', x: 'monk', ko: '읽고 “정해지면 알려 줘” 한 줄 남긴 뒤 다시 눕는다.', en: 'Read it, leave one line — “tell me when it is set” — and lie back down.' },
+        { t: 'gogo', x: 'chill', ko: '“아무 날이나 좋아, 제일 빠른 날로 하자” 하고 그 자리에서 예약까지 누른다.', en: '“Any day works — take the earliest one,” and book it on the spot.' }
       ] },
 
-    { ko: '새벽 1시, 친구가 “나 요즘 좀 힘들어”라고 카톡을 보냈다.',
-      en: '1 a.m. A friend messages: “Things are a bit hard for me lately.”',
+    { ko: '새벽 1시. 친구가 “나 요즘 좀 힘들어”라고 카톡을 남겼다.',
+      en: '1 a.m. A friend messages: “Things have been a bit hard for me lately.”',
       o: [
-        { t: 'teto', x: 'ctrl', ko: '바로 전화한다. “어디야? 나갈 준비해.”', en: 'Call immediately. “Where are you? Get your shoes on.”' },
-        { t: 'solo', x: 'monk', ko: '답장은 아침에 한다. 대신 내일 만나서 다 들어 준다.', en: 'Reply in the morning — and hear all of it in person tomorrow.' },
-        { t: 'egen', x: 'lover', ko: '이미 이불 밖. 괜찮아? 무슨 일이야, 하고 세 번 묻는다.', en: 'Already out of bed. Are you okay? What happened — asked three times.' }
+        { t: 'solo', x: 'monk', ko: '답장은 아침에 한다. 대신 내일 만나서 처음부터 끝까지 들어 준다.', en: 'Reply in the morning — and hear the whole thing in person tomorrow.' },
+        { t: 'teto', x: 'ctrl', ko: '전화부터 건다. “어디야? 나 지금 갈게.”', en: 'Call first. “Where are you? I’m coming over.”' },
+        { t: 'egen', x: 'lover', ko: '이불 밖으로 나와서 “괜찮아? 무슨 일이야”를 세 번쯤 묻는다.', en: 'Get out of bed and ask “are you okay? what happened?” about three times.' },
+        { t: 'lover', x: 'teto', ko: '내일 아침 일정은 미뤄 두고, 새벽 세 시까지 통화를 붙잡는다.', en: 'Push tomorrow morning aside and stay on the call until three.' }
       ] },
 
     { ko: '카드값 문자를 열었다. 이번 달 지출이 예상의 두 배다.',
       en: 'You open the card statement. This month came in at double what you expected.',
       o: [
-        { t: 'chill', x: 'poor', ko: '음, 다음 달에 아끼면 되지. 오늘은 넘긴다.', en: 'Well — save next month. Today you let it go.' },
-        { t: 'poor', x: 'chill', ko: '“어라?” 하면서도 친구 선물은 이미 결제했다.', en: '“Huh?” — and the friend’s present is already paid for.' },
-        { t: 'boss', x: 'ctrl', ko: '앱을 열어 항목별로 자른다. 다음 달 예산을 오늘 정한다.', en: 'Open the app and cut it line by line. Next month’s budget is set today.' }
+        { t: 'chill', x: 'poor', ko: '“음, 다음 달에 아끼면 되지.” 오늘은 넘긴다.', en: '“Well — I’ll save next month.” Today it passes.' },
+        { t: 'zzzz', x: 'solo', ko: '문자부터 닫는다. 통장은 다음 주에 보면 된다.', en: 'Close the message. The account can wait until next week.' },
+        { t: 'boss', x: 'ctrl', ko: '앱을 열어 항목별로 자르고, 안 쓰는 구독부터 해지한다. 다음 달 예산은 오늘 확정해 버린다.', en: 'Open the app, cut it item by item, cancel the subscriptions first. Next month’s budget gets decided today.' },
+        { t: 'poor', x: 'chill', ko: '“어라?” 하면서도, 친구 생일 선물은 이미 결제해 뒀다는 걸 떠올린다.', en: '“Huh?” — and then remembers the friend’s birthday present is already paid for.' }
       ] },
 
-    { ko: '잘 모르는 사람이 많은 송년회 초대. 사실 가기 싫다.',
+    { ko: '잘 모르는 사람이 대부분인 송년회 초대. 솔직히 가기 싫다.',
       en: 'An end-of-year party full of people you barely know. Honestly, you do not want to go.',
       o: [
-        { t: 'fake', x: 'chill', ko: '간다. 가서 제일 재미있는 사람처럼 군다. 끝나면 방전.', en: 'You go, and play the most fun person there. Afterwards, flat.' },
-        { t: 'lover', x: 'egen', ko: '가고 싶은 마음보다 “안 가면 서운할까”가 먼저다. 결국 간다.', en: 'Before wanting to go comes “will they be hurt if I don’t”. You go.' },
+        { t: 'teto', x: 'gogo', ko: '안 가고 싶다고 그 자리에서 말한다. 대신 다음 주에 따로 보자고 한다.', en: 'Say right there that you do not want to go — and offer to meet next week instead.' },
+        { t: 'fake', x: 'chill', ko: '간다. 가서는 그 자리에서 제일 재미있는 사람처럼 군다. 끝나면 방전.', en: 'Go, and be the most fun person in the room. Afterwards, flat.' },
+        { t: 'lover', x: 'egen', ko: '가기 싫은 마음보다 “안 가면 서운해할 텐데”가 먼저다. 결국 간다.', en: 'Before not wanting to go comes “they would be hurt if I didn’t”. You go.' },
         { t: 'monk', x: 'solo', ko: '정중히 사양한다. 집에서 조용히 보내는 게 낫다.', en: 'Decline politely. A quiet night at home is better.' }
       ] },
 
-    { ko: '회식 자리, 아직 자리가 비어 있다. 어디에 앉을까.',
+    { ko: '회식 자리, 아직 한 자리가 비어 있다. 어디에 앉을까.',
       en: 'At the company dinner one seat is still empty. Where do you sit?',
       o: [
-        { t: 'egen', x: 'lover', ko: '말이 없을 것 같은 사람 옆에 앉는다.', en: 'Next to whoever looks like they will not speak.' },
-        { t: 'ctrl', x: 'boss', ko: '진행이 되는 자리, 끝 쪽에 앉는다. 눈에 다 보이는 자리.', en: 'The end seat, the one where you can see everything happen.' },
-        { t: 'gogo', x: 'teto', ko: '일단 아무 데나 앉고, 세 명한테 먼저 말을 건다.', en: 'Anywhere — then start talking to three people first.' }
+        { t: 'gogo', x: 'teto', ko: '아무 데나 앉고, 세 명한테 먼저 말을 건다.', en: 'Anywhere — then talk to three people first.' },
+        { t: 'ctrl', x: 'boss', ko: '전체가 다 보이는 끝자리에 앉는다. 물이 모자라면 내가 채운다.', en: 'The end seat where the whole table is in view. If the water runs out, I refill it.' },
+        { t: 'monk', x: 'solo', ko: '한 발 물러선 자리에 앉는다. 조용히 빠져나가기 좋은 곳.', en: 'A seat one step back, where leaving quietly is easy.' },
+        { t: 'egen', x: 'lover', ko: '말이 없을 것 같은 사람 옆자리.', en: 'Next to whoever looks like they will not say a word.' }
       ] },
 
     { ko: '3일 전에 온 카톡에 아직 답을 못 했다. 오늘 또 알림이 떴다.',
-      en: 'A message from three days ago is still unanswered. A new one just arrived.',
+      en: 'A message from three days ago is still unanswered. Another one just arrived.',
       o: [
+        { t: 'fake', x: 'egen', ko: '카톡으로는 안 한다. 다음에 만나서 “아 미안, 그거!” 하고 웃으면서 넘긴다.', en: 'Not by text. Next time you meet, laugh it off with “oh — sorry, that thing!”' },
         { t: 'poor', x: 'lover', ko: '미안하다고 길게 쓰다가, 결국 이모티콘 하나만 보낸다.', en: 'Write a long apology, then send one emoji.' },
-        { t: 'zzzz', x: 'solo', ko: '지금 답하면 어색하니까 내일 아침에 보낸다. 내일도 그럴 예정이다.', en: 'Answering now would be awkward, so tomorrow morning. Tomorrow will be the same.' },
-        { t: 'solo', x: 'zzzz', ko: '답이 필요 없는 말이었으면 안 보낸다. 필요했으면 진작 보냈다.', en: 'If it needed no answer you send none. If it did, you would have sent it already.' }
+        { t: 'gogo', x: 'fake', ko: '“미안!” 세 글자만 먼저 보낸다. 나머지는 살다 보면 채워진다.', en: 'Send the apology first, three words long. The rest fills itself in eventually.' },
+        { t: 'solo', x: 'zzzz', ko: '답이 필요 없는 말이었으면 안 보낸다. 필요했으면 진작 보냈을 테니까.', en: 'If it needed no answer, none comes. If it did, you would have sent it already.' }
       ] },
 
-    { ko: '연말 선물. 예산은 정해져 있고 마감은 내일이다.',
+    { ko: '연말 선물. 예산은 정해져 있고, 마감은 내일이다.',
       en: 'A year-end present. The budget is set and the deadline is tomorrow.',
       o: [
+        { t: 'poor', x: 'egen', ko: '받는 사람이 좋아할 것 같으면 예산을 살짝 넘겨서라도 산다. 일 년에 한 번이니까.', en: 'If they will love it, go a little over budget. It happens once a year.' },
         { t: 'boss', x: 'ctrl', ko: '후보 셋으로 줄이고, 10분 안에 결제한다.', en: 'Cut it to three candidates and pay within ten minutes.' },
-        { t: 'chill', x: 'poor', ko: '마음에 드는 걸 산다. 예산은… 대충 맞겠지.', en: 'Buy the one you like. The budget will… roughly work out.' },
-        { t: 'teto', x: 'gogo', ko: '물어보고 산다. “이거 갖고 싶어?” 답이 나오면 바로 산다.', en: 'Ask them. “Want this?” — and buy it the moment they answer.' }
+        { t: 'chill', x: 'poor', ko: '마음에 드는 걸 산다. 예산은… 어떻게든 맞겠지.', en: 'Buy the one you like. The budget will… work itself out.' },
+        { t: 'teto', x: 'gogo', ko: '물어보고 산다. “이거 갖고 싶어?” 답이 나오면 바로 산다.', en: 'Ask. “Want this?” — and buy it the moment they answer.' }
       ] },
 
     { ko: '1월 1일 아침. 새해 계획을 세운다면.',
-      en: 'The morning of 1 January. Time to make a plan for the year.',
+      en: 'The morning of 1 January, making a plan for the year.',
       o: [
         { t: 'lover', x: 'egen', ko: '사람에 관한 계획부터. “올해는 이 사람과 더 잘 지내기.”', en: 'Start with people. “This year, be better to this person.”' },
         { t: 'monk', x: 'solo', ko: '계획은 안 세운다. 대신 오늘 하루를 조용히 시작한다.', en: 'No plan. Just begin the day quietly.' },
-        { t: 'fake', x: 'egen', ko: '눈에 보이는 것부터. 운동, 공부, 인증할 수 있는 것.', en: 'The visible ones: exercise, study, things you can post.' }
+        { t: 'ctrl', x: 'boss', ko: '달력을 펴고 분기별 목표와 마감일을 적는다.', en: 'Open the calendar and write quarterly goals with deadlines.' },
+        { t: 'fake', x: 'ctrl', ko: '눈에 보이는 것부터. 운동, 공부, 인증샷을 남길 수 있는 것.', en: 'The visible ones first: exercise, study, anything that leaves a photo.' }
       ] },
 
     { ko: '금요일 오후 6시, 갑자기 일이 터졌다. 약속은 7시다.',
       en: '6 p.m. on a Friday and work explodes. You have plans at seven.',
       o: [
-        { t: 'teto', x: 'gogo', ko: '약속을 미룬다고 바로 말하고, 일단 일을 끝낸다.', en: 'Say at once that you are pushing the plan, and finish the work.' },
+        { t: 'boss', x: 'teto', ko: '누가 뭘 할지 5분 만에 나눠 주고, 나는 약속 자리로 간다.', en: 'Divide the work in five minutes and go to the plan myself.' },
         { t: 'chill', x: 'fake', ko: '일단 약속에 간다. 내일 아침에 머리로 풀면 된다.', en: 'Go to the plan. Tomorrow morning you will solve it in your head.' },
-        { t: 'ctrl', x: 'boss', ko: '30분 안에 되는 데까지 하고, 나머지는 정리해서 넘긴다. 약속은 지킨다.', en: 'Do what fits in thirty minutes, hand over the rest tidily, keep the plan.' }
+        { t: 'teto', x: 'gogo', ko: '약속을 미룬다고 바로 말하고, 일단 일을 끝낸다.', en: 'Say at once that you are pushing the plan, and finish the work.' },
+        { t: 'ctrl', x: 'boss', ko: '30분 안에 되는 데까지 하고, 나머지는 정리해서 넘긴다. 약속은 지킨다.', en: 'Do what fits in thirty minutes, hand the rest over tidy, keep the plan.' }
       ] },
 
-    { ko: '지하철에서 아는 사람을 봤다. 아직 나는 못 봤다.',
-      en: 'An acquaintance is on your carriage. They have not spotted you yet.',
+    { ko: '지하철에서 아는 사람을 봤다. 아직 나는 못 본 것 같다.',
+      en: 'An acquaintance is in your carriage. They have not spotted you yet.',
       o: [
-        { t: 'zzzz', x: 'solo', ko: '눈을 감고 자는 척한다. 피곤한 건 사실이다.', en: 'Close your eyes and pretend to sleep. You are tired anyway.' },
-        { t: 'monk', x: 'zzzz', ko: '알아서 인사할 때까지 기다린다. 이어폰을 끼고 있던 척.', en: 'Wait until they notice. Pretend the earphones are on.' },
-        { t: 'gogo', x: 'fake', ko: '먼저 손 흔든다. “어! 여기서 다 보네!”', en: 'Wave first. “Hey! Of all places!”' }
+        { t: 'monk', x: 'zzzz', ko: '알아서 인사할 때까지 기다린다. 이어폰을 낀 척하고.', en: 'Wait until they notice. Pretend the earphones are in.' },
+        { t: 'gogo', x: 'fake', ko: '먼저 손을 흔든다. “어! 여기서 다 보네!”', en: 'Wave first. “Hey! Of all places!”' },
+        { t: 'solo', x: 'zzzz', ko: '다음 칸으로 조용히 이동한다. 굳이 인사할 이유는 없다.', en: 'Quietly move to the next carriage. No reason to make it a thing.' },
+        { t: 'zzzz', x: 'monk', ko: '눈을 감고 자는 척한다. 피곤한 건 사실이다.', en: 'Close your eyes and pretend to sleep. You are tired anyway.' }
       ] },
 
     { ko: '친구가 내 고민을 다른 사람에게 말한 걸 알았다.',
       en: 'You find out a friend told someone else about your problem.',
       o: [
-        { t: 'solo', x: 'ctrl', ko: '조용히 거리를 둔다. 싸우지도, 설명하지도 않는다.', en: 'Quietly step back. No argument, no explanation.' },
-        { t: 'egen', x: 'lover', ko: '서운하다고 말하고 싶은데, 결국 “괜찮아”라고 한다.', en: 'You want to say it hurt. In the end you say it is fine.' },
-        { t: 'poor', x: 'chill', ko: '화가 나지만, 그 친구가 미안하다고 하면 바로 풀린다.', en: 'You are angry — and it dissolves the moment they apologise.' }
+        { t: 'egen', x: 'poor', ko: '서운하다고 말하고 싶은데, 결국 “괜찮아”라고 한다.', en: 'You want to say it hurt. In the end you say it is fine.' },
+        { t: 'solo', x: 'monk', ko: '조용히 거리를 둔다. 싸우지도, 설명하지도 않는다.', en: 'Quietly step back. No argument, no explanation.' },
+        { t: 'poor', x: 'chill', ko: '화가 나지만, 그 친구가 미안하다고 하면 바로 풀린다.', en: 'You are angry — and it dissolves the moment they apologise.' },
+        { t: 'chill', x: 'poor', ko: '“그럴 수도 있지.” 한 번 화내고 금방 잊는다.', en: '“That can happen.” One burst of anger, then it is gone.' }
       ] },
 
     { ko: '12월 31일 밤 11시. 약속이 취소됐다. 한 시간 뒤면 새해다.',
       en: '11 p.m. on 31 December. The plan is cancelled. The new year is an hour away.',
       o: [
-        { t: 'lover', x: 'egen', ko: '누구든 한 명에게 연락한다. 혼자 새해는 못 맞는다.', en: 'Message anyone at all. You cannot meet a new year alone.' },
-        { t: 'boss', x: 'ctrl', ko: '차라리 잘됐다. 밀린 것을 정리하고 새해를 맞는다.', en: 'Just as well. Clear the backlog and meet the year that way.' },
-        { t: 'fake', x: 'lover', ko: '단톡방에 “나 지금 혼자다” 웃긴 사진을 올리고, 현실은 조용히 넘긴다.', en: 'Post a funny “alone tonight” photo, then get through it quietly.' }
+        { t: 'zzzz', x: 'fake', ko: '이불 속에서 유튜브를 튼다. 이게 내 새해라니, 이상하게 편하다.', en: 'YouTube under the blanket. This being my new year feels oddly good.' },
+        { t: 'lover', x: 'gogo', ko: '누구든 한 명에게 연락한다. 혼자 새해를 맞는 건 못 한다.', en: 'Message anyone at all. You cannot meet a new year alone.' },
+        { t: 'fake', x: 'zzzz', ko: '단톡방에 “나 지금 혼자다” 웃긴 사진을 올리고, 실제로는 조용히 넘긴다.', en: 'Post a funny “alone tonight” photo, then get through it quietly.' },
+        { t: 'boss', x: 'teto', ko: '차라리 잘됐다. 밀린 것을 정리하고 새해를 맞는다.', en: 'Just as well. Clear the backlog and meet the year that way.' }
       ] }
   ];
 
@@ -691,7 +703,7 @@
     ORDER.forEach(function (k) { score[k] = 0; prim[k] = 0; });
     for (var i = 0; i < Q.length; i++) {
       var pickIdx = answers[i];
-      if (pickIdx === null) continue;
+      if (pickIdx === null || pickIdx === undefined) continue;
       var opt = Q[i].o[pickIdx];
       score[opt.t] += 2;
       prim[opt.t] += 1;
@@ -700,44 +712,76 @@
     return { score: score, prim: prim };
   }
 
-  function winner(t) {
-    var best = ORDER[0];
-    ORDER.forEach(function (k) {
-      if (t.score[k] > t.score[best]) best = k;
-      else if (t.score[k] === t.score[best] && t.prim[k] > t.prim[best]) best = k;
-    });
-    return best;
-  }
-
-  /* 다섯 축: 기준 10점 + 고른 답의 가중치. 최대 34, 최소 0 → 100%로 환산 */
-  function axisOf(list) {
-    var v = { c: 10, e: 10, s: 10, p: 10, m: 10 };
+  /* 다섯 축: 고른 답의 주 유형 가중치를 그대로 더한 '움직인 거리' */
+  function driftOf(list) {
+    var d = { c: 0, e: 0, s: 0, p: 0, m: 0 };
     list.forEach(function (pickIdx, i) {
       if (pickIdx === null || pickIdx === undefined) return;
       var ax = TYPES[Q[i].o[pickIdx].t].ax;
-      AXIS.forEach(function (A) { v[A.k] += (ax[A.k] || 0); });
+      AXIS.forEach(function (A) { d[A.k] += (ax[A.k] || 0); });
     });
-    AXIS.forEach(function (A) {
-      v[A.k] = Math.max(0, Math.min(34, v[A.k]));
-    });
-    return v;
+    return d;
   }
 
-  function typeAxis(key) {
-    var v = { c: 10, e: 10, s: 10, p: 10, m: 10 };
-    var ax = TYPES[key].ax;
+  /* 이 테스트가 실제로 만들어 낼 수 있는 축별 최소·최대 → 0~100% 환산 기준 */
+  var RANGE = (function () {
+    var r = {};
     AXIS.forEach(function (A) {
-      v[A.k] = Math.max(0, Math.min(34, 10 + (ax[A.k] || 0) * 12));
+      var lo = 0, hi = 0;
+      Q.forEach(function (item) {
+        var vals = item.o.map(function (o) { return TYPES[o.t].ax[A.k] || 0; });
+        lo += Math.min.apply(null, vals);
+        hi += Math.max.apply(null, vals);
+      });
+      r[A.k] = { lo: lo, hi: hi === lo ? lo + 1 : hi };
     });
-    return v;
-  }
+    return r;
+  })();
 
-  function pctOf(v) {
+  function pctOfDrift(d) {
     var out = {};
     AXIS.forEach(function (A) {
-      out[A.k] = Math.max(8, Math.min(100, Math.round((v[A.k] / 34) * 100)));
+      var R = RANGE[A.k];
+      var p = ((d[A.k] - R.lo) / (R.hi - R.lo)) * 100;
+      out[A.k] = Math.max(6, Math.min(100, Math.round(p)));
     });
     return out;
+  }
+
+  /* 공유 링크처럼 답 없이 유형만 있을 때는 그 유형을 열두 문항 내내 골랐을 때의 모양.
+     동점일 때 '다섯 축 모양이 가장 가까운 유형'을 고르는 기준으로도 쓴다. */
+  function pctOfType(key) {
+    var out = {}, ax = TYPES[key].ax;
+    AXIS.forEach(function (A) {
+      var R = RANGE[A.k];
+      var p = (((ax[A.k] || 0) * Q.length) - R.lo) / (R.hi - R.lo) * 100;
+      out[A.k] = Math.max(6, Math.min(100, Math.round(p)));
+    });
+    return out;
+  }
+
+  function dist(a, b) {
+    var s = 0;
+    AXIS.forEach(function (A) { s += Math.abs(a[A.k] - b[A.k]); });
+    return s;
+  }
+
+  /* 합계 1위 → 주 유형으로 고른 횟수 → 다섯 축 모양이 가장 가까운 쪽 */
+  function winner(t, pcts) {
+    var bestScore = -1;
+    ORDER.forEach(function (k) { if (t.score[k] > bestScore) bestScore = t.score[k]; });
+    var tied = ORDER.filter(function (k) { return t.score[k] === bestScore; });
+    if (tied.length > 1) {
+      var maxPrim = 0;
+      tied.forEach(function (k) { if (t.prim[k] > maxPrim) maxPrim = t.prim[k]; });
+      tied = tied.filter(function (k) { return t.prim[k] === maxPrim; });
+    }
+    if (tied.length > 1 && pcts) {
+      tied = tied.slice().sort(function (a, b) {
+        return (dist(pctOfType(a), pcts) - dist(pctOfType(b), pcts)) || (ORDER.indexOf(a) - ORDER.indexOf(b));
+      });
+    }
+    return tied[0];
   }
 
   /* ---------- 6) 레이더(SVG) ---------- */
@@ -810,8 +854,9 @@
     el.opts.classList.remove('is-locked');
     el.opts.innerHTML = item.o.map(function (opt, i) {
       return '<button class="quiz-opt kst-opt" type="button" role="radio" aria-checked="' +
+        (answers[idx] === i ? 'true' : 'false') + '" data-picked="' +
         (answers[idx] === i ? 'true' : 'false') + '" data-i="' + i + '">' +
-        '<span class="k">' + 'ABC'.charAt(i) + '</span><span>' + esc(opt[lg]) + '</span></button>';
+        '<span class="k">' + 'ABCD'.charAt(i) + '</span><span>' + esc(opt[lg]) + '</span></button>';
     }).join('');
     el.back.disabled = idx === 0;
     el.card.classList.remove('is-leaving');
@@ -821,7 +866,7 @@
     answers = new Array(Q.length).fill(null);
     idx = 0;
     view = 'quiz';
-    state = { ax: null, key: '', shared: false };
+    state = { pcts: null, key: '', shared: false };
     if (history.replaceState) history.replaceState(null, '', location.pathname);
     el.intro.hidden = true;
     el.result.hidden = true;
@@ -850,9 +895,8 @@
   }
 
   /* ---------- 8) 결과 화면 ---------- */
-  function bodyHTML(key, v, shared) {
+  function bodyHTML(key, pcts, shared) {
     var lg = lang(), U = UI[lg], C = typeText(key), M = typeText(C.match), Rv = typeText(C.rival);
-    var pcts = pctOf(v);
     state.pcts = pcts;
 
     var banner = shared
@@ -895,15 +939,14 @@
   }
 
   function paint() {
-    var v = state.ax || typeAxis(state.key);
-    el.result.innerHTML = bodyHTML(state.key, v, state.shared);
+    el.result.innerHTML = bodyHTML(state.key, state.pcts || pctOfType(state.key), state.shared);
     bind();
   }
 
   function showResult() {
-    var t = tally();
-    var key = winner(t);
-    state = { ax: axisOf(answers), key: key, shared: false, pcts: null };
+    var pcts = pctOfDrift(driftOf(answers));
+    var key = winner(tally(), pcts);
+    state = { pcts: pcts, key: key, shared: false };
     view = 'result';
     el.intro.hidden = true;
     el.body.hidden = true;
@@ -916,7 +959,7 @@
   function showShared(code) {
     var key = String(code).toLowerCase();
     if (ORDER.indexOf(key) === -1) return false;
-    state = { ax: null, key: key, shared: true, pcts: null };
+    state = { pcts: null, key: key, shared: true };
     view = 'shared';
     el.intro.hidden = true;
     el.body.hidden = true;
@@ -932,7 +975,7 @@
 
   function summaryText() {
     var lg = lang(), U = UI[lg], C = typeText(state.key);
-    var pcts = state.pcts || pctOf(typeAxis(state.key));
+    var pcts = state.pcts || pctOfType(state.key);
     var ax = AXIS.map(function (A) { return A[lg] + ' ' + pcts[A.k] + '%'; }).join(' · ');
     var lines = [];
     lines.push('🧪 ' + U.summaryTitle);
@@ -989,7 +1032,7 @@
 
   function drawCard(canvas) {
     var lg = lang(), C = typeText(state.key), code = TYPES[state.key].code;
-    var pcts = state.pcts || pctOf(typeAxis(state.key));
+    var pcts = state.pcts || pctOfType(state.key);
     var W = 1080, H = 1350;
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
@@ -1230,7 +1273,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (view !== 'quiz' || el.body.hidden) return;
-    if (e.key >= '1' && e.key <= '3') pick(Number(e.key) - 1);
+    if (e.key >= '1' && e.key <= String(Q[idx].o.length)) pick(Number(e.key) - 1);
     if (e.key === 'ArrowLeft' && idx > 0) {
       locked = false;
       el.opts.classList.remove('is-locked');
