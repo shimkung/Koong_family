@@ -146,47 +146,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep15',
+    id: 'dongsi-hoga-ep16',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 15화 · 부결 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 15 · The Motion Fails'
+      ko: '《동시호가》 16화 · 공시 오류 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 16 · A Filing Error'
     },
     desc: {
-      ko: '가처분 결정으로 이백육십팔만 이천이백사십구 주가 빠지고 해임안은 부결된다. 오후에는 백기사가 사백억을 들고 나타나고, 세아는 확약서 별지에서 자기 이름을 본다.',
-      en: 'The injunction strikes 2,682,249 shares and the removal fails. That afternoon a white knight arrives with forty billion won — and Se-ah finds her own name in the annex of the commitment letter.'
+      ko: '정정 보고서의 분모가 틀렸다. 사백억 유상증자는 정관 한도를 백삼십일만 주 넘었고, 그 신주는 무효가 될 수 있다. 도윤과 세아가 밤새 찾아낸 세 숫자.',
+      en: 'The denominator of the corrected filing is wrong. The forty-billion rights offering goes one hundred thirty-one thousand shares over the cap in the articles, and the new shares can be void. Three numbers found in one night.'
     },
-    href: 'novels/dongsi-hoga-ep15.html',
+    href: 'novels/dongsi-hoga-ep16.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '15화 공개', en: 'Ep. 15 out' },
+      { ko: '16화 공개', en: 'Ep. 16 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-16',
+    date: '2026-12-17',
     new: true
   },
   {
-    id: 'taejun-seorin-ep15',
+    id: 'taejun-seorin-ep16',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 15화 · 찢어진 계약서 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 15 · The Torn Contract'
+      ko: '《냉혈의 온도》 16화 · 정지 명령 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 16 · The Stop Order'
     },
     desc: {
-      ko: '태준이 계약서를 가로로 찢고, 회장이 스물아홉 해 만에 그 마당에 내려온다. 옮겨진 경비 일지 원본과 지시자의 이름이 남는 밤, 서린은 침묵을 대답으로 읽기 시작한다.',
-      en: 'Tae-jun tears the contract across, and the chairman comes down into that yard for the first time in twenty-nine years. Behind the moved security log and the name on the order, Seo-rin begins to read silence as an answer.'
+      ko: '여섯 시, 태준이 회장 앞에서 작업중지 명령서를 읽고 서린이 그 확인자 칸에 자기 이름을 쓴다. 열 시 조사관이 도착할 때까지 벽 앞에서 버티는 네 시간.',
+      en: 'At six Tae-jun reads a work stop order in front of the chairman, and Seo-rin puts her own name in the verifier box. Four hours in front of the wall, until the inspector arrives at ten.'
     },
-    href: 'novels/taejun-seorin-ep15.html',
+    href: 'novels/taejun-seorin-ep16.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '15화 공개', en: 'Ep. 15 out' },
+      { ko: '16화 공개', en: 'Ep. 16 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-16',
+    date: '2026-12-17',
     new: true
   },
   {
