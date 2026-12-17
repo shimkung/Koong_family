@@ -35,6 +35,29 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
+    id: 'character-studio',
+    cat: 'tool',
+    emoji: '🎭',
+    title: {
+      ko: '미니 3D 캐릭터 스튜디오 — 등신·헤어·의상·포즈를 만지는 3D 아바타 메이커',
+      en: 'Mini 3D Character Studio — a 3D avatar maker for body, hair, outfit and pose'
+    },
+    desc: {
+      ko: '3등신 SD부터 7등신까지 등신 비율과 키·어깨·골반 두께, 피부톤 6종, 눈 4종·표정 3종·볼터치·안경/선글라스/네온 바이저, 3D 헤어 6종과 투톤 브릿지, 상의 4종·하의 3종·신발 2종·재질 4종, Idle·인사·런웨이·점프·브이 포즈와 360° 턴테이블, 조명 무드 4종까지 슬라이더로 만지면 캐릭터가 그 자리에서 바뀝니다. 지금 화면을 2배 고화질 PNG로, 또는 블렌더에서 열리는 진짜 .glb 3D 모델로 내려받고, 랜덤·초기화로 놀 수 있습니다. 설치·회원가입·업로드 없이 무료.',
+      en: 'Proportions from a 3-head chibi to seven heads, six skin tones, four eye styles, three mouths, blush and glasses/sunglasses/neon visor, six 3D hairstyles with a two-tone bridge, four tops, three bottoms, two shoes, four materials, five poses with a 360° turntable and four lighting moods — move a slider and the character changes on the spot. Save the view as a 2× PNG or as a real .glb model that opens in Blender, and play with random and reset. Free, no install, no sign-up, no upload.'
+    },
+    href: 'tools/character-studio.html',
+    tag: { ko: '3D 도구', en: '3D Tool' },
+    meta: [
+      { ko: '3~7등신 · 포즈 5종', en: '3–7 heads · 5 poses' },
+      { ko: '헤어 6종 · 의상 4·3·2', en: '6 hairstyles · 4/3/2 outfit' },
+      { ko: 'PNG · GLB 저장', en: 'PNG · GLB export' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-17',
+    new: true
+  },
+  {
     id: 'ksbti-survival-test',
     cat: 'test',
     emoji: '🧪',
