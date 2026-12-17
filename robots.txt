@@ -17,4 +17,7 @@ Allow: /
 # 게임 소개·조작법·공략은 게임/피클가쿵이.html 에 텍스트로 정리되어 색인됩니다.
 Disallow: /games/pickle-gakoongi-rhythm-app.html
 
+# 구매자 전용 오디오 페이지 (PDF 삽입 QR 전용 · 검색 비노출)
+Disallow: /hangul-audio/
+
 Sitemap: https://beathousemusic.today/sitemap.xml
