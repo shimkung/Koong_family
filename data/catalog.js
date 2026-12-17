@@ -215,47 +215,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep16',
+    id: 'dongsi-hoga-ep17',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 16화 · 공시 오류 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 16 · A Filing Error'
+      ko: '《동시호가》 17화 · 이틀 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 17 · Two Days'
     },
     desc: {
-      ko: '정정 보고서의 분모가 틀렸다. 사백억 유상증자는 정관 한도를 백삼십일만 주 넘었고, 그 신주는 무효가 될 수 있다. 도윤과 세아가 밤새 찾아낸 세 숫자.',
-      en: 'The denominator of the corrected filing is wrong. The forty-billion rights offering goes one hundred thirty-one thousand shares over the cap in the articles, and the new shares can be void. Three numbers found in one night.'
+      ko: '정관 한도 밖 사백억을 막으러 간 자리에서 세아는 계산기를 마주 든다. 발행가를 올리면 계약은 살아나고, 그 대가로 다시 종이 위에 오르는 이름.',
+      en: 'At the table where she came to stop forty billion from going into shares outside the cap, the calculator is turned around on her. Raise the issue price and the contract lives — for the price of her name going back onto the paper.'
     },
-    href: 'novels/dongsi-hoga-ep16.html',
+    href: 'novels/dongsi-hoga-ep17.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '16화 공개', en: 'Ep. 16 out' },
+      { ko: '17화 공개', en: 'Ep. 17 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-17',
+    date: '2026-12-18',
     new: true
   },
   {
-    id: 'taejun-seorin-ep16',
+    id: 'taejun-seorin-ep17',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 16화 · 정지 명령 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 16 · The Stop Order'
+      ko: '《냉혈의 온도》 17화 · 故 정서하 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 17 · The Late Jung Seo-ha'
     },
     desc: {
-      ko: '여섯 시, 태준이 회장 앞에서 작업중지 명령서를 읽고 서린이 그 확인자 칸에 자기 이름을 쓴다. 열 시 조사관이 도착할 때까지 벽 앞에서 버티는 네 시간.',
-      en: 'At six Tae-jun reads a work stop order in front of the chairman, and Seo-rin puts her own name in the verifier box. Four hours in front of the wall, until the inspector arrives at ten.'
+      ko: '1996년 보존처리 완료 보고서의 완료 시각은 다섯 시 사십 분이었고, 확인자란의 이름은 지워져 있었다. 지워진 자리 위로 눌린 연필 자국과 방습포를 묶은 분홍 리본.',
+      en: 'The 1996 conservation report gives completion at five forty, and the name in the verifier box has been erased. Under the erasure, strokes pressed in pencil — and a pink ribbon tied around the moisture sheet.'
     },
-    href: 'novels/taejun-seorin-ep16.html',
+    href: 'novels/taejun-seorin-ep17.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '16화 공개', en: 'Ep. 16 out' },
+      { ko: '17화 공개', en: 'Ep. 17 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-17',
+    date: '2026-12-18',
     new: true
   },
   {
