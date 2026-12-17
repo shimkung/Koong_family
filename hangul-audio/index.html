@@ -245,10 +245,12 @@ function preloadAll(){
 }
 
 function cardHTML(c){
-  return '<button type="button" class="card" data-key="' + c.k + '" aria-label="' + esc(c.n + ', ' + c.sy + ', ' + c.w) + '">'
+  const vowels = (c.n === c.sy);   // 모음은 글자 이름과 예시 음절이 같아 이름 줄을 생략
+  const label = vowels ? (c.sy + ', ' + c.w) : (c.n + ', ' + c.sy + ', ' + c.w);
+  return '<button type="button" class="card" data-key="' + c.k + '" aria-label="' + esc(label) + '">'
     + '<span class="spk" aria-hidden="true">▶</span>'
     + '<span class="glyph">' + c.j + '</span>'
-    + '<span class="name"><b>' + c.n + '</b><i>' + c.nr + '</i></span>'
+    + (vowels ? '' : '<span class="name"><b>' + c.n + '</b><i>' + c.nr + '</i></span>')
     + '<span class="sound">' + esc(t('sound')) + ' <b>' + esc(c.s) + '</b></span>'
     + '<span class="hint">' + esc(c.h) + '</span>'
     + '<span class="divider"></span>'
