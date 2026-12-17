@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'newyear-2027-gif',
+    cat: 'gift',
+    emoji: '🎁',
+    title: {
+      ko: '2027 새해 인사 GIF 80종 — 정미년 양띠 움짤 무료 다운로드',
+      en: '2027 New Year GIFs — 80 free animated greetings'
+    },
+    desc: {
+      ko: '귀염뽀짝 아기양·3D 네온·자개 수묵·멍쿵이까지 네 테마 각 20종, 2027년 새해 인사 움짤 80종. 전부 640×640 GIF라 카톡 단톡방 인사말, 신년 인사 카드, 어른 새해 인사에 바로 쓰고, 카드를 누르면 움직임을 확인한 뒤 GIF로 저장할 수 있습니다. 회원가입·결제 없이 무료.',
+      en: 'Eighty 640×640 GIFs in four themes of twenty — clay sheep, 3D neon, nacre-and-ink cards and Mungkoong. Tap a card to watch it, save the file, send it to a group chat. Free, no sign-up.'
+    },
+    href: 'newyear-2027-gif.html',
+    tag: { ko: '무료 다운로드', en: 'Free Download' },
+    meta: [
+      { ko: 'GIF 80종 · 4테마', en: '80 GIFs · 4 themes' },
+      { ko: '640×640 움짤', en: '640×640 square' },
+      { ko: '카톡 인사말', en: 'For group chats' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-18',
+    new: true
+  },
+  {
     id: 'neon-tunnel-dive',
     cat: 'game',
     emoji: '🌀',

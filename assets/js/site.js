@@ -15,7 +15,8 @@
     { key: 'novel', ko: '쿵소설', en: 'Koong Novels' },
     { key: 'drama', ko: '드라마/영화', en: 'Drama & Film' },
     { key: 'book', ko: '책', en: 'Books' },
-    { key: 'ai', ko: 'AI 가이드', en: 'AI Guides' }
+    { key: 'ai', ko: 'AI 가이드', en: 'AI Guides' },
+    { key: 'gift', ko: '무료 선물', en: 'Free Gifts' }
   ];
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
