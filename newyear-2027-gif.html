@@ -180,7 +180,8 @@
 .ny-panel__media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 .ny-panel__body{padding:14px 6px 4px}
 .ny-panel__body h3{font-size:1rem;margin:0 0 6px;line-height:1.45}
-.ny-panel__meta{margin:0 0 14px;font-size:.82rem;color:var(--ink-faint);font-family:var(--font-mono)}
+.ny-panel__meta{margin:0 0 14px;font-size:.82rem;color:var(--ink-faint);font-family:var(--font-mono);overflow-wrap:anywhere;line-height:1.7}
+.ny-panel__meta em{display:block;font-style:normal;font-size:.76rem;color:var(--ink-dim)}
 .ny-panel__row{display:flex;flex-wrap:wrap;gap:9px}
 .ny-panel__row .btn{min-height:46px;font-size:.9rem;padding:0 18px;flex:1 1 auto}
 .ny-panel__nav{display:flex;gap:9px;margin-top:9px}
@@ -571,7 +572,8 @@
     mImg.src = it.gif;
     mImg.alt = it[L];
     mTitle.textContent = pad(it.n) + ' · ' + it[L];
-    mMeta.textContent = it.w + '×' + it.h + ' · ' + it.f + ' frames · ' + it.mb.toFixed(1) + 'MB · ' + fileName(it);
+    mMeta.innerHTML = it.w + '×' + it.h + ' · ' + it.f + (L === 'en' ? ' frames · ' : '프레임 · ') +
+      it.mb.toFixed(1) + 'MB<em>' + esc(fileName(it)) + '</em>';
     mDl.href = it.gif;
     mDl.setAttribute('download', fileName(it));
     modal.hidden = false;
