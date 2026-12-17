@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'neon-tunnel-dive',
+    cat: 'game',
+    emoji: '🌀',
+    title: {
+      ko: '360° 네온 터널 다이브 — 엄지로 터널을 돌리며 낙하하는 3D 네온 한 손 게임',
+      en: '360° Neon Tunnel Dive — a 3D neon tunnel you spin with one thumb'
+    },
+    desc: {
+      ko: '끝없이 이어지는 3D 원통 네온 터널을 빛의 속도로 낙하하는 한 손 게임. 엄지로 좌우 드래그하면 터널이 360도 부드럽게 돌아가고, 부채꼴 레이저 게이트·회전 막대·좁아지는 네온 링의 빈틈으로 통과합니다. 장애물에 한 번이라도 닿으면 즉시 폭발하는 원샷 원킬. 경계를 아슬아슬하게 스치면 NEAR MISS! ×2 ×3… 연속 부스트가 터지며 점수·속도·시야각·스피드 라인이 살아나고, 에너지 코어를 모으면 콤보 점수가 쌓입니다. 420m마다 시안→바이올렛→앰버 섹터가 바뀌고, 효과음은 Web Audio가 실시간으로 합성합니다. 설치·로그인 없이 무료.',
+      en: 'A one-thumb game that dives down an endless 3D cylindrical neon tunnel. Drag left or right and the tunnel spins smoothly through 360°; slip through the gaps in sector laser gates, spinning bars and narrowing neon rings. One touch is a one-hit kill. Graze an edge for a NEAR MISS! ×2 ×3… chain that stacks points, speed, a wider field of view and speed lines, and collect energy cores to build combo. Every 420 m the sector turns cyan → violet → amber, and all sound is synthesised live with Web Audio. Free, no install, no sign-in.'
+    },
+    href: 'games/neon-tunnel-dive.html',
+    tag: { ko: '무료 3D 한 손 게임', en: 'Free 3D One-Thumb Game' },
+    meta: [
+      { ko: '360° 터널 회전', en: '360° tunnel spin' },
+      { ko: '니어미스 부스트', en: 'Near-miss boost' },
+      { ko: '원샷 원킬', en: 'One-hit kill' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-17',
+    new: true
+  },
+  {
     id: 'ksbti-survival-test',
     cat: 'test',
     emoji: '🧪',
