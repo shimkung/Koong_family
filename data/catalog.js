@@ -262,47 +262,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep17',
+    id: 'dongsi-hoga-ep18',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 17화 · 이틀 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 17 · Two Days'
+      ko: '《동시호가》 18화 · 값 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 18 · The Price'
     },
     desc: {
-      ko: '정관 한도 밖 사백억을 막으러 간 자리에서 세아는 계산기를 마주 든다. 발행가를 올리면 계약은 살아나고, 그 대가로 다시 종이 위에 오르는 이름.',
-      en: 'At the table where she came to stop forty billion from going into shares outside the cap, the calculator is turned around on her. Raise the issue price and the contract lives — for the price of her name going back onto the paper.'
+      ko: '서명 한 장의 값은 십육만 구천육백구십칠 주. 세아는 제 이름을 제 손으로 지우고, 그 값으로 백기사의 표를 사지 않기로 한다.',
+      en: 'One signature is worth one hundred sixty-nine thousand six hundred ninety-seven shares. Se-ah erases her own name with her own hand — and refuses to buy the white knight’s votes with it.'
     },
-    href: 'novels/dongsi-hoga-ep17.html',
+    href: 'novels/dongsi-hoga-ep18.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '17화 공개', en: 'Ep. 17 out' },
+      { ko: '18화 공개', en: 'Ep. 18 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-18',
+    date: '2026-12-19',
     new: true
   },
   {
-    id: 'taejun-seorin-ep17',
+    id: 'taejun-seorin-ep18',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 17화 · 故 정서하 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 17 · The Late Jung Seo-ha'
+      ko: '《냉혈의 온도》 18화 · 떨리는 손 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 18 · Trembling Hands'
     },
     desc: {
-      ko: '1996년 보존처리 완료 보고서의 완료 시각은 다섯 시 사십 분이었고, 확인자란의 이름은 지워져 있었다. 지워진 자리 위로 눌린 연필 자국과 방습포를 묶은 분홍 리본.',
-      en: 'The 1996 conservation report gives completion at five forty, and the name in the verifier box has been erased. Under the erasure, strokes pressed in pencil — and a pink ribbon tied around the moisture sheet.'
+      ko: '다섯 시 십 분은 검시관이 잰 시각이 아니라 누군가가 들은 소리였다. 증인란에 연필로 써 넣은 세 살의 이름과, 가위로 오려진 현장 사진.',
+      en: 'Ten past five was not a time the examiner took. It was a sound someone heard. A three-year-old’s name added in pencil to the witness box, and a photograph cut with scissors.'
     },
-    href: 'novels/taejun-seorin-ep17.html',
+    href: 'novels/taejun-seorin-ep18.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '17화 공개', en: 'Ep. 17 out' },
+      { ko: '18화 공개', en: 'Ep. 18 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-18',
+    date: '2026-12-19',
     new: true
   },
   {
