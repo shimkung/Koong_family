@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'dopamine-2027-test',
+    cat: 'test',
+    emoji: '🧠',
+    title: {
+      ko: '2027 내 뇌 사용설명서 · 도파민 공략집 — 16문항 도파민 유형 심리테스트',
+      en: '2027 Brain Manual · Dopamine Playbook — a 16-question dopamine type test'
+    },
+    desc: {
+      ko: '새벽 2시 급발진 아이디어, 쇼츠 무한 스크롤, 안 읽씹 카톡, 야근 후 보상 소비… 열여섯 가지 일상 장면에 4지선다로 답하면 새벽 2시 발명왕·한 우물 밤샘러·쇼츠 늪 잠수러·마감 3시간 각성러·야근 보상 소비러·플레이리스트 연금술사까지 12가지 도파민 유형 중 내 뇌 유형이 나옵니다. 5축 도파민 스탯 레이더(즉흥 점화력·몰입 지속력·신박함 갈증·완주 집착도·방전 속도), 내 뇌의 도파민 스위치, 번아웃 경고등·자폭 패턴, 2027년 히든 치트키, 찰떡 짝꿍·천적 유형까지. 결과 카드 PNG 저장, 약 3분, 로그인 없이 무료.',
+      en: 'The 2 a.m. lightning idea, the shorts spiral, the reply you never sent, the after-overtime splurge — sixteen everyday scenes with four options each point to one of twelve dopamine types, from the 2 A.M. Inventor and the Rabbit-Hole Diver to the Deadline Alchemist and the Playlist Alchemist, with a five-axis dopamine radar, your brain’s dopamine switch, burnout warning lights, hidden cheat keys for 2027 and best and worst matches. Save the result card as a PNG. About three minutes, free, no sign-up.'
+    },
+    href: 'tests/dopamine-2027-test.html',
+    tag: { ko: '무료 심리테스트', en: 'Free Personality Test' },
+    meta: [
+      { ko: '16문항 · 약 3분', en: '16 questions · 3 min' },
+      { ko: '12유형 · 5축 스탯', en: '12 types · 5-axis stats' },
+      { ko: '결과 카드 PNG', en: 'PNG result card' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-19',
+    new: true
+  },
+  {
     id: 'ai-weapon-test',
     cat: 'test',
     emoji: '🤖',
