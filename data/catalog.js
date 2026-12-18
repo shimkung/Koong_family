@@ -12,6 +12,30 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'ai-weapon-test',
+    cat: 'test',
+    emoji: '🤖',
+    title: {
+      ko: 'AI 시대 내 생존 무기 테스트 — 15문항으로 찾는 나의 진짜 무기',
+      en: 'AI-era survival weapon test — find your real weapon in 15 questions'
+    },
+    desc: {
+      ko: 'AI가 글도 그림도 코딩도 다 해 주는 시대, 결국 사람들이 나를 찾는 진짜 이유와 무기는? 챗GPT 답변을 그대로 붙인 팀원, 프롬프트를 열 번 고치는 순간, AI 결과물에서 묘하게 거슬리는 1% 잡아내기까지 15가지 상황에 답하면 맥락 조율형 총괄 디렉터·감정선 포착형 큐레이터·1% 디테일 감별사·프롬프트 연금술사·사람 냄새 장인 등 12가지 생존 무기 유형 중 하나와 5축 AI 생존 스탯 레이더, 내 진짜 생존 무기, AI한테 넘길 일 vs 내가 꼭 쥘 일, 위험 신호, 환상의 협업 파트너가 나옵니다. 결과 카드 PNG 저장·링크 복사 지원, 약 3분·로그인 없이 무료.',
+      en: 'AI writes, draws and codes — so why do people still come to you? Fifteen real scenes (the pasted ChatGPT answer, the prompt rewritten ten times, the 1% that feels wrong in an AI result) sort you into one of twelve survival-weapon types such as the Context Director, the Curator of Feeling, the 1% Spotter or the Prompt Alchemist. You get a five-axis AI survival radar, your real survival weapon, what to hand to AI versus keep, warning signs and a dream partner. Save the result card as PNG or copy the link. About three minutes, free, no sign-up.'
+    },
+    href: 'tests/ai-weapon-test.html',
+    tag: { ko: '무료 심리테스트', en: 'Free Personality Test' },
+    meta: [
+      { ko: '15문항 · 약 3분', en: '15 questions · 3 min' },
+      { ko: '12유형 · 5축 레이더', en: '12 types · 5-axis radar' },
+      { ko: '분업 가이드 · 위험 신호', en: 'Hand-off guide · risks' },
+      { ko: '결과 카드 PNG', en: 'PNG result card' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-19',
+    new: true
+  },
+  {
     id: 'newyear-2027-gif',
     cat: 'gift',
     emoji: '🎁',
