@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'hyper-sky-rush',
+    cat: 'game',
+    emoji: '⚡',
+    title: {
+      ko: '하이퍼 스카이 러시 3D — 마하 2→8+ 네온 도심 1인칭 비행 아케이드',
+      en: 'Hyper Sky Rush 3D — a first-person hyper-flight arcade from Mach 2 to 8+'
+    },
+    desc: {
+      ko: '마하 2.0에서 마하 8.8까지 점점 빨라지는 3D 네온 도심을 1인칭으로 가르는 비행 아케이드. 드래그로 비행 통로 안을 상하좌우 조향해 장애물을 실제로 피하고, 탭으로 리펄서 빔을 쏘아 요격 드론과 대형 아크 리액터를 부숩니다. 레이저 링 게이트·회전 레이저 블레이드·요격 드론 편대·아크 리액터·좁아지는 빌딩 협곡이 600m마다 오르는 웨이브에 맞춰 합류하고, 장애물 간격은 1.34초에서 0.62초까지 좁아집니다. 에너지 코어와 황금 게이트, 아슬아슬하게 스치는 니어미스로 점수·콤보 배수(×2~×5)·HYPER 게이지를 채우고, 100%에서 무적의 하이퍼 오버드라이브가 자동 발동해 앞의 모든 장애물을 박살냅니다. 실드 3칸, 코어 12개마다 회복, 최고 기록 저장, 설치·로그인 없이 무료.',
+      en: 'A first-person flight arcade that screams through a 3D neon city from Mach 2.0 up to Mach 8.8. Drag to steer up, down, left and right inside the flight corridor and actually dodge obstacles; tap to fire repulsor beams that blast interceptor drones and big arc reactors. Laser ring gates, rotating laser blades, interceptor drone squads, arc reactors and narrowing building canyons join in as a new wave arrives every 600 m, closing the gap between obstacles from 1.34 s to 0.62 s. Energy cores, gold gates, kills and risky near misses build score, a combo multiplier (×2–×5) and the HYPER gauge; at 100% the invincible Hyper Overdrive fires automatically and smashes everything ahead. Three shields, one repaired every 12 cores, best score saved, free with no install or sign-in.'
+    },
+    href: 'games/hyper-sky-rush.html',
+    tag: { ko: '무료 3D 비행 아케이드', en: 'Free 3D Flight Arcade' },
+    meta: [
+      { ko: '마하 2→8.8 가속', en: 'Mach 2 → 8.8' },
+      { ko: '장애물 5종 · 웨이브', en: '5 obstacles · waves' },
+      { ko: '하이퍼 오버드라이브', en: 'Hyper Overdrive' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-19',
+    new: true
+  },
+  {
     id: 'dopamine-2027-test',
     cat: 'test',
     emoji: '🧠',
