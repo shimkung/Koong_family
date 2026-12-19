@@ -1951,8 +1951,24 @@ function main() {
       addGauge(v) { addGauge(v); },
       damage() { invuln = 0; damage(); },
       overdrive: startOverdrive,
-      warp(d) { const add = d - distTotal; distTotal = d; prevDist = d - 1; genDist = d + 40; clearWorld(); genDist = d + 40; generateUntil(d + AHEAD); },
+      warp(d) { distTotal = d; prevDist = d - 1; clearWorld(); genDist = d + 40; generateUntil(d + AHEAD); },
       limitAt: limitAt
+    },
+    debug: {
+      next(n) {
+        const out = [];
+        for (let i = 0; i < obstacles.length; i++) {
+          const o = obstacles[i];
+          if (o.dead || o.d < distTotal - 5 || o.d > distTotal + 480) continue;
+          if (o.type === 'ring') out.push({ type: 'ring', d: o.d, cx: o.cx, cy: o.cy, rin: o.rin, gold: !!o.gold });
+          else if (o.type === 'blade') out.push({ type: 'blade', d: o.d, cx: o.cx, cy: o.cy, n: o.n, w: o.w, a0: o.a0, hubR: o.hubR, bh: o.bh });
+          else if (o.type === 'drones') out.push({ type: 'drones', d: o.d, drones: o.drones.filter(function (t) { return t.alive; }).map(function (t) { return { x: t.ox, y: t.oy, ph: t.ph }; }) });
+          else if (o.type === 'reactor' && !o.dead && o.tgt && o.tgt.alive) out.push({ type: 'reactor', d: o.d, x: o.curX, y: o.curY, rad: o.rad });
+          else if (o.type === 'core') out.push({ type: 'core', d: o.d, x: o.ox, y: o.oy });
+        }
+        out.sort(function (a, b) { return a.d - b.d; });
+        return out.slice(0, n || 12);
+      }
     }
   };
 
