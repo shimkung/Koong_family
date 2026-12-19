@@ -28,11 +28,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI 시대 내 생존 무기 테스트 — 15문항">
 <meta name="twitter:description" content="AI 시대에 사람이 쥐어야 할 진짜 무기 12가지. 15문항으로 5축 AI 생존 스탯과 분업 가이드까지, 약 3분.">
-<meta property="og:image" content="https://beathousemusic.today/assets/img/og-cover.png">
+<meta property="og:image" content="https://beathousemusic.today/assets/img/og/og-ai-weapon-test.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="쿵쿵 놀이터 AI 시대 내 생존 무기 테스트">
-<meta name="twitter:image" content="https://beathousemusic.today/assets/img/og-cover.png">
+<meta name="twitter:image" content="https://beathousemusic.today/assets/img/og/og-ai-weapon-test.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23E2FF00' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1426035192568928" crossorigin="anonymous"></script>
@@ -99,9 +99,9 @@
     { "@type": "Question", "name": "5축 AI 생존 스탯은 무엇을 보여 주나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "질문 설계력, 감성·취향 감각, 팩트 감별력, 실행 전환력, 사람 연결력 다섯 축을 내가 고른 열다섯 개의 답에서 계산해 보여 줍니다. 점수가 아니라 지금 내 강점의 모양이므로, 같은 유형이 나와도 그래프는 사람마다 조금씩 다릅니다." } },
     { "@type": "Question", "name": "결과 카드는 어떻게 저장하고 공유하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면에서 ‘결과 카드 저장 (PNG)’을 누르면 1080×1350 크기의 이미지가 내려받아집니다. 저장이 막힌 브라우저에서는 이미지가 새 창으로 열리니 길게 눌러 저장하면 됩니다. ‘링크 복사’를 누르면 유형 코드(예: ?r=orch)가 담긴 공유 링크가, ‘결과 요약 복사’를 누르면 요약 글이 복사됩니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "결과 화면에서 ‘결과 카드 저장 (PNG)’을 누르면 1080×1350 크기의 이미지가 내려받아집니다. 저장이 막힌 브라우저에서는 이미지가 새 창으로 열리니 길게 눌러 저장하면 됩니다. ‘링크 복사’를 누르면 유형별 공유 주소(예: /tests/share/ai-weapon/orch.html)가, ‘결과 요약 복사’를 누르면 요약 글이 복사됩니다." } },
     { "@type": "Question", "name": "답변이 저장되거나 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크에는 유형 코드(예: ?r=orch)만 담기고 개별 응답은 포함되지 않습니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크는 유형 코드가 담긴 전용 주소(예: /tests/share/ai-weapon/orch.html)로, 열면 결과 화면으로 바로 이어지고 개별 응답은 포함되지 않습니다." } },
     { "@type": "Question", "name": "이 테스트로 사람을 평가해도 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "아니요. 심리학적 진단도, 채용이나 인사 평가의 근거도 아닙니다. AI와 일하는 방식을 재미있게 비춰 보는 거울일 뿐이며, 결과가 마음에 들지 않으면 한 번 더 해 보세요. 두 번째에 다른 유형이 나오는 것도 정상입니다." } }
   ]
@@ -222,6 +222,44 @@
   .awt-opt{min-height:62px;font-size:.95rem;padding:14px 15px}
   .awt-axis{grid-template-columns:92px 1fr 34px;font-size:.76rem}
 }
+/* ── 다음 코스 추천 블록 (결과 하단 내부 회유) ─────────────── */
+.nx{
+  margin:32px 0 0;padding:20px 18px 18px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(180deg,rgba(226,255,0,.06),rgba(255,255,255,.015));
+}
+.nx__kicker{
+  display:inline-block;font-family:var(--font-latin);font-size:.72rem;letter-spacing:.18em;
+  color:var(--neon);font-weight:700;line-height:1;
+}
+.nx__title{margin:8px 0 6px;font-size:1.18rem;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.nx__sub{margin:0 0 16px;color:var(--ink-dim);font-size:.86rem;line-height:1.65;word-break:keep-all}
+.nx__group + .nx__group{margin-top:16px}
+.nx__label{
+  margin:0 0 8px;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);
+  font-weight:800;text-transform:uppercase;
+}
+.nx__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx-card{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:13px 14px;
+  border:1px solid var(--line);border-left:3px solid var(--nx-accent,var(--neon));
+  border-radius:14px;background:rgba(255,255,255,.03);text-decoration:none;color:inherit;
+  transition:border-color .18s ease,transform .18s ease,background .18s ease;
+}
+.nx-card:hover,.nx-card:focus-visible{border-color:var(--neon);transform:translateY(-2px);background:rgba(226,255,0,.06);text-decoration:none}
+.nx-card__emoji{font-size:1.5rem;line-height:1;flex:none;width:1.7em;text-align:center}
+.nx-card__body{display:grid;gap:2px;min-width:0;flex:1}
+.nx-card__body small{color:var(--nx-accent,var(--neon));font-size:.68rem;font-weight:800;letter-spacing:.05em}
+.nx-card__body strong{color:#fff;font-size:.94rem;line-height:1.35;word-break:keep-all}
+.nx-card__body span{color:var(--ink-dim);font-size:.78rem;line-height:1.45;word-break:keep-all}
+.nx-card__arrow{font-family:var(--font-latin);color:var(--neon);font-size:1.15rem;flex:none}
+@media (max-width:560px){
+  .nx{padding:16px 13px 14px;margin-top:26px}
+  .nx__title{font-size:1.08rem}
+  .nx__grid{grid-template-columns:1fr}
+  .nx-card{padding:12px}
+  .nx-card__body strong{font-size:.92rem}
+}
+@media print{.nx{display:none !important}}
 @media print{.awt-sticky,.share-row,.awt-actions{display:none !important}}
 </style>
 </head>
@@ -521,11 +559,11 @@
           </details>
           <details>
             <summary>결과 카드는 어떻게 저장하고 공유하나요?</summary>
-            <div class="faq__a"><p>결과 화면에서 ‘결과 카드 저장 (PNG)’을 누르면 1080×1350 크기의 이미지가 내려받아집니다. 저장이 막힌 브라우저에서는 이미지가 새 창으로 열리니 길게 눌러 저장하면 됩니다. ‘링크 복사’를 누르면 유형 코드(예: ?r=orch)가 담긴 공유 링크가, ‘결과 요약 복사’를 누르면 요약 글이 복사됩니다.</p></div>
+            <div class="faq__a"><p>결과 화면에서 ‘결과 카드 저장 (PNG)’을 누르면 1080×1350 크기의 이미지가 내려받아집니다. 저장이 막힌 브라우저에서는 이미지가 새 창으로 열리니 길게 눌러 저장하면 됩니다. ‘링크 복사’를 누르면 유형별 공유 주소(예: /tests/share/ai-weapon/orch.html)가, ‘결과 요약 복사’를 누르면 요약 글이 복사됩니다.</p></div>
           </details>
           <details>
             <summary>답변이 저장되거나 전송되나요?</summary>
-            <div class="faq__a"><p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크에는 유형 코드(예: ?r=orch)만 담기고 개별 응답은 포함되지 않습니다.</p></div>
+            <div class="faq__a"><p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크는 유형 코드가 담긴 전용 주소(예: /tests/share/ai-weapon/orch.html)로, 열면 결과 화면으로 바로 이어지고 개별 응답은 포함되지 않습니다.</p></div>
           </details>
           <details>
             <summary>이 테스트로 사람을 평가해도 되나요?</summary>
@@ -630,11 +668,11 @@
           </details>
           <details>
             <summary>How do I save and share the result card?</summary>
-            <div class="faq__a"><p>Press “Save result card (PNG)” on the result screen and a 1080×1350 image is downloaded. In a browser that blocks downloads the image opens in a new window, where you can long-press to save it. “Copy link” copies a link carrying the type code (for example ?r=orch), and “Copy summary” copies a text summary.</p></div>
+            <div class="faq__a"><p>Press “Save result card (PNG)” on the result screen and a 1080×1350 image is downloaded. In a browser that blocks downloads the image opens in a new window, where you can long-press to save it. “Copy link” copies a type-specific share address (for example /tests/share/ai-weapon/orch.html), and “Copy summary” copies a text summary.</p></div>
           </details>
           <details>
             <summary>Are my answers stored or sent anywhere?</summary>
-            <div class="faq__a"><p>No. Everything is calculated in your browser and never sent to a server. A shared link carries only the type code (for example ?r=orch), never your individual answers.</p></div>
+            <div class="faq__a"><p>No. Everything is calculated in your browser and never sent to a server. A shared link is a type-specific address (for example /tests/share/ai-weapon/orch.html) that opens the result screen and carries only the type code, never your individual answers.</p></div>
           </details>
           <details>
             <summary>Can I use this to judge people?</summary>
@@ -711,6 +749,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/js/site.js?v=20261218a"></script>
-<script src="../assets/js/ai-weapon-engine.js?v=20261219a"></script>
+<script src="../assets/js/next-course.js?v=20261219a"></script>
+<script src="../assets/js/ai-weapon-engine.js?v=20261219b"></script>
 </body>
 </html>

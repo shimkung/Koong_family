@@ -969,6 +969,7 @@
         '<button class="btn btn--ghost" type="button" id="awtAgain">' + (shared ? U.takeIt : U.again) + '</button>' +
       '</div>' +
       '<p class="mono" style="margin:16px 0 0">' + U.codeNote(TYPES[key].code) + '</p>' +
+      nextHTML() +
       '</div>';
   }
 
@@ -1003,8 +1004,17 @@
     return true;
   }
 
+  /* 유형별 정적 공유 페이지(OG 메타 전용) → 결과 화면으로 즉시 리다이렉트 */
+  var SHARE_DIR = 'share/ai-weapon/';
   function linkOf() {
-    return location.origin + location.pathname + '?r=' + state.key;
+    var base = location.pathname.replace(/[^/]*$/, '');
+    return location.origin + base + SHARE_DIR + state.key + '.html';
+  }
+
+  /* 결과 하단 '다음 코스' 추천 블록 */
+  function nextHTML() {
+    var N = window.KOONG_NEXT;
+    return (N && N.render) ? N.render('aiweapon', lang()) : '';
   }
 
   function summaryText() {

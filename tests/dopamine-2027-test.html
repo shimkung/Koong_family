@@ -28,11 +28,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2027 내 뇌 사용설명서 · 도파민 공략집 — 16문항 테스트">
 <meta name="twitter:description" content="12가지 도파민 유형·5축 도파민 스탯·도파민 스위치·2027 히든 치트키. 16문항, 약 3분, 무료.">
-<meta property="og:image" content="https://beathousemusic.today/assets/img/og-cover.png">
+<meta property="og:image" content="https://beathousemusic.today/assets/img/og/og-dopamine-2027-test.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="쿵쿵 놀이터 2027 내 뇌 사용설명서 · 도파민 공략집 심리테스트">
-<meta name="twitter:image" content="https://beathousemusic.today/assets/img/og-cover.png">
+<meta name="twitter:image" content="https://beathousemusic.today/assets/img/og/og-dopamine-2027-test.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='34' font-weight='900' fill='%23E2FF00' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1426035192568928" crossorigin="anonymous"></script>
@@ -101,7 +101,7 @@
     { "@type": "Question", "name": "결과 카드는 어떻게 저장하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "결과 화면에서 '결과 카드 저장 (PNG)'을 누르면 1080×1350 크기의 이미지가 내려받아집니다. 삼성 인터넷·크롬에서는 내려받은 파일이 다운로드 폴더에 저장되고, 저장이 막힌 브라우저에서는 이미지가 새 창에 열리니 길게 눌러 저장하면 됩니다." } },
     { "@type": "Question", "name": "답변이 저장되거나 전송되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크에는 유형 코드(예: ?r=sprk)만 담기고 개별 응답은 포함되지 않습니다." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크는 유형 코드가 담긴 전용 주소(예: /tests/share/dopamine-2027/sprk.html)로, 열면 결과 화면으로 바로 이어지고 개별 응답은 포함되지 않습니다." } },
     { "@type": "Question", "name": "이 테스트로 사람을 판단해도 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "아니요. 심리학적 진단도, 채용이나 평가의 근거도 아닙니다. 열두 유형 이름은 웃자고 붙인 별명이며 실제 사람의 능력이나 인성을 뜻하지 않습니다. 재미와 대화거리로만 써 주세요." } },
     { "@type": "Question", "name": "2027 새해 인사 GIF는 어디서 받나요?",
@@ -244,6 +244,44 @@
   .dpm-axis{grid-template-columns:84px 1fr 36px;font-size:.76rem}
   .dpm-gift{gap:10px;padding:14px}
 }
+/* ── 다음 코스 추천 블록 (결과 하단 내부 회유) ─────────────── */
+.nx{
+  margin:32px 0 0;padding:20px 18px 18px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(180deg,rgba(226,255,0,.06),rgba(255,255,255,.015));
+}
+.nx__kicker{
+  display:inline-block;font-family:var(--font-latin);font-size:.72rem;letter-spacing:.18em;
+  color:var(--neon);font-weight:700;line-height:1;
+}
+.nx__title{margin:8px 0 6px;font-size:1.18rem;line-height:1.35;color:#fff;letter-spacing:-.01em}
+.nx__sub{margin:0 0 16px;color:var(--ink-dim);font-size:.86rem;line-height:1.65;word-break:keep-all}
+.nx__group + .nx__group{margin-top:16px}
+.nx__label{
+  margin:0 0 8px;font-size:.72rem;letter-spacing:.1em;color:var(--ink-faint);
+  font-weight:800;text-transform:uppercase;
+}
+.nx__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx-card{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:13px 14px;
+  border:1px solid var(--line);border-left:3px solid var(--nx-accent,var(--neon));
+  border-radius:14px;background:rgba(255,255,255,.03);text-decoration:none;color:inherit;
+  transition:border-color .18s ease,transform .18s ease,background .18s ease;
+}
+.nx-card:hover,.nx-card:focus-visible{border-color:var(--neon);transform:translateY(-2px);background:rgba(226,255,0,.06);text-decoration:none}
+.nx-card__emoji{font-size:1.5rem;line-height:1;flex:none;width:1.7em;text-align:center}
+.nx-card__body{display:grid;gap:2px;min-width:0;flex:1}
+.nx-card__body small{color:var(--nx-accent,var(--neon));font-size:.68rem;font-weight:800;letter-spacing:.05em}
+.nx-card__body strong{color:#fff;font-size:.94rem;line-height:1.35;word-break:keep-all}
+.nx-card__body span{color:var(--ink-dim);font-size:.78rem;line-height:1.45;word-break:keep-all}
+.nx-card__arrow{font-family:var(--font-latin);color:var(--neon);font-size:1.15rem;flex:none}
+@media (max-width:560px){
+  .nx{padding:16px 13px 14px;margin-top:26px}
+  .nx__title{font-size:1.08rem}
+  .nx__grid{grid-template-columns:1fr}
+  .nx-card{padding:12px}
+  .nx-card__body strong{font-size:.92rem}
+}
+@media print{.nx{display:none !important}}
 @media print{.dpm-sticky,.dpm-actions{display:none !important}}
 </style>
 </head>
@@ -556,7 +594,7 @@
           </details>
           <details>
             <summary>답변이 저장되거나 전송되나요?</summary>
-            <div class="faq__a"><p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크에는 유형 코드(예: ?r=sprk)만 담기고 개별 응답은 포함되지 않습니다.</p></div>
+            <div class="faq__a"><p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 공유 링크는 유형 코드가 담긴 전용 주소(예: /tests/share/dopamine-2027/sprk.html)로, 열면 결과 화면으로 바로 이어지고 개별 응답은 포함되지 않습니다.</p></div>
           </details>
           <details>
             <summary>이 테스트로 사람을 판단해도 되나요?</summary>
@@ -669,7 +707,7 @@
           </details>
           <details>
             <summary>Are my answers stored or sent anywhere?</summary>
-            <div class="faq__a"><p>No. Everything is calculated in your browser and never sent to a server. A shared link carries only the type code (for example ?r=sprk), never your individual answers.</p></div>
+            <div class="faq__a"><p>No. Everything is calculated in your browser and never sent to a server. A shared link is a type-specific address (for example /tests/share/dopamine-2027/sprk.html) that opens the result screen and carries only the type code, never your individual answers.</p></div>
           </details>
           <details>
             <summary>Can I use this to judge people?</summary>
@@ -752,6 +790,7 @@
 
 <script src="../assets/js/site.js?v=20261218a"></script>
 <script src="../assets/js/dopamine-2027-data.js?v=20261219a"></script>
-<script src="../assets/js/dopamine-2027-engine.js?v=20261219a"></script>
+<script src="../assets/js/next-course.js?v=20261219a"></script>
+<script src="../assets/js/dopamine-2027-engine.js?v=20261219b"></script>
 </body>
 </html>
