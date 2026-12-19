@@ -350,6 +350,24 @@
           <h2>파일 정보와 이용 안내</h2>
           <p>80종 모두 640×640 픽셀, 2.5~3초 길이로 끝없이 반복되는 GIF예요. 파일 하나에 2MB에서 4MB 정도라서 카톡으로 몇 장 보내도 부담이 적습니다. 80종 전부를 한 번에 받는 압축 파일은 아직 없고, 필요한 것만 골라 받으시면 돼요.</p>
           <p>이 페이지의 GIF는 쿵쿵 놀이터가 직접 만든 것이고, 개인적인 새해 인사·SNS 게시·블로그 사용은 자유롭게 하셔도 됩니다. 출처를 남겨 주시면 더 좋고요. 다만 파일을 그대로 모아 다른 곳에서 판매하거나, 자기 것이나 특정 업체의 홍보물처럼 바꿔 쓰는 일은 삼가 주세요. 단체 문자나 매장 안내 화면처럼 여러 사람에게 나가는 곳에 쓰실 때는 미리 <a href="contact.html">문의</a>해 주시면 확인해 드릴게요.</p>
+
+          <h2>만든 과정과 기술 구조 — 243MB를 1MB로 보여 주는 법</h2>
+          <p>80종을 한꺼번에 불러오면 어떻게 될까요? 실제 GIF 파일 80개의 용량을 모두 더하면 약 <b>243MB</b>, 한 장 평균이 <b>3MB</b>가 넘습니다. 휴대폰 데이터로 이걸 첫 화면에서 다 받으면 페이지가 한참 동안 멈춰 있을 테니, 목록에는 움직이지 않는 가벼운 미리보기만 두기로 했습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">테마</th><th scope="col">종수</th><th scope="col">프레임 수</th><th scope="col">파일 크기</th><th scope="col">평균</th></tr></thead>
+              <tbody>
+                <tr><td>🐑 귀염뽀짝</td><td>20</td><td>40~45</td><td>3.17~4.35MB</td><td>3.99MB</td></tr>
+                <tr><td>⚡ 3D 네온</td><td>20</td><td>45~54</td><td>1.81~4.30MB</td><td>3.05MB</td></tr>
+                <tr><td>🌅 정성 고급</td><td>20</td><td>42</td><td>1.19~2.34MB</td><td>1.79MB</td></tr>
+                <tr><td>🐶 멍쿵이</td><td>20</td><td>45</td><td>2.84~4.21MB</td><td>3.34MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>미리보기는 WebP로.</b> 목록 카드에 보이는 그림은 각 GIF의 첫 장면만 뽑아 만든 WebP 썸네일입니다. 한 장에 평균 <b>13KB</b>, 80장을 모두 더해도 약 <b>1MB</b>로 원본 GIF 80장(약 243MB)의 240분의 1 수준입니다. 카드에는 <code>loading="lazy"</code>와 <code>decoding="async"</code>를 붙여 화면에 가까워질 때만 불러오므로 스크롤이 끊기지 않습니다.</p>
+          <p><b>원본 GIF는 카드를 눌렀을 때만.</b> 카드를 누르면 그때 원본 GIF 주소를 모달 창에 넣어 움직임을 보여 줍니다. 모달에서는 이전·다음 버튼으로 카드를 넘기듯 이동할 수 있고, <code>Esc</code> 키나 바깥 어두운 영역을 눌러도 닫힙니다. 80종을 모두 훑어 봐도 실제로 내려받는 GIF는 필요할 때만 불러오게 한 것입니다.</p>
+          <p><b>내려받는 이름은 한국어로.</b> 파일 주소는 영문·숫자(<code>assets/newyear-2027/01/01.gif</code>)지만, 저장할 때는 <code>download</code> 이름을 <code>2027_새해인사_귀염뽀짝_01.gif</code>처럼 테마와 번호가 보이는 한국어 파일명으로 바꿔 줍니다. 사진첩이나 다운로드 폴더에서 어떤 인사인지 바로 알아볼 수 있게 하려는 것입니다.</p>
+          <p><b>만들 때 지킨 규칙.</b> 모든 GIF는 640×640 정사각형, 2.5~3초 길이로 끝없이 반복되며, 첫 장면만 멈춰 봐도 새해 인사라는 것이 분명하도록 문구와 장면을 잡았습니다. 카톡 프로필·인스타그램 스토리·블로그 본문에 넣을 때 잘리지 않도록 정사각형 비율을 통일했고, 파일마다 테마·번호·한국어 제목·영어 제목·프레임 수·용량을 목록 데이터(<code>assets/js/newyear-2027-data.js</code>)에 정리해 두었습니다.</p>
         </div>
 
         <div class="lang-en">
@@ -365,6 +383,24 @@
 
           <h2>File details and use</h2>
           <p>Every file is 640 × 640, loops for 2.5–3 seconds and weighs 2–4 MB. All of them are made by KoongKoong Playground; use them freely for personal greetings, social posts and blogs. Please do not resell the files or pass them off as your own or as a company's promotion, and get in touch first if they are going out to a large audience such as a mass text or a shop display.</p>
+
+          <h2>How it was made — showing 243 MB in 1 MB</h2>
+          <p>What would happen if all eighty files loaded at once? Added together, the GIFs come to about <b>243 MB</b>, an average of just over <b>3 MB</b> each. Over a phone connection that would stall the page for a long while, so the grid shows only a light, still preview and leaves the animation for a tap.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Theme</th><th scope="col">Count</th><th scope="col">Frames</th><th scope="col">File size</th><th scope="col">Average</th></tr></thead>
+              <tbody>
+                <tr><td>🐑 Clay sheep</td><td>20</td><td>40–45</td><td>3.17–4.35 MB</td><td>3.99 MB</td></tr>
+                <tr><td>⚡ 3D neon</td><td>20</td><td>45–54</td><td>1.81–4.30 MB</td><td>3.05 MB</td></tr>
+                <tr><td>🌅 Premium</td><td>20</td><td>42</td><td>1.19–2.34 MB</td><td>1.79 MB</td></tr>
+                <tr><td>🐶 Mungkoong</td><td>20</td><td>45</td><td>2.84–4.21 MB</td><td>3.34 MB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><b>Previews are WebP.</b> The pictures in the grid are WebP thumbnails made from each GIF’s first frame — about <b>13 KB</b> each and roughly <b>1 MB</b> for all eighty, around one 240th of the 243 MB of original GIFs. Cards use <code>loading="lazy"</code> and <code>decoding="async"</code>, so images are fetched only as they approach the viewport and scrolling stays smooth.</p>
+          <p><b>The GIF itself loads only when a card is tapped.</b> Opening a card puts the real GIF address into the modal so it can play; previous and next buttons step through cards like a deck, and <code>Esc</code> or a tap on the dark backdrop closes it. Browsing all eighty themes only fetches the animations you actually open.</p>
+          <p><b>Korean file names on download.</b> The address stays ASCII (<code>assets/newyear-2027/01/01.gif</code>), but the <code>download</code> name is set to a Korean file name such as <code>2027_새해인사_귀염뽀짝_01.gif</code> showing the theme and number, so the greeting is recognisable straight from the photos app or downloads folder.</p>
+          <p><b>Rules kept while making them.</b> Every GIF is 640 × 640, loops for 2.5–3 seconds, and is composed so that even its still first frame clearly reads as a New Year greeting. The square format keeps it uncropped in KakaoTalk profiles, Instagram stories and blog posts, and each file’s theme, number, Korean and English titles, frame count and size are recorded in the catalogue data (<code>assets/js/newyear-2027-data.js</code>).</p>
         </div>
 
         <h2 data-ko="자주 묻는 질문" data-en="Frequently asked">자주 묻는 질문</h2>

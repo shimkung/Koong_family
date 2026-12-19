@@ -649,6 +649,17 @@
           직접 해 보니 '피하는 맛'보다 '스치고 부수는 맛'이 훨씬 컸습니다. 그래서 니어미스 보상과 게임 구조를 먼저 손봤습니다.
         </p>
 
+        <h2>기술 메모 — 어떻게 이런 장면을 가볍게 그렸나</h2>
+        <p>
+          이 게임은 배경 이미지 없이 셰이더와 캔버스 텍스처만으로 도심을 그립니다. 휴대폰에서 60fps를 지키기 위해 해상도 배율(DPR)에 상한을 두고
+          (터치 기기 1.6, 데스크톱 2.0), 프레임이 40fps 아래로 내려가면 해상도를 스스로 0.82배씩 낮춥니다(최소 0.72). 안티앨리어스는 합성 패스 안의 FXAA로 처리하고, 블룸은 1/4 해상도 렌더타깃에서 가로·세로 5탭 가우시안 블러를 2회 반복해 합칩니다. 빌딩 협곡은 InstancedMesh 하나로 그리며,
+          비행 경로는 닫힌 곡선을 1,440개 샘플로 미리 계산해 둡니다.
+        </p>
+        <p>
+          같은 내용을 만들며 정한 결정과 수치는 <a href="../articles/web-3d-mobile-optimization.html">모바일 웹에서 60fps 3D 게임·스튜디오 만들기 — Three.js 실전 최적화 가이드</a>에
+          더 자세히 적어 두었습니다. 터치 조작은 화면을 끌면 조향, 26px 미만으로 머물면 탭으로 보고 215ms 간격으로 발사하는 방식입니다.
+        </p>
+
         <h2 id="faq">자주 묻는 질문</h2>
         <div class="faq">
           <details>
@@ -854,6 +865,17 @@
           from Three.js primitives, shaders and canvas glow textures, with a <strong>custom bloom</strong> pass for the glow. Every sound —
           the speed-driven engine drone, repulsor shots, explosions, near-miss chime, rising core notes and the overdrive roar — is
           synthesised live with the <strong>Web Audio API</strong>.
+        </p>
+
+        <h2>Tech notes — how a scene this big stays light</h2>
+        <p>
+          The city is drawn with shaders and canvas textures alone, with no background images. To hold 60 fps on a phone the game caps the pixel ratio
+          (1.6 on touch devices, 2.0 on desktop), and when frames fall below 40 fps it lowers the resolution by 0.82× per step (floor 0.72). Anti-aliasing
+          runs as FXAA inside the composite pass; bloom adds a 5-tap Gaussian blur run twice, horizontal and vertical, on quarter-resolution targets.
+          The building canyon is one InstancedMesh, and the 3D flight path is precomputed from a closed curve into 1,440 samples.
+        </p>
+        <p>
+          The decisions and numbers behind these choices are written up in more detail in <a href="../articles/web-3d-mobile-optimization.html">Building 60 fps 3D games and studios for mobile browsers</a>.
         </p>
 
         <h2 id="faq-en">FAQ</h2>

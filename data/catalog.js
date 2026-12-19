@@ -12,6 +12,50 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'web-3d-mobile-optimization',
+    cat: 'ai',
+    emoji: '📱',
+    title: {
+      ko: '모바일 웹에서 60fps 3D 게임·스튜디오 만들기 — Three.js 실전 최적화 가이드',
+      en: 'Building 60 fps 3D games and studios for mobile browsers — a Three.js optimisation guide'
+    },
+    desc: {
+      ko: 'DPR 상한, MSAA 대신 FXAA, 1/4 해상도 커스텀 블룸, InstancedMesh, 적응형 해상도, 터치 조작 설계까지 — 직접 만든 3D 게임과 캐릭터 스튜디오의 실제 코드 수치로 정리한 모바일 Three.js 최적화 가이드.',
+      en: 'From DPR caps and FXAA instead of MSAA to quarter-resolution bloom, InstancedMesh, adaptive resolution and touch controls — mobile Three.js optimisation with the actual numbers from our 3D game and studios.'
+    },
+    href: 'articles/web-3d-mobile-optimization.html',
+    tag: { ko: '가이드', en: 'Guide' },
+    meta: [
+      { ko: '약 13분', en: '13 min' },
+      { ko: 'Three.js · 60fps', en: 'Three.js · 60 fps' },
+      { ko: '실측 수치', en: 'Measured values' }
+    ],
+    date: '2026-12-20',
+    new: true
+  },
+  {
+    id: 'ai-content-curation-guide',
+    cat: 'ai',
+    emoji: '🧭',
+    title: {
+      ko: 'AI 창작 시대, 1인 웹 포털 운영과 디지털 IP 큐레이션 전략',
+      en: 'Running a one-person web portal and digital IP curation in the AI era'
+    },
+    desc: {
+      ko: '단발성 AI 생성물과 오래 남는 브랜드·아카이브의 차이, 큐레이션 4원칙, 8개 카테고리 설계, KR/EN 단일 URL 구조, 도구·연재 소설·심리테스트를 결합한 운영 노하우를 쿵쿵 놀이터의 실제 숫자로 정리했습니다.',
+      en: 'One-off AI outputs versus a durable brand and archive: four curation rules, an eight-category map, a single URL for KR/EN, and how games, serial novels and tests interlock — with real numbers from KoongKoong Playground.'
+    },
+    href: 'articles/ai-content-curation-guide.html',
+    tag: { ko: '에세이', en: 'Essay' },
+    meta: [
+      { ko: '약 12분', en: '12 min' },
+      { ko: '큐레이션 · IP', en: 'Curation · IP' },
+      { ko: '운영 전략', en: 'Portal strategy' }
+    ],
+    date: '2026-12-20',
+    new: true
+  },
+  {
     id: 'hyper-sky-rush',
     cat: 'game',
     emoji: '⚡',
