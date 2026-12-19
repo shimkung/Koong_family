@@ -285,47 +285,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep18',
+    id: 'dongsi-hoga-ep19',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 18화 · 값 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 18 · The Price'
+      ko: '《동시호가》 19화 · 소액주주 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 19 · The Minority'
     },
     desc: {
-      ko: '서명 한 장의 값은 십육만 구천육백구십칠 주. 세아는 제 이름을 제 손으로 지우고, 그 값으로 백기사의 표를 사지 않기로 한다.',
-      en: 'One signature is worth one hundred sixty-nine thousand six hundred ninety-seven shares. Se-ah erases her own name with her own hand — and refuses to buy the white knight’s votes with it.'
+      ko: '하루 만에 모인 소액주주 위임장 사십칠만 이천이백십육 주. 팔천 주가 넘는 그 여유 앞에서, 세아는 가장 가까운 이름의 팔천 주를 발견한다.',
+      en: 'In one day, proxies for four hundred seventy-two thousand two hundred sixteen minority shares. Facing an eight-thousand-share margin, Se-ah finds the eight thousand shares under the name closest to her.'
     },
-    href: 'novels/dongsi-hoga-ep18.html',
+    href: 'novels/dongsi-hoga-ep19.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '18화 공개', en: 'Ep. 18 out' },
+      { ko: '19화 공개', en: 'Ep. 19 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-19',
+    date: '2026-12-20',
     new: true
   },
   {
-    id: 'taejun-seorin-ep18',
+    id: 'taejun-seorin-ep19',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 18화 · 떨리는 손 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 18 · Trembling Hands'
+      ko: '《냉혈의 온도》 19화 · 배신의 값 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 19 · The Price of Betrayal'
     },
     desc: {
-      ko: '다섯 시 십 분은 검시관이 잰 시각이 아니라 누군가가 들은 소리였다. 증인란에 연필로 써 넣은 세 살의 이름과, 가위로 오려진 현장 사진.',
-      en: 'Ten past five was not a time the examiner took. It was a sound someone heard. A three-year-old’s name added in pencil to the witness box, and a photograph cut with scissors.'
+      ko: '증인란의 이름을 지키겠다던 손이 그 종이를 팔아넘긴다. 그리고 원본에만 붙어 있던 한 장이 스물아홉 해 전의 서명을 드러낸다.',
+      en: 'The hand that swore to guard the name sells the paper. And a single sheet attached only to the original reveals the signature of twenty-nine years ago.'
     },
-    href: 'novels/taejun-seorin-ep18.html',
+    href: 'novels/taejun-seorin-ep19.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '18화 공개', en: 'Ep. 18 out' },
+      { ko: '19화 공개', en: 'Ep. 19 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-19',
+    date: '2026-12-20',
     new: true
   },
   {
