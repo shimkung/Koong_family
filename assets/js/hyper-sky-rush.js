@@ -304,7 +304,7 @@ function main() {
       addFace([x - hw, y0, z - hd], [x - hw, y0, z + hd], [x - hw, y1, z + hd], [x - hw, y1, z - hd], -1, 0, 0, 0, d, 0, y1, d, y1, s, a);
       addFace([x - hw, y0, z + hd], [x + hw, y0, z + hd], [x + hw, y1, z + hd], [x - hw, y1, z + hd], 0, 0, 1, 0, w, 0, y1, w, y1, s, a);
       addFace([x + hw, y0, z - hd], [x - hw, y0, z - hd], [x - hw, y1, z - hd], [x + hw, y1, z - hd], 0, 0, -1, 0, w, 0, y1, w, y1, s, a);
-      addFace([x - hw, y1, z + hd], [x + hw, y1, z + hd], [x + hw, y1, z - hd], [x - hw, y1, z - hd], 0, 1, 0, -hw, hw, -1, -1, w, y1, s, a);
+      addFace([x - hw, y1, z + hd], [x + hw, y1, z + hd], [x + hw, y1, z - hd], [x - hw, y1, z - hd], 0, 1, 0, -hw, hw, hd - 1000.0, -hd - 1000.0, w, y1, s, a);
     }
   })();
   const bGeo = new THREE.BufferGeometry();
@@ -370,8 +370,11 @@ function main() {
       '    col += accent * pow(crown, 4.0) * 0.36 * step(0.45, hash11(seed * 7.7));',
       '    col += vec3(1.0,0.42,0.38) * 0.09 * max(dot(N, uSunDir) + 0.25, 0.0);',
       '  } else {',
-      '    col = base * 0.42 + accent * 0.035;',
-      '    col += accent * 0.10 * exp(-pow(vFacade.x * 0.05, 2.0));',
+      '    vec2 rp = vec2(vFacade.x, vFacade.y + 1000.0) / 7.0;',
+      '    vec2 rf = abs(fract(rp) - 0.5);',
+      '    float roofLine = smoothstep(0.43, 0.5, max(rf.x, rf.y));',
+      '    float roofPulse = 0.65 + 0.35 * sin(uTime * 1.3 + vSeed * 0.7 + rp.x * 0.4 + rp.y * 0.3);',
+      '    col = base * 0.62 + accent * 0.035 + accent * roofLine * 0.22 * roofPulse;',
       '  }',
       '  vec3 vd = vWorld - cameraPosition; float dist = length(vd);',
       '  float fog = 1.0 - exp(-dist * uFogDensity);',
