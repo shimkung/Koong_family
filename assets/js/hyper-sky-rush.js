@@ -587,8 +587,8 @@ function main() {
   }
 
   /* ---------------------------------------------------------------- 9) 리펄서 빔 풀 */
-  const beamCoreGeo = new THREE.CylinderGeometry(0.10, 0.06, 1, 6, 1, true); beamCoreGeo.translate(0, 0.5, 0);
-  const beamOuterGeo = new THREE.CylinderGeometry(0.55, 0.36, 1, 8, 1, true); beamOuterGeo.translate(0, 0.5, 0);
+  const beamCoreGeo = new THREE.CylinderGeometry(0.055, 0.03, 1, 6, 1, true); beamCoreGeo.translate(0, 0.5, 0);
+  const beamOuterGeo = new THREE.CylinderGeometry(0.30, 0.17, 1, 8, 1, true); beamOuterGeo.translate(0, 0.5, 0);
   const beams = [];
   (function () {
     for (let i = 0; i < 6; i++) {
@@ -1377,9 +1377,10 @@ function main() {
     const hit = findAimTarget(1);
     palmSide = -palmSide;
     const R = _v2.set(1, 0, 0).applyQuaternion(camera.quaternion), Uv = _v3.set(0, 1, 0).applyQuaternion(camera.quaternion);
-    const ox = camera.position.x + R.x * palmSide * 0.5 - Uv.x * 0.38 + _fwd.x * 1.1;
-    const oy = camera.position.y + R.y * palmSide * 0.5 - Uv.y * 0.38 + _fwd.y * 1.1;
-    const oz = camera.position.z + R.z * palmSide * 0.5 - Uv.z * 0.38 + _fwd.z * 1.1;
+    const BZ = 3.0;
+    const ox = camera.position.x + R.x * palmSide * 0.55 - Uv.x * 0.34 + _fwd.x * BZ;
+    const oy = camera.position.y + R.y * palmSide * 0.55 - Uv.y * 0.34 + _fwd.y * BZ;
+    const oz = camera.position.z + R.z * palmSide * 0.55 - Uv.z * 0.34 + _fwd.z * BZ;
     let aim;
     if (hit) aim = hit.pos;
     else { _v4.set(camera.position.x + _fwd.x * 300, camera.position.y + _fwd.y * 300, camera.position.z + _fwd.z * 300); aim = _v4; }
