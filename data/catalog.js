@@ -329,47 +329,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep19',
+    id: 'dongsi-hoga-ep20',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 19화 · 소액주주 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 19 · The Minority'
+      ko: '《동시호가》 20화 · 십오만 주 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 20 · One Hundred Fifty Thousand Shares'
     },
     desc: {
-      ko: '하루 만에 모인 소액주주 위임장 사십칠만 이천이백십육 주. 팔천 주가 넘는 그 여유 앞에서, 세아는 가장 가까운 이름의 팔천 주를 발견한다.',
-      en: 'In one day, proxies for four hundred seventy-two thousand two hundred sixteen minority shares. Facing an eight-thousand-share margin, Se-ah finds the eight thousand shares under the name closest to her.'
+      ko: '정우진이 상한가로 산 십오만 주. 그 값의 주인은 따로 있었고, 기준일 명부의 질권 칸에 그 이름이 적혀 있었다.',
+      en: 'One hundred fifty thousand shares bought at the ceiling price. The owner of that price was someone else, and his name is written in the pledge column of the record-date register.'
     },
-    href: 'novels/dongsi-hoga-ep19.html',
+    href: 'novels/dongsi-hoga-ep20.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '19화 공개', en: 'Ep. 19 out' },
+      { ko: '20화 공개', en: 'Ep. 20 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-20',
+    date: '2026-12-21',
     new: true
   },
   {
-    id: 'taejun-seorin-ep19',
+    id: 'taejun-seorin-ep20',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 19화 · 배신의 값 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 19 · The Price of Betrayal'
+      ko: '《냉혈의 온도》 20화 · 원본의 마지막 장 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 20 · The Last Sheet of the Original'
     },
     desc: {
-      ko: '증인란의 이름을 지키겠다던 손이 그 종이를 팔아넘긴다. 그리고 원본에만 붙어 있던 한 장이 스물아홉 해 전의 서명을 드러낸다.',
-      en: 'The hand that swore to guard the name sells the paper. And a single sheet attached only to the original reveals the signature of twenty-nine years ago.'
+      ko: '사본에 없던 마지막 장에는 스물아홉 해 전 그 밤을 정리한 문장들이 적혀 있었다. 시각, 진단서, 현장, 그리고 세 살 아이에 관한 한 줄까지.',
+      en: 'The last sheet the copy did not carry holds the sentences that closed that night twenty-nine years ago. The hours, the certificate, the scene, and one line about a child of three.'
     },
-    href: 'novels/taejun-seorin-ep19.html',
+    href: 'novels/taejun-seorin-ep20.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '19화 공개', en: 'Ep. 19 out' },
+      { ko: '20화 공개', en: 'Ep. 20 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-20',
+    date: '2026-12-21',
     new: true
   },
   {
