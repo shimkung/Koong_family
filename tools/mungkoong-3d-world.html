@@ -3163,14 +3163,14 @@ window.__startApp = function () {
       var px = ((e.clientX - r.left) / r.width * MINI - MC) / MS;
       var py = ((e.clientY - r.top) / r.height * MINI - MC) / MS;
       var cw = clampWorld(px, py, 6); px = cw[0]; py = cw[1];
-      var tyM, gx = px, gz = py;
+      var tyM, gx = px, gz = py, hdM = null;
       if (Math.hypot(px - VOLC.x, py - VOLC.z) < VOLC.r) {
-        // 미니맵에서 화산 원뛴 안쪽을 찍으면 활화산 전망 지점(화산 앞 ~28m)으로 자동 비행
-        gx = WARPS.volcano.x; gz = WARPS.volcano.z; tyM = warpAlt(WARPS.volcano);
+        // 미니맵에서 화산 원뿔 안쪽을 찍으면 활화산 전망 지점(화산 앞 ~28m)으로 자동 비행
+        gx = WARPS.volcano.x; gz = WARPS.volcano.z; tyM = warpAlt(WARPS.volcano); hdM = WARPS.volcano.heading;
       } else {
         tyM = clamp(terrainY(px, py) + GROUND_CLEAR, 3, 500);
       }
-      startAutoFlight(gx, tyM, gz, { kind: 'map' });
+      startAutoFlight(gx, tyM, gz, { kind: 'map', heading: hdM });
       toast(loc('🗺️ 미니맵에서 목적지를 찍었어요 — 고도를 맞춰 자동 비행합니다', '🗺️ Destination set on the minimap — autopilot adjusting altitude'));
     });
 
