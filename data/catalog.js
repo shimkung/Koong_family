@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'mungkoong-3d-world',
+    cat: 'tool',
+    emoji: '🌏',
+    title: {
+      ko: '멍쿵이 3D 오픈 월드 — 도시·바다·화산·호수·우주를 날아다니는 실시간 3D 체험',
+      en: 'Mungkoong 3D Open World — fly through city, ocean, volcano, lake and space in real time'
+    },
+    desc: {
+      ko: '민트색 머리깃의 멍쿵이와 함께 네온 야경 도시, 등대 섬이 있는 바다, 불을 뿜는 활화산, 고요한 호수와 초원, 구름층 너머 우주까지 이어지는 하나의 3D 월드를 날아다닙니다. 화면을 탭하면 그곳으로 날아가고 드래그로 시점을 돌리며, 슬라이더로 고도 3~500m와 속도 0.2×~6.0×를 바꿉니다. 야경·노을·새벽안개 3종 시간대, 여행자 모드·먹이·부스트, 미니맵, PNG 스냅샷과 MP4·WebM 녹화까지. 설치·회원가입·결제 없이 무료.',
+      en: 'Fly with Mungkoong, a mint-winged friend, through one continuous 3D world: a neon night city, a sea with a lighthouse island, an erupting volcano, a calm lake and meadow, then through the clouds into space. Tap the view to fly there, drag to orbit, and use the sliders to set altitude (3–500 m) and speed (0.2×–6.0×). Three times of day (night, sunset, dawn mist), traveler mode, treats, boost, a minimap, PNG snapshots and MP4/WebM recording — free with no install, sign-up or payment.'
+    },
+    href: 'tools/mungkoong-3d-world.html',
+    tag: { ko: '3D 도구', en: '3D Tool' },
+    meta: [
+      { ko: '바이옴 5종 · 고도 3~500m', en: '5 biomes · 3–500 m' },
+      { ko: '속도 0.2~6.0× · 시간대 3종', en: 'Speed 0.2–6.0× · 3 times' },
+      { ko: 'PNG · MP4 녹화', en: 'PNG · MP4 recording' },
+      { ko: '모바일·PC', en: 'Mobile & PC' }
+    ],
+    date: '2026-12-21',
+    new: true
+  },
+  {
     id: 'web-3d-mobile-optimization',
     cat: 'ai',
     emoji: '📱',
