@@ -123,7 +123,7 @@
       "name": "멍쿵이는 어떻게 조작하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "화면을 톡 탭하거나 클릭하면 그 지점으로 날아가고, 드래그하면 시점이 돌아가며, 휠·핀치로 확대·축소합니다. PC에서는 WASD·방향키로 직접 조향하고 Shift·스페이스로 부스트, H로 HUD 숨김, P로 스냅샷을 찍습니다. 키보드 단축키는 무대에 마우스를 올리거나 무대를 누른 뒤에만 작동합니다."
+        "text": "화면을 톡 탭하거나 클릭하면 그 지점으로 날아가고, 드래그하면 시점이 돌아가며, 핀치나 무대를 누른 뒤의 마우스 휠로 확대·축소합니다. PC에서는 WASD·방향키로 직접 조향하고 Shift·스페이스로 부스트, H로 HUD 숨김, P로 스냅샷을 찍습니다. 키보드 단축키는 무대에 마우스를 올리거나 무대를 누른 뒤에만 작동합니다."
       }
     },
     {
@@ -478,7 +478,7 @@
               <button type="button" id="btnRec" data-ko="🎥 녹화" data-en="🎥 Record">🎥 녹화</button>
               <button type="button" id="btnHud" data-ko="👁 HUD<span class='hide-sm'> 숨김</span>" data-en="👁 HUD<span class='hide-sm'> hide</span>">👁 HUD<span class="hide-sm"> 숨김</span></button>
             </div>
-            <p class="hint" data-ko="화면을 <b>탭</b>하면 그곳으로 날아가요 · 드래그로 시점 회전 · 휠/핀치로 확대 · PC는 <b>WASD</b>·<b>Shift</b> 부스트<br>고도 <b>3~500m</b>: 구름층(70~180m)→대기권(180~300m)→우주(300m~) · 속도 <b>0.2×(느긋)~6.0×(초고속)</b><br><b>📹 녹화 안내:</b> 지원 브라우저에서는 MP4, 미지원 환경에서는 WebM으로 저장됩니다" data-en="<b>Tap</b> the view and Mungkoong flies there · drag to orbit · wheel/pinch to zoom · on PC use <b>WASD</b> and <b>Shift</b> to boost<br>Altitude <b>3–500 m</b>: cloud layer (70–180 m) → stratosphere (180–300 m) → space (300 m+) · Speed <b>0.2× (slow) – 6.0× (hyper)</b><br><b>📹 Recording:</b> MP4 where supported, WebM elsewhere">화면을 <b>탭</b>하면 그곳으로 날아가요 · 드래그로 시점 회전 · 휠/핀치로 확대 · PC는 <b>WASD</b>·<b>Shift</b> 부스트<br>고도 <b>3~500m</b>: 구름층(70~180m)→대기권(180~300m)→우주(300m~) · 속도 <b>0.2×(느긋)~6.0×(초고속)</b><br><b>📹 녹화 안내:</b> 지원 브라우저에서는 MP4, 미지원 환경에서는 WebM으로 저장됩니다</p>
+            <p class="hint" data-ko="화면을 <b>탭</b>하면 그곳으로 날아가요 · 드래그로 시점 회전 · 핀치/휠(무대 탭 후) 확대 · PC는 <b>WASD</b>·<b>Shift</b> 부스트<br>고도 <b>3~500m</b>: 구름층(70~180m)→대기권(180~300m)→우주(300m~) · 속도 <b>0.2×(느긋)~6.0×(초고속)</b><br><b>📹 녹화 안내:</b> 지원 브라우저에서는 MP4, 미지원 환경에서는 WebM으로 저장됩니다" data-en="<b>Tap</b> the view and Mungkoong flies there · drag to orbit · pinch or wheel (after tapping the stage) to zoom · on PC use <b>WASD</b> and <b>Shift</b> to boost<br>Altitude <b>3–500 m</b>: cloud layer (70–180 m) → stratosphere (180–300 m) → space (300 m+) · Speed <b>0.2× (slow) – 6.0× (hyper)</b><br><b>📹 Recording:</b> MP4 where supported, WebM elsewhere">화면을 <b>탭</b>하면 그곳으로 날아가요 · 드래그로 시점 회전 · 핀치/휠(무대 탭 후) 확대 · PC는 <b>WASD</b>·<b>Shift</b> 부스트<br>고도 <b>3~500m</b>: 구름층(70~180m)→대기권(180~300m)→우주(300m~) · 속도 <b>0.2×(느긋)~6.0×(초고속)</b><br><b>📹 녹화 안내:</b> 지원 브라우저에서는 MP4, 미지원 환경에서는 WebM으로 저장됩니다</p>
           </div>
 
           <div class="mini" id="mini" title="미니맵 — 누르면 그곳으로 날아가요" data-ko-title="미니맵 — 누르면 그곳으로 날아가요" data-en-title="Minimap — click to fly there">
@@ -544,7 +544,7 @@
           <h2 id="howto">조작법 — 한 손으로, 키보드로</h2>
           <p>
             기본은 <strong>탭 비행</strong>입니다. 화면의 한 지점을 가볍게 톡 치면 멍쿵이가 그 방향으로 고개를 돌리고 날아갑니다. 목적지에 닿으면 그 자리에서 다시 자유롭게 떠 있습니다.
-            화면을 끌면 시점이 돌아가고, 두 손가락으로 벌리거나 마우스 휠을 굴리면 확대·축소됩니다(거리 5.5~30).
+            화면을 끌면 시점이 돌아가고, 두 손가락으로 벌리거나 마우스 휠을 굴리면 확대·축소됩니다(거리 5.5~30). 무대 위에서 마우스 휠을 그냥 굴리면 글을 읽듯 페이지가 자연스럽게 스크롤되고, 휠 확대는 무대를 한 번 누른 뒤(또는 Ctrl 키를 누른 채) 작동합니다.
           </p>
           <div class="table-wrap">
             <table>
@@ -553,7 +553,7 @@
               <tbody>
                 <tr><td><strong>그곳으로 날아가기</strong></td><td>화면을 톡 탭 (450ms 안에 6px 미만으로 머물러야 함)</td><td>화면을 짧게 클릭</td></tr>
                 <tr><td><strong>시점 회전</strong></td><td>한 손가락으로 드래그</td><td>마우스로 드래그</td></tr>
-                <tr><td><strong>확대·축소</strong></td><td>두 손가락으로 핀치</td><td>마우스 휠</td></tr>
+                <tr><td><strong>확대·축소</strong></td><td>두 손가락으로 핀치</td><td>무대를 한 번 누른 뒤 마우스 휠(또는 <code>Ctrl</code>+휠)</td></tr>
                 <tr><td><strong>조향</strong></td><td>—</td><td><code>W A S D</code> 또는 방향키</td></tr>
                 <tr><td><strong>부스트</strong></td><td>하단 <strong>⚡ 부스트</strong> 버튼</td><td><code>Shift</code> 누르거나 <code>Space</code> 짧게, 또는 <strong>⚡ 부스트</strong> 버튼</td></tr>
                 <tr><td><strong>HUD 숨기기·보기</strong></td><td><strong>👁 HUD 숨김</strong> → 다시 뜬 <strong>👁 HUD 보기</strong></td><td><code>H</code> 키 또는 버튼</td></tr>
@@ -694,7 +694,7 @@
             </details>
             <details>
               <summary>멍쿵이는 어떻게 조작하나요?</summary>
-              <div class="faq__a"><p>화면을 톡 탭하거나 클릭하면 그 지점으로 날아가고, 드래그하면 시점이 돌아가며, 휠·핀치로 확대·축소합니다. PC에서는 WASD·방향키로 직접 조향하고 Shift·스페이스로 부스트, H로 HUD 숨김, P로 스냅샷을 찍습니다. 키보드 단축키는 무대에 마우스를 올리거나 무대를 누른 뒤에만 작동합니다.</p></div>
+              <div class="faq__a"><p>화면을 톡 탭하거나 클릭하면 그 지점으로 날아가고, 드래그하면 시점이 돌아가며, 핀치나 무대를 누른 뒤의 마우스 휠로 확대·축소합니다. PC에서는 WASD·방향키로 직접 조향하고 Shift·스페이스로 부스트, H로 HUD 숨김, P로 스냅샷을 찍습니다. 키보드 단축키는 무대에 마우스를 올리거나 무대를 누른 뒤에만 작동합니다.</p></div>
             </details>
             <details>
               <summary>다섯 개 구역은 어떻게 가나요?</summary>
@@ -774,7 +774,7 @@
           <h2 id="howto-en">Controls — with one thumb, or a keyboard</h2>
           <p>
             The basic gesture is <strong>tap-to-fly</strong>. Tap a point on the view and Mungkoong turns towards it and flies there, then hovers freely once it arrives.
-            Drag to orbit the camera; pinch with two fingers or use the mouse wheel to zoom in and out (distance 5.5–30).
+            Drag to orbit the camera; pinch with two fingers or use the mouse wheel to zoom in and out (distance 5.5–30). With the pointer over the stage, the mouse wheel simply scrolls the page as usual — wheel zoom works after you have clicked inside the stage (or while holding Ctrl).
           </p>
           <div class="table-wrap">
             <table>
@@ -783,7 +783,7 @@
               <tbody>
                 <tr><td><strong>Fly there</strong></td><td>Quick tap on the view (under 450 ms and less than 6 px of movement)</td><td>Short click on the view</td></tr>
                 <tr><td><strong>Orbit the camera</strong></td><td>Drag with one finger</td><td>Drag with the mouse</td></tr>
-                <tr><td><strong>Zoom</strong></td><td>Pinch with two fingers</td><td>Mouse wheel</td></tr>
+                <tr><td><strong>Zoom</strong></td><td>Pinch with two fingers</td><td>Mouse wheel after clicking the stage (or <code>Ctrl</code>+wheel)</td></tr>
                 <tr><td><strong>Steer</strong></td><td>—</td><td><code>W A S D</code> or the arrow keys</td></tr>
                 <tr><td><strong>Boost</strong></td><td>The <strong>⚡ Boost</strong> button in the dock</td><td>Hold <code>Shift</code>, tap <code>Space</code>, or press <strong>⚡ Boost</strong></td></tr>
                 <tr><td><strong>Hide / show HUD</strong></td><td><strong>👁 HUD hide</strong>, then <strong>👁 Show HUD</strong></td><td><code>H</code> or the button</td></tr>
@@ -923,7 +923,7 @@
             </details>
             <details>
               <summary>How do I control Mungkoong?</summary>
-              <div class="faq__a"><p>Tap or click the view to fly there, drag to orbit the camera, and pinch or use the mouse wheel to zoom. On a PC, WASD or the arrow keys steer directly, Shift or Space boosts, H hides the HUD and P takes a snapshot. Keyboard shortcuts only work while the pointer is over the stage or after you have pressed inside it.</p></div>
+              <div class="faq__a"><p>Tap or click the view to fly there, drag to orbit the camera, and pinch or use the mouse wheel (after pressing inside the stage) to zoom. On a PC, WASD or the arrow keys steer directly, Shift or Space boosts, H hides the HUD and P takes a snapshot. Keyboard shortcuts only work while the pointer is over the stage or after you have pressed inside it.</p></div>
             </details>
             <details>
               <summary>How do I reach the five zones?</summary>
@@ -3061,6 +3061,7 @@ window.__startApp = function () {
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('wheel', function (e) {
+      if (!kbHot && !e.ctrlKey) return; /* 무대를 한 번 누르기 전에는 페이지 스크롤 */
       e.preventDefault();
       cam.dist = clamp(cam.dist * (1 + e.deltaY * 0.0012), 5.5, 30);
     }, { passive: false });
