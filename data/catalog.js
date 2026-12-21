@@ -352,47 +352,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep20',
+    id: 'dongsi-hoga-ep21',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 20화 · 십오만 주 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 20 · One Hundred Fifty Thousand Shares'
+      ko: '《동시호가》 21화 · 질권자 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 21 · The Pledgee'
     },
     desc: {
-      ko: '정우진이 상한가로 산 십오만 주. 그 값의 주인은 따로 있었고, 기준일 명부의 질권 칸에 그 이름이 적혀 있었다.',
-      en: 'One hundred fifty thousand shares bought at the ceiling price. The owner of that price was someone else, and his name is written in the pledge column of the record-date register.'
+      ko: '정우진이 쓴 이십사억 원은 한도현의 돈이었고, 그 주식에는 질권이 잡혀 있었다. 총회가 열리는 시각, 변제기가 끝난다.',
+      en: 'The two billion four hundred million won Jung Woo-jin spent was Han Do-hyun’s money, and a pledge lay over those shares. At the hour the meeting opens, the due date ends.'
     },
-    href: 'novels/dongsi-hoga-ep20.html',
+    href: 'novels/dongsi-hoga-ep21.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '20화 공개', en: 'Ep. 20 out' },
+      { ko: '21화 공개', en: 'Ep. 21 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-21',
+    date: '2026-12-22',
     new: true
   },
   {
-    id: 'taejun-seorin-ep20',
+    id: 'taejun-seorin-ep21',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 20화 · 원본의 마지막 장 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 20 · The Last Sheet of the Original'
+      ko: '《냉혈의 온도》 21화 · 기안자 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 21 · The Drafter'
     },
     desc: {
-      ko: '사본에 없던 마지막 장에는 스물아홉 해 전 그 밤을 정리한 문장들이 적혀 있었다. 시각, 진단서, 현장, 그리고 세 살 아이에 관한 한 줄까지.',
-      en: 'The last sheet the copy did not carry holds the sentences that closed that night twenty-nine years ago. The hours, the certificate, the scene, and one line about a child of three.'
+      ko: '기안자는 죽었고 결재자는 살아 있다. 스물아홉 해 전의 한 장이 민재 아버지의 이름을 되살리고, 살아 있는 결재자에게 청구서가 된다.',
+      en: 'The drafter is dead and the approver is alive. One sheet from twenty-nine years ago brings Min-jae’s father’s name back to life and becomes a bill addressed to the living approver.'
     },
-    href: 'novels/taejun-seorin-ep20.html',
+    href: 'novels/taejun-seorin-ep21.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '20화 공개', en: 'Ep. 20 out' },
+      { ko: '21화 공개', en: 'Ep. 21 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-21',
+    date: '2026-12-22',
     new: true
   },
   {
