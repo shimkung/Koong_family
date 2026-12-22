@@ -19,5 +19,6 @@ Disallow: /games/pickle-gakoongi-rhythm-app.html
 
 # 구매자 전용 오디오 페이지 (PDF 삽입 QR 전용 · 검색 비노출)
 Disallow: /hangul-audio/
+Disallow: /audio/kdrama-100/
 
 Sitemap: https://beathousemusic.today/sitemap.xml
