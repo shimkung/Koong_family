@@ -352,47 +352,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep21',
+    id: 'dongsi-hoga-ep22',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 21화 · 질권자 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 21 · The Pledgee'
+      ko: '《동시호가》 22화 · 한 주 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 22 · One Share'
     },
     desc: {
-      ko: '정우진이 쓴 이십사억 원은 한도현의 돈이었고, 그 주식에는 질권이 잡혀 있었다. 총회가 열리는 시각, 변제기가 끝난다.',
-      en: 'The two billion four hundred million won Jung Woo-jin spent was Han Do-hyun’s money, and a pledge lay over those shares. At the hour the meeting opens, the due date ends.'
+      ko: '한도현이 서도 한 주가 모자랐다. 그 한 주는 서도윤의 손 안에 있었고, 십시 정각 총회장에서 팔리기 시작한다.',
+      en: 'Even with Han Do-hyun, they are one share short. That one share sits in Seo Do-yun’s hand, and at ten o’clock in the meeting hall it goes up for sale.'
     },
-    href: 'novels/dongsi-hoga-ep21.html',
+    href: 'novels/dongsi-hoga-ep22.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '21화 공개', en: 'Ep. 21 out' },
+      { ko: '22화 공개', en: 'Ep. 22 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-22',
+    date: '2026-12-23',
     new: true
   },
   {
-    id: 'taejun-seorin-ep21',
+    id: 'taejun-seorin-ep22',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 21화 · 기안자 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 21 · The Drafter'
+      ko: '《냉혈의 온도》 22화 · 원판 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 22 · The Negative'
     },
     desc: {
-      ko: '기안자는 죽었고 결재자는 살아 있다. 스물아홉 해 전의 한 장이 민재 아버지의 이름을 되살리고, 살아 있는 결재자에게 청구서가 된다.',
-      en: 'The drafter is dead and the approver is alive. One sheet from twenty-nine years ago brings Min-jae’s father’s name back to life and becomes a bill addressed to the living approver.'
+      ko: '인화지에서 잘려 나간 자리에 스물여섯 살의 서기가 서 있었다. 그리고 마당 건너 이층 창에는 아무도 기억하지 못한 여덟 살의 아이가 있었다.',
+      en: 'In the place cut away from the print stood a clerk of twenty-six. And in a second-floor window across the yard there was an eight-year-old boy no one remembered.'
     },
-    href: 'novels/taejun-seorin-ep21.html',
+    href: 'novels/taejun-seorin-ep22.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '21화 공개', en: 'Ep. 21 out' },
+      { ko: '22화 공개', en: 'Ep. 22 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-22',
+    date: '2026-12-23',
     new: true
   },
   {
