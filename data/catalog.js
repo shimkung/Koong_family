@@ -375,47 +375,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep22',
+    id: 'dongsi-hoga-ep23',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 22화 · 한 주 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 22 · One Share'
+      ko: '《동시호가》 23화 · 값 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 23 · The Price'
     },
     desc: {
-      ko: '한도현이 서도 한 주가 모자랐다. 그 한 주는 서도윤의 손 안에 있었고, 십시 정각 총회장에서 팔리기 시작한다.',
-      en: 'Even with Han Do-hyun, they are one share short. That one share sits in Seo Do-yun’s hand, and at ten o’clock in the meeting hall it goes up for sale.'
+      ko: '한 주가 팔리기 시작한다. 회장이 부르고, 부사장이 부르고, 그리고 침묵하던 한도현이 손을 든다. 그가 부른 값은 돈이 아니었다.',
+      en: 'The one share goes up for sale. The chairman bids, the vice president bids, and the silent Han Do-hyun raises his hand. The price he names is not money.'
     },
-    href: 'novels/dongsi-hoga-ep22.html',
+    href: 'novels/dongsi-hoga-ep23.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '22화 공개', en: 'Ep. 22 out' },
+      { ko: '23화 공개', en: 'Ep. 23 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-23',
+    date: '2026-12-24',
     new: true
   },
   {
-    id: 'taejun-seorin-ep22',
+    id: 'taejun-seorin-ep23',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 22화 · 원판 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 22 · The Negative'
+      ko: '《냉혈의 온도》 23화 · 여덟 살 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 23 · Eight Years Old'
     },
     desc: {
-      ko: '인화지에서 잘려 나간 자리에 스물여섯 살의 서기가 서 있었다. 그리고 마당 건너 이층 창에는 아무도 기억하지 못한 여덟 살의 아이가 있었다.',
-      en: 'In the place cut away from the print stood a clerk of twenty-six. And in a second-floor window across the yard there was an eight-year-old boy no one remembered.'
+      ko: '마당 건너 이층 창에 불이 켜져 있었다. 스물아홉 해 전 그 창가에 서 있던 여덟 살의 아이가, 오늘 아침 여섯 번째 증인이 된다.',
+      en: 'A lamp was burning in a second-floor window across the yard. The eight-year-old who stood at that window twenty-nine years ago becomes the sixth witness this morning.'
     },
-    href: 'novels/taejun-seorin-ep22.html',
+    href: 'novels/taejun-seorin-ep23.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '22화 공개', en: 'Ep. 22 out' },
+      { ko: '23화 공개', en: 'Ep. 23 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-23',
+    date: '2026-12-24',
     new: true
   },
   {
