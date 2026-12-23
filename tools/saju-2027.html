@@ -708,7 +708,7 @@
 
         <h2>오픈소스 만세력 엔진과 교차 검증</h2>
         <p>이 앱은 외부 CDN 없이 정적 번들로 포함된 MIT 라이선스 오픈소스 두 개를 사용합니다. <b>manseryeok 2.0.0</b>(yhj1024, MIT)은 한국천문연구원(KASI) 정본 음양력 1391~2100년, 분 단위 24절기 1800~2300년, 진태양시(경도·균시차·과거 표준시/서머타임), 야자시/조자시를 제공합니다. <b>ssaju 0.2.0</b>(golbin, MIT)은 십신·12운성·합충형파해·신살·격국·용신·대운·세운·월운·공망 분석을 제공합니다.</p>
-        <p>두 엔진을 Node 스크립트로 교차 검증한 결과, ssaju의 근사 태양황경 공식은 2027 입춘 경계를 2분가량 이르게(10:44) 잡았고, 음력 2027년 설날은 중국 기준인 2월 6일로 하루 어긋났습니다. 그래서 <b>연·월·일·시주와 음양력 변환은 manseryeok을 정본</b>으로 삼고, <b>ssaju는 십신·운성·신살·대운 등 분석 데이터</b>로 병용하며, 절입 경계 ±수 분에서는 manseryeok의 사주팔자에 맞춰 ssaju 입력을 미세 보정합니다. 27개 교차검증 테스트(2027 입춘 10:30 병오년 / 11:00 정미년, 설날 2027-02-07, 음력·윤달 왕복 변환, 서울 경도 −32분 보정, 시간 미입력 시주 제외, 조자시/야자시, 무작위 1,000건 사주팔자 일치 등)를 모두 통과했습니다.</p>
+        <p>두 엔진을 Node 스크립트로 교차 검증한 결과, ssaju의 근사 태양황경 공식은 2027 입춘 경계를 2분가량 이르게(10:44) 잡았고, 음력 2027년 설날은 중국 기준인 2월 6일로 하루 어긋났습니다. 그래서 <b>연·월·일·시주와 음양력 변환은 manseryeok을 정본</b>으로 삼고, <b>ssaju는 십신·운성·신살·대운 등 분석 데이터</b>로 병용하며, 절입 경계 ±수 분에서는 manseryeok의 사주팔자에 맞춰 ssaju 입력을 미세 보정합니다. 28개 교차검증 테스트(2027 입춘 10:30 병오년 / 11:00 정미년, 설날 2027-02-07, 음력·윤달 왕복 변환, 서울 경도 −32분 보정, 시간 미입력 시주 제외, 조자시/야자시, 무작위 1,000건 사주팔자 일치 등)를 모두 통과했습니다.</p>
 
         <h3>진태양시 보정과 23시 관법</h3>
         <p>한국 표준시는 동경 135° 기준이지만 서울은 약 126.98°에 있어 실제 태양시가 약 <b>−32분</b> 늦습니다. 여기에 균시차(±16분 안팎)와 과거 표준시·서머타임을 함께 보정하는 토글이 진태양시입니다. 예를 들어 서울 1990년 5월 15일 07시 05분생은 보정 후 06시 36분이 되어 시주가 진시(辰時)에서 묘시(卯時)로 바뀝니다. 밤 23시~24시가 어느 날의 일주에 속하는지는 야자시(자정 기준, 기본)와 조자시(23시부터 다음 날) 중에서 고를 수 있습니다.</p>
@@ -770,7 +770,7 @@
 
         <h2>Engine and cross-validation</h2>
         <p>The static bundle includes two MIT-licensed libraries with no external CDN. <b>manseryeok 2.0.0</b> supplies the KASI lunar calendar (1391–2100), minute-precise 24 solar terms (1800–2300), true solar time and day-boundary conventions. <b>ssaju 0.2.0</b> supplies ten gods, 12 stages, combinations, spirits, structure, useful element, luck pillars and yearly/monthly cycles.</p>
-        <p>Node cross-checks showed ssaju's approximate solar-longitude formula places the 2027 Ipchun boundary about two minutes early (10:44 vs KASI 10:46) and its lunar conversion puts 2027 Seollal on 6 Feb (the Chinese date) instead of Korea's 7 Feb. So pillars and date conversion use <b>manseryeok as the authority</b>, while <b>ssaju supplies the analysis data</b> with a small boundary adjustment. All 27 tests pass — 10:30 Byeong-o / 11:00 Jeongmi at Ipchun 2027, Seollal 7 Feb 2027, leap-month round trips, the Seoul −32 min correction, unknown-hour handling, jo-jasi/yajasi, and 1,000 random charts.</p>
+        <p>Node cross-checks showed ssaju's approximate solar-longitude formula places the 2027 Ipchun boundary about two minutes early (10:44 vs KASI 10:46) and its lunar conversion puts 2027 Seollal on 6 Feb (the Chinese date) instead of Korea's 7 Feb. So pillars and date conversion use <b>manseryeok as the authority</b>, while <b>ssaju supplies the analysis data</b> with a small boundary adjustment. All 28 tests pass — 10:30 Byeong-o / 11:00 Jeongmi at Ipchun 2027, Seollal 7 Feb 2027, leap-month round trips, the Seoul −32 min correction, unknown-hour handling, jo-jasi/yajasi, and 1,000 random charts.</p>
 
         <h2>Privacy and the share card</h2>
         <p>Your birth details are never sent to a server. They are saved to this device's localStorage only if you press Save, and you can clear them at any time. Share URLs contain no birth data, and the 9:16 PNG card shows <b>only the day master, element balance, 2027 keywords and money/career/love/health/overall indices</b> (for the match card: score and the two day masters) — never your birth date, time or name.</p>
@@ -862,7 +862,7 @@
 </footer>
 
 <script src="../assets/js/site.js?v=20261223b"></script>
-<script src="../assets/js/saju/saju-core.js?v=20261223a"></script>
+<script src="../assets/js/saju/saju-core.js?v=20261223b"></script>
 <script src="../assets/js/saju/saju-interpret.js?v=20261223b"></script>
 <script src="../assets/js/saju/saju-2027-app.js?v=20261223b"></script>
 </body>
