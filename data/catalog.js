@@ -12,6 +12,29 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'saju-2027',
+    cat: 'saju',
+    emoji: '🔮',
+    title: {
+      ko: '2027 정미년 정통 사주 · 궁합 · 신년운세 — 만세력 엔진 사주팔자 무료 계산',
+      en: '2027 Jeongmi Saju · Compatibility · Year Ahead — free manseoryeok chart engine'
+    },
+    desc: {
+      ko: '2027 도사 멍쿵이와 함께 KASI 정본 만세력 오픈소스 엔진(manseryeok·ssaju)으로 사주팔자 8글자·십신·12운성·신살·대운을 보고, 자평진전·적천수·궁통보감 규칙으로 2027 정미년 총운·금전운·직장·사업운·연애·결혼운·건강운과 12개월 흐름 차트를 봅니다. 두 사람 궁합(일간·배우자궁·띠·오행 보완도·2027 시너지)과 9:16 공유 카드 PNG까지. 양력/음력·윤달, 시간 모름, 진태양시 보정, 야자시/조자시 지원. 모든 계산은 브라우저 안에서만, 무료.',
+      en: 'With Mungkoong the 2027 sage, cast your eight-character chart using KASI-authoritative open-source engines (manseryeok · ssaju): ten gods, 12 stages, spirits and luck pillars. Then read a 2027 Jeongmi year forecast — overall, money, career, love, health and a 12-month flow chart — plus a two-person compatibility reading (day masters, spouse palaces, zodiac, element complement, 2027 synergy) and a 9:16 share-card PNG. Solar/lunar with leap months, unknown birth time, true solar time and zi-hour options. 100% in-browser, free.'
+    },
+    href: 'tools/saju-2027.html',
+    tag: { ko: '사주·운세', en: 'Saju & Fortune' },
+    meta: [
+      { ko: 'KASI 정본 만세력 엔진', en: 'KASI-authoritative engine' },
+      { ko: '2027 금전·직장·연애·건강', en: '2027 money · career · love · health' },
+      { ko: '12개월 흐름 · 두 사람 궁합', en: '12-month flow · compatibility' },
+      { ko: '9:16 공유 카드 · KR/EN', en: '9:16 share card · KR/EN' }
+    ],
+    date: '2026-12-23',
+    new: true
+  },
+  {
     id: 'mungkoong-3d-world',
     cat: 'tool',
     emoji: '🌏',
