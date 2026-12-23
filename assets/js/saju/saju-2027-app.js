@@ -237,7 +237,7 @@
     html += '<div class="sj-kv__i"><span>' + T('희신', 'Helper') + '</span><b style="color:' + elColor(a.yongsin.hui) + '">' + elName(a.yongsin.hui, lang) + '</b><small>' + T('용신을 돕는 기운', 'supports the useful element') + '</small></div>';
     html += '<div class="sj-kv__i"><span>' + T('기신', 'Caution') + '</span><b style="color:' + elColor(a.yongsin.gi[0] || '토') + '">' + a.yongsin.gi.map(function (e) { return elName(e, lang); }).join(' · ') + '</b><small>' + T('덜어 내면 좋은 기운', 'hold back') + '</small></div>';
     if (r.advanced && r.advanced.yongsin && r.advanced.yongsin.length) {
-      html += '<div class="sj-kv__i"><span>' + T('엔진 보조 처방', 'Engine hint') + '</span><b>' + r.advanced.yongsin.join(' ') + '</b><small>ssaju ' + esc(r.version.ssaju) + '</small></div>';
+      html += '<div class="sj-kv__i"><span>' + T('보조 처방', 'Extra hint') + '</span><b>' + r.advanced.yongsin.join(' ') + '</b><small>' + T('참고용', 'for reference') + '</small></div>';
     }
     html += '</div></div>';
 
@@ -262,18 +262,12 @@
         html += '<div class="sj-daeun__i' + (isCur ? ' is-current' : '') + '">' + (isCur ? '<em>' + T('현재', 'now') + '</em>' : '') + '<span class="age">' + d.startAge + '~' + d.endAge + T('세', '') + '</span><b class="gz">' + d.ganzhi + '</b><span class="tg">' + esc(tgLabel(d.stemTenGod, lang)) + '/' + esc(tgLabel(d.branchTenGod, lang)) + '</span><span class="yr">' + d.startYear + '</span></div>';
       });
       html += '</div>';
-      html += '<p class="sj-note">' + T('대운은 ssaju 엔진 계산(절기 거리 기반, 3일=1년)이며, 현재 대운은 원국과의 합충에 따라 해마다 체감이 달라집니다.', 'Luck pillars follow the ssaju engine (3 days = 1 year from the adjacent solar term); how a pillar feels year to year follows its combinations with the natal chart.') + '</p>';
+      html += '<p class="sj-note">' + T('대운은 절기 거리 기준(3일=1년)으로 계산하며, 현재 대운은 원국과의 합충에 따라 해마다 체감이 달라집니다.', 'Luck pillars are counted from the distance to the adjacent solar term (3 days = 1 year); how a pillar feels year to year follows its combinations with the natal chart.') + '</p>';
       html += '</div>';
     }
 
-    /* 방법론 · 출처 */
-    html += '<div class="sj-card sj-method"><h3 class="sj-h3">' + T('계산 방법과 오픈소스 출처', 'Method & Open-Source Credits') + '</h3>';
-    html += '<ul class="sj-src">';
-    html += '<li><b>manseryeok ' + esc(r.version.manseryeok) + '</b> (' + esc(r.version.manseryeokLicense) + ') — ' + T('한국천문연구원(KASI) 정본 음양력 1391~2100, 분 단위 24절기 1800~2300, 진태양시(경도·균시차·서머타임), 야자시/조자시.', 'KASI lunar calendar (1391–2100), minute-precise 24 solar terms (1800–2300), true solar time and day-boundary options.') + '</li>';
-    html += '<li><b>ssaju ' + esc(r.version.ssaju) + '</b> (' + esc(r.version.ssajuLicense) + ') — ' + T('십신·12운성·합충형파해·신살·격국·용신·대운·세운·월운·공망.', 'Ten gods, twelve stages, combinations and clashes, spirits, structure, useful element, luck pillars and yearly/monthly cycles.') + '</li>';
-    html += '<li>' + T('교차 검증으로 ssaju의 절입 경계(±수분)·음력 변환 오차를 확인해, 연·월·일·시주와 음양력 변환은 manseryeok 정본을 기준으로 하고 ssaju는 분석 데이터로 병용합니다.', 'Cross-checks showed minute-level term-boundary error and a lunar-calendar offset in ssaju, so pillars and date conversion use manseryeok as the authority while ssaju supplies analysis data.') + '</li>';
-    html += '<li><a class="link-arrow" href="../articles/ai-content-curation-guide.html" hidden>' + T('읽을거리', 'Read more') + '</a></li>';
-    html += '</ul></div>';
+    /* 계산 기준 한 줄 안내 */
+    html += '<p class="sj-note">' + T('정통 만세력(입춘·24절기·음양력·진태양시 보정) 기준으로 계산됩니다.', 'Calculated on the traditional manseryeok basis (Ipchun · 24 solar terms · lunisolar calendar · true solar time).') + '</p>';
 
     box.innerHTML = html;
   }
