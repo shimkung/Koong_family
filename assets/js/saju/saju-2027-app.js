@@ -703,9 +703,6 @@
         ctx.fillStyle = '#9BF3D4'; ctx.fillText(t, mx + 24, my + 43);
         mx += w3 + 14;
       });
-      // 한 줄 안내
-      ctx.fillStyle = 'rgba(242,242,244,.55)'; ctx.font = '600 26px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
-      wrapText(ctx, lang === 'en' ? 'Built from both charts — day masters, spouse palaces, element balance and 2027 flow.' : '두 사람의 원국을 실제로 계산한 결과입니다 — 일간·배우자궁·오행 보완·2027 흐름.', x, ky2 + 130, W - 156, 40);
     }
 
     // 푸터
