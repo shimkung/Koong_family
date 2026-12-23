@@ -786,7 +786,7 @@
 
     var weakest = sortedItems[sortedItems.length - 1];
     var tips = [];
-    if (weakest.key === 'day') tips.push(L(lang, '생활 리듬(아침형·야행성, 정리 방식)을 먼저 맞춰 보세요. 작은 규칙 두세 개가 충을 누그러뜨립니다.', 'Align daily rhythms first — two or three small rules soften the clash.'));
+    if (weakest.key === 'day') tips.push(L(lang, '생활 리듬(아침형·야행성, 정리 방식)을 먼저 맞춰 보세요. 작은 규칙 두세 개가 갈등의 불씨를 누그러뜨립니다.', 'Align daily rhythms first — two or three small rules soften the clash.'));
     if (weakest.key === 'stem') tips.push(L(lang, '서로의 말투를 바꿔 주세요. 결론을 서두르지 말고 상대 입장을 한 번 더 확인하는 습관이 좋습니다.', 'Adjust how you say things — confirm each other\u2019s view once more before concluding.'));
     if (weakest.key === 'elements') tips.push(L(lang, '상대가 내게 부족한 오행을 가르쳐 줄 수 있습니다. 함께 하는 취미(운동·요리·여행)로 기운을 나눠 가지세요.', 'Each of you carries an element the other lacks — share it through a hobby you do together.'));
     if (weakest.key === 'year') tips.push(L(lang, '오래된 습관·가족 문화의 차이를 유머로 넘기는 연습이 필요합니다.', 'Use humour for the gaps in habit and family culture.'));

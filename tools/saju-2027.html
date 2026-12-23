@@ -121,7 +121,7 @@
 .sj-svg-defs{position:absolute;width:0;height:0;overflow:hidden}
 .sj-mk{width:64px;height:64px;flex:none;display:block;overflow:visible}
 .sj-app{padding:8px 0 46px}
-.sj-layout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:20px;align-items:start}
+.sj-layout{display:grid;grid-template-columns:352px minmax(0,1fr);gap:20px;align-items:stretch}
 .sj-col{min-width:0}
 .sj-sticky{position:sticky;top:calc(var(--header-h) + 14px)}
 .sj-card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--sj-line);border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:16px;min-width:0}
@@ -239,6 +239,7 @@
 .sj-hero-card__body{min-width:0;flex:1}
 .sj-headline{font-size:1.08rem;font-weight:800;line-height:1.55;color:#fff;margin:4px 0 12px;word-break:keep-all}
 .sj-scores{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.sj-scores__meters{min-width:0}
 .sj-ring{--p:50;--c:#E2FF00;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:conic-gradient(var(--c) calc(var(--p)*1%), rgba(255,255,255,.08) 0);}
 .sj-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#0B0B10}
 .sj-ring__v{position:relative;font-size:1.5rem;font-weight:900;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -342,6 +343,7 @@
   .sj-hero-card{flex-direction:column;align-items:center;text-align:center}
   .sj-hero-card__body{width:100%;text-align:left}
   .sj-scores{grid-template-columns:84px minmax(0,1fr);gap:10px}
+  .sj-sticky{position:static}
   .sj-ring{width:82px;height:82px}
   .sj-two{grid-template-columns:minmax(0,1fr)}
   .sj-compat-top{flex-direction:column;align-items:flex-start}
@@ -861,7 +863,7 @@
 
 <script src="../assets/js/site.js?v=20261223b"></script>
 <script src="../assets/js/saju/saju-core.js?v=20261223a"></script>
-<script src="../assets/js/saju/saju-interpret.js?v=20261223a"></script>
-<script src="../assets/js/saju/saju-2027-app.js?v=20261223a"></script>
+<script src="../assets/js/saju/saju-interpret.js?v=20261223b"></script>
+<script src="../assets/js/saju/saju-2027-app.js?v=20261223b"></script>
 </body>
 </html>

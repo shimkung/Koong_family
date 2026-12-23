@@ -288,11 +288,11 @@
     html += '<div class="sj-hero-card__mk">' + miniMk('sj-mk--hero') + '<span class="sj-hero-card__tag">' + T('2027 도사 멍쿵이', 'Mungkoong the 2027 Sage') + '</span></div>';
     html += '<div class="sj-hero-card__body"><span class="eyebrow">2027 ' + T('정미년 총운', 'Jeongmi Year') + '</span>';
     html += '<p class="sj-headline">' + esc(a.headline) + '</p>';
-    html += '<div class="sj-scores">' + scoreRing(a.scores.total, T('총운', 'Overall')) +
+    html += '<div class="sj-scores">' + scoreRing(a.scores.total, T('총운', 'Overall')) + '<div class="sj-scores__meters">' +
       meter(T('💰 금전운', '💰 Money'), a.scores.money, '#E2FF00') +
       meter(T('💼 직장·사업운', '💼 Career'), a.scores.career, '#2EE6A6') +
       meter(T('💗 연애·결혼운', '💗 Love'), a.scores.love, '#FF7E9D') +
-      meter(T('🩺 건강·컨디션', '🩺 Health'), a.scores.health, '#3CC8F0') + '</div>';
+      meter(T('🩺 건강·컨디션', '🩺 Health'), a.scores.health, '#3CC8F0') + '</div></div>';
     html += '</div></div>';
 
     html += '<div class="sj-card"><h3 class="sj-h3">' + T('🔮 2027 정미년이 내 원국에 들어오는 구조', 'How 2027 丁未 meets your chart') + '</h3>';
@@ -612,6 +612,25 @@
       // 한 줄 헤드라인
       ctx.fillStyle = 'rgba(242,242,244,.86)'; ctx.font = '700 30px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
       y = wrapText(ctx, a.headline, x, y, W - 156, 44);
+
+      // 2027 월별 12개월 미니 차트
+      var cy0 = Math.max(y + 34, 1420);
+      if (cy0 < 1620) {
+        ctx.fillStyle = 'rgba(242,242,244,.6)'; ctx.font = '700 28px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+        ctx.fillText(lang === 'en' ? '2027 MONTHLY FLOW' : '2027 월별 12개월 흐름', x, cy0);
+        var bw = 46, gap = (W - 156 - bw * 12) / 11, baseY = cy0 + 264, maxH = 190;
+        a.months.forEach(function (m, i) {
+          var bh = Math.max(8, Math.round(m.score / 100 * maxH));
+          var bx0 = x + i * (bw + gap), by0 = baseY - bh;
+          var col = m.score >= 72 ? '#E2FF00' : m.score >= 55 ? '#2EE6A6' : m.score >= 42 ? '#F2B441' : '#FF5E4D';
+          ctx.fillStyle = col; roundRect(ctx, bx0, by0, bw, bh, 8); ctx.fill();
+          ctx.fillStyle = 'rgba(242,242,244,.75)'; ctx.font = '700 20px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(String(m.month), bx0 + bw / 2, baseY + 28);
+          ctx.fillStyle = 'rgba(242,242,244,.5)'; ctx.font = '600 16px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+          ctx.fillText(m.pillar, bx0 + bw / 2, baseY + 50);
+          ctx.textAlign = 'left';
+        });
+      }
     } else {
       // 궁합 카드
       ctx.textAlign = 'left';
@@ -669,6 +688,24 @@
         ctx.fillStyle = '#E2FF00'; ctx.fillText(kw, kx2 + 23, ky2 + 40);
         kx2 += tw2 + 12;
       });
+      ky2 += 100;
+      // 함께하기 좋은 달
+      var shared = c.a.top.filter(function (m) { return c.b.top.indexOf(m) >= 0; });
+      var pool = shared.length ? shared : c.a.top.slice(0, 2);
+      ctx.fillStyle = 'rgba(242,242,244,.6)'; ctx.font = '700 28px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText(lang === 'en' ? 'GOOD MONTHS TOGETHER' : '함께하기 좋은 달', x, ky2);
+      var mx = x, my = ky2 + 22;
+      pool.forEach(function (m) {
+        var t = (lang === 'en' ? 'Month ' : '') + m + (lang === 'en' ? '' : '월');
+        ctx.font = '800 34px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+        var w3 = ctx.measureText(t).width + 48;
+        ctx.fillStyle = 'rgba(46,230,166,.14)'; roundRect(ctx, mx, my, w3, 62, 31); ctx.fill();
+        ctx.fillStyle = '#9BF3D4'; ctx.fillText(t, mx + 24, my + 43);
+        mx += w3 + 14;
+      });
+      // 한 줄 안내
+      ctx.fillStyle = 'rgba(242,242,244,.55)'; ctx.font = '600 26px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+      wrapText(ctx, lang === 'en' ? 'Built from both charts — day masters, spouse palaces, element balance and 2027 flow.' : '두 사람의 원국을 실제로 계산한 결과입니다 — 일간·배우자궁·오행 보완·2027 흐름.', x, ky2 + 130, W - 156, 40);
     }
 
     // 푸터
