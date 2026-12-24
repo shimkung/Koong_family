@@ -375,47 +375,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep23',
+    id: 'dongsi-hoga-ep24',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 23화 · 값 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 23 · The Price'
+      ko: '《동시호가》 24화 · 한 자리 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 24 · One Seat'
     },
     desc: {
-      ko: '한 주가 팔리기 시작한다. 회장이 부르고, 부사장이 부르고, 그리고 침묵하던 한도현이 손을 든다. 그가 부른 값은 돈이 아니었다.',
-      en: 'The one share goes up for sale. The chairman bids, the vice president bids, and the silent Han Do-hyun raises his hand. The price he names is not money.'
+      ko: '정관은 바뀌었고, 그 정관을 지킬 자리를 회장이 쥐려 한다. 그가 세아와 한도현에게 내민 두 자리는, 둘 다 한 번 거절했던 것이다.',
+      en: 'The articles have changed, and the chairman reaches for the seats from which they will be kept. The two seats he holds out to Se-ah and Han Do-hyun are each something they once refused.'
     },
-    href: 'novels/dongsi-hoga-ep23.html',
+    href: 'novels/dongsi-hoga-ep24.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '23화 공개', en: 'Ep. 23 out' },
+      { ko: '24화 공개', en: 'Ep. 24 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-24',
+    date: '2026-12-25',
     new: true
   },
   {
-    id: 'taejun-seorin-ep23',
+    id: 'taejun-seorin-ep24',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 23화 · 여덟 살 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 23 · Eight Years Old'
+      ko: '《냉혈의 온도》 24화 · 증인 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 24 · The Witness'
     },
     desc: {
-      ko: '마당 건너 이층 창에 불이 켜져 있었다. 스물아홉 해 전 그 창가에 서 있던 여덟 살의 아이가, 오늘 아침 여섯 번째 증인이 된다.',
-      en: 'A lamp was burning in a second-floor window across the yard. The eight-year-old who stood at that window twenty-nine years ago becomes the sixth witness this morning.'
+      ko: '여섯 번째 증인의 이름이 증인란에 적힌다. 여덟 살이 서 있던 그 창 앞에서 강태준은 아버지와 마주 선다.',
+      en: 'The sixth witness’s name goes into the witness column. Before the window where the eight-year-old stood, Kang Tae-jun stands face to face with his father.'
     },
-    href: 'novels/taejun-seorin-ep23.html',
+    href: 'novels/taejun-seorin-ep24.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '23화 공개', en: 'Ep. 23 out' },
+      { ko: '24화 공개', en: 'Ep. 24 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-24',
+    date: '2026-12-25',
     new: true
   },
   {
