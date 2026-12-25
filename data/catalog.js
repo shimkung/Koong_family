@@ -375,47 +375,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep24',
+    id: 'dongsi-hoga-ep25',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 24화 · 한 자리 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 24 · One Seat'
+      ko: '《동시호가》 25화 · 단서 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 25 · The Proviso'
     },
     desc: {
-      ko: '정관은 바뀌었고, 그 정관을 지킬 자리를 회장이 쥐려 한다. 그가 세아와 한도현에게 내민 두 자리는, 둘 다 한 번 거절했던 것이다.',
-      en: 'The articles have changed, and the chairman reaches for the seats from which they will be kept. The two seats he holds out to Se-ah and Han Do-hyun are each something they once refused.'
+      ko: '정관 제1호 단서를 지우려는 회장에게 필요한 것은 또 한 주와 한 사람의 표. 그 자리에서 도윤이 값을 부른다.',
+      en: 'To erase the proviso the chairman needs one share again, and one man’s votes. There Do-yun names a price.'
     },
-    href: 'novels/dongsi-hoga-ep24.html',
+    href: 'novels/dongsi-hoga-ep25.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '24화 공개', en: 'Ep. 24 out' },
+      { ko: '25화 공개', en: 'Ep. 25 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-25',
+    date: '2026-12-26',
     new: true
   },
   {
-    id: 'taejun-seorin-ep24',
+    id: 'taejun-seorin-ep25',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 24화 · 증인 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 24 · The Witness'
+      ko: '《냉혈의 온도》 25화 · 검은 코트 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 25 · The Black Coat'
     },
     desc: {
-      ko: '여섯 번째 증인의 이름이 증인란에 적힌다. 여덟 살이 서 있던 그 창 앞에서 강태준은 아버지와 마주 선다.',
-      en: 'The sixth witness’s name goes into the witness column. Before the window where the eight-year-old stood, Kang Tae-jun stands face to face with his father.'
+      ko: '그 새벽 이 마당에 온 사람은 강태성 하나가 아니었다. 피 묻은 검은 코트에 얽힌 스물아홉 해의 진실이 드러난다.',
+      en: 'That dawn the one who came to this yard was not Kang Tae-sung alone. The truth of the bloodied black coat comes out.'
     },
-    href: 'novels/taejun-seorin-ep24.html',
+    href: 'novels/taejun-seorin-ep25.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '24화 공개', en: 'Ep. 24 out' },
+      { ko: '25화 공개', en: 'Ep. 25 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-25',
+    date: '2026-12-26',
     new: true
   },
   {
