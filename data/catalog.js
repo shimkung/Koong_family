@@ -375,47 +375,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep25',
+    id: 'dongsi-hoga-ep26',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 25화 · 단서 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 25 · The Proviso'
+      ko: '《동시호가》 26화 · 주주간 계약 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 26 · The Shareholders’ Agreement'
     },
     desc: {
-      ko: '정관 제1호 단서를 지우려는 회장에게 필요한 것은 또 한 주와 한 사람의 표. 그 자리에서 도윤이 값을 부른다.',
-      en: 'To erase the proviso the chairman needs one share again, and one man’s votes. There Do-yun names a price.'
+      ko: '정우진과 한도현이 공동보유자로 묶였다. 한 주가 값이 없어진 자리에서, 세아가 처음으로 자기 값을 부른다.',
+      en: 'Jung Woo-jin and Han Do-hyun are bound as joint holders. Where one share no longer carries a price, Se-ah names her own.'
     },
-    href: 'novels/dongsi-hoga-ep25.html',
+    href: 'novels/dongsi-hoga-ep26.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '25화 공개', en: 'Ep. 25 out' },
+      { ko: '26화 공개', en: 'Ep. 26 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-26',
+    date: '2026-12-27',
     new: true
   },
   {
-    id: 'taejun-seorin-ep25',
+    id: 'taejun-seorin-ep26',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 25화 · 검은 코트 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 25 · The Black Coat'
+      ko: '《냉혈의 온도》 26화 · 아버지의 글씨 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 26 · The Father’s Hand'
     },
     desc: {
-      ko: '그 새벽 이 마당에 온 사람은 강태성 하나가 아니었다. 피 묻은 검은 코트에 얽힌 스물아홉 해의 진실이 드러난다.',
-      en: 'That dawn the one who came to this yard was not Kang Tae-sung alone. The truth of the bloodied black coat comes out.'
+      ko: '문화재청 입회하에 판을 꺼내자, 벽감 안쪽에 오 씨의 마지막 한 줄이 드러난다.',
+      en: 'With the heritage officers present the panel comes out, and behind it lies the last line Mr. Oh left.'
     },
-    href: 'novels/taejun-seorin-ep25.html',
+    href: 'novels/taejun-seorin-ep26.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '25화 공개', en: 'Ep. 25 out' },
+      { ko: '26화 공개', en: 'Ep. 26 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-26',
+    date: '2026-12-27',
     new: true
   },
   {
