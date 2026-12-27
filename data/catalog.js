@@ -375,47 +375,47 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep26',
+    id: 'dongsi-hoga-ep27',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 26화 · 주주간 계약 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 26 · The Shareholders’ Agreement'
+      ko: '《동시호가》 27화 · 열 시 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 27 · Ten O’Clock'
     },
     desc: {
-      ko: '정우진과 한도현이 공동보유자로 묶였다. 한 주가 값이 없어진 자리에서, 세아가 처음으로 자기 값을 부른다.',
-      en: 'Jung Woo-jin and Han Do-hyun are bound as joint holders. Where one share no longer carries a price, Se-ah names her own.'
+      ko: '밤 열 시 회장실에서 회장은 자기 자리를 걸고, 세아는 그 문장을 건다. 한도현이 그 자리를 산다.',
+      en: 'At ten at night the chairman stakes his seat and Se-ah stakes the sentence. Han Do-hyun buys the seat.'
     },
-    href: 'novels/dongsi-hoga-ep26.html',
+    href: 'novels/dongsi-hoga-ep27.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '26화 공개', en: 'Ep. 26 out' },
+      { ko: '27화 공개', en: 'Ep. 27 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-27',
+    date: '2026-12-28',
     new: true
   },
   {
-    id: 'taejun-seorin-ep26',
+    id: 'taejun-seorin-ep27',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 26화 · 아버지의 글씨 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 26 · The Father’s Hand'
+      ko: '《냉혈의 온도》 27화 · 비계 위 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 27 · The Scaffold'
     },
     desc: {
-      ko: '문화재청 입회하에 판을 꺼내자, 벽감 안쪽에 오 씨의 마지막 한 줄이 드러난다.',
-      en: 'With the heritage officers present the panel comes out, and behind it lies the last line Mr. Oh left.'
+      ko: '회장이 말한 다른 사람은 정서하였다. 그 새벽 다섯 시 십 분, 비계 위에는 셋이 있었다.',
+      en: 'The other person the chairman named was his wife. That dawn at five ten there were three on the scaffold.'
     },
-    href: 'novels/taejun-seorin-ep26.html',
+    href: 'novels/taejun-seorin-ep27.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel' },
     meta: [
-      { ko: '26화 공개', en: 'Ep. 26 out' },
+      { ko: '27화 공개', en: 'Ep. 27 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-27',
+    date: '2026-12-28',
     new: true
   },
   {
