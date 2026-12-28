@@ -43,9 +43,9 @@
   --radius-sm:12px;
   --maxw:920px;
   --header-h:64px;
-  --font-body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
-  --font-display:'Gowun Batang','Pretendard Variable',Pretendard,'Apple SD Gothic Neo',serif;
-  --font-latin:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',system-ui,sans-serif;
+  --font-body:'Pretendard Variable',Pretendard,'Noto Sans Thai',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --font-display:'Gowun Batang','Noto Sans Thai','Pretendard Variable',Pretendard,'Apple SD Gothic Neo',serif;
+  --font-latin:'Pretendard Variable',Pretendard,'Noto Sans Thai',-apple-system,'Apple SD Gothic Neo',system-ui,sans-serif;
   --font-mono:'SFMono-Regular',ui-monospace,'Cascadia Mono','D2Coding',Menlo,Consolas,monospace;
 }
 
@@ -565,8 +565,9 @@ td.num{font-family:var(--font-latin);font-size:1.05rem;color:var(--neon-text);le
    12) 2026-11 리뉴얼 — 상단 드롭다운 · KR/EN · 심플 홈 · 언어 블록
    ========================================================================== */
 
-/* 언어 전환: html[data-lang] 에 따라 한쪽만 보인다 (JS 없이도 동작) */
-html[data-lang="en"] .lang-ko{display:none !important}
+/* 언어 전환: html[data-lang] 에 따라 한쪽만 보인다 (JS 없이도 동작)
+   7개 언어(ko·en·ja·zh-CN·zh-TW·es·th) 중 ko 일 때만 .lang-ko, 나머지는 .lang-en(공용/영문) 표시 */
+html:not([data-lang="ko"]) .lang-ko{display:none !important}
 html[data-lang="ko"] .lang-en{display:none !important}
 
 /* 헤더 — 읽을거리 드롭다운 */
@@ -586,12 +587,23 @@ html[data-lang="ko"] .lang-en{display:none !important}
 .subnav a{display:block;padding:10px 12px !important;border-radius:9px !important;font-size:.9rem !important;font-weight:700;color:var(--ink-dim) !important}
 .subnav a:hover{background:rgba(230,126,69,.1) !important;color:var(--neon-text) !important}
 
-/* KR / EN 스위치 */
-.lang-switch{display:flex;align-items:center;gap:3px;margin-left:8px;padding:3px;border:1px solid var(--line);border-radius:999px}
-.lang-switch button{padding:5px 12px;min-width:36px;border-radius:999px;font-family:var(--font-latin);font-size:.86rem;letter-spacing:.04em;color:var(--ink-faint);line-height:1.2}
-.lang-switch button:hover{color:var(--ink)}
-.lang-switch button[aria-pressed="true"]{background:var(--fill);color:var(--neon-ink)}
-.lang-switch span{color:var(--ink-faint);font-size:.75rem;opacity:.6}
+/* 7개 언어 선택기 — 🌐 + compact 드롭다운(네이티브 select) */
+.lang-picker{position:relative;display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:0 10px 0 11px;height:44px;flex:none;
+  border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink-dim);cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+.lang-picker:hover,.lang-picker:focus-within{border-color:var(--line-strong);color:var(--ink);background:var(--panel)}
+.lang-picker__icon{font-size:.92rem;line-height:1;pointer-events:none}
+.lang-picker::after{content:"▾";font-size:.64rem;line-height:1;color:var(--ink-faint);pointer-events:none;margin-left:-2px}
+.lang-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:0;background:transparent;margin:0;padding:0;
+  font-family:var(--font-latin);font-size:.84rem;font-weight:700;letter-spacing:.01em;color:inherit;cursor:pointer;
+  min-height:42px;line-height:1.2;text-align:left}
+.lang-select:focus{outline:none}
+.lang-select option{color:var(--ink);background:#FFFDF9;font-weight:600}
+html[data-lang="th"] body{letter-spacing:0;line-height:1.84;word-break:normal;overflow-wrap:break-word}
+html[data-lang="th"] h1,html[data-lang="th"] h2,html[data-lang="th"] h3,html[data-lang="th"] h4{letter-spacing:0;line-height:1.42}
+/* 일본어·중국어는 단어 단위 keep-all 대신 글자 단위로 자연스럽게 줄바꿈 */
+html[data-lang="ja"] body,html[data-lang="zh-CN"] body,html[data-lang="zh-TW"] body{word-break:normal;overflow-wrap:break-word}
+html[data-lang="ja"] h1,html[data-lang="ja"] h2,html[data-lang="ja"] h3{letter-spacing:0}
 
 /* 심플 홈 */
 .home-head{padding:clamp(34px,6vw,58px) 0 clamp(22px,3vw,30px);border-bottom:1px solid var(--line)}
@@ -614,10 +626,11 @@ html[data-lang="ko"] .lang-en{display:none !important}
   .subnav{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;background:transparent;
     border:0;border-left:2px solid rgba(230,126,69,.35);border-radius:0;margin:0 0 6px 16px;padding:0 0 0 8px;min-width:0}
   .subnav a{padding:9px 10px !important;font-size:.92rem !important}
-  .lang-switch{margin:12px 0 0;align-self:flex-start;border-color:var(--line-strong)}
-  .lang-switch button{padding:7px 14px;font-size:.9rem}
+  .lang-picker{margin:12px 0 0;align-self:flex-start;border-color:var(--line-strong);height:44px;padding:0 13px 0 14px;gap:6px;background:var(--panel)}
+  .lang-picker__icon{font-size:1rem}
+  .lang-select{font-size:.95rem;min-height:42px}
 }
-@media print{html[data-lang="en"] .lang-ko,html[data-lang="ko"] .lang-en{display:none !important}}
+@media print{html:not([data-lang="ko"]) .lang-ko,html[data-lang="ko"] .lang-en{display:none !important}}
 
 /* ==========================================================================
    13) 2026-11 — 6축 성격유형 테스트 (mbti-)
@@ -744,15 +757,18 @@ html[data-lang="ko"] .lang-en{display:none !important}
    메뉴 항목이 6개가 되어 768px 부근에서 KR/EN 스위치가 밀려나지 않도록 좁힌다.
    ========================================================================== */
 @media (max-width:880px) and (min-width:761px){
-  .site-header__inner{gap:10px}
+  .site-header__inner{gap:6px;padding:0 14px}
   .brand__mark{font-size:1.18rem}
   .brand__ko{display:none}
-  .nav{gap:2px}
-  .nav a{padding:8px 8px;font-size:.86rem}
-  .nav-item__link{padding:8px 3px 8px 8px !important}
+  .brand__name{font-size:.78rem;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand__seal{width:30px;height:30px;font-size:.9rem}
+  .nav{gap:1px}
+  .nav a{padding:8px 5px;font-size:.76rem}
+  .nav-item__link{padding:8px 3px 8px 6px !important}
   .nav-item__toggle{width:20px;height:30px}
-  .lang-switch{margin-left:2px;padding:2px}
-  .lang-switch button{padding:4px 9px;min-width:30px;font-size:.8rem}
+  .lang-picker{margin-left:2px;padding:0 7px 0 8px;height:44px;gap:3px}
+  .lang-picker__icon{font-size:.76rem}
+  .lang-select{font-size:.72rem;min-height:42px}
 }
 
 /* ==========================================================================
@@ -907,7 +923,7 @@ html[data-theme="dark-main"] .toast{background:var(--fill);color:var(--neon-ink)
 
 /* 18) 터치 영역·모바일 가독성 보강 */
 @media (max-width:760px){
-  .lang-switch button{min-height:44px;padding:8px 16px}
+  .lang-picker{min-height:44px}
   .site-footer li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
   .site-footer ul{gap:2px}
   .footer-bottom .legal{gap:6px 14px}

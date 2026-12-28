@@ -37,9 +37,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261228c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261228d">
 
 <script type="application/ld+json">
 {
@@ -214,6 +214,7 @@
 #mkApp .rec-badge[hidden]{display:none}
 #mkApp .rec-badge i{width:9px;height:9px;border-radius:50%;background:#ff3b4a;box-shadow:0 0 10px #ff3b4a;animation:mk-blink 1s infinite}
 #mkApp .dock{position:absolute;left:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;box-shadow:0 10px 34px -12px rgba(0,0,0,.85);max-width:calc(100% - 186px)}
+#mkApp .dock__toggle{display:none}
 #mkApp .sliders{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
 #mkApp .sliders label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-dim);font-weight:700;white-space:nowrap}
 #mkApp .sliders input[type=range]{width:96px;accent-color:var(--neon);height:22px;margin:0}
@@ -315,18 +316,18 @@
 @media (max-width:640px){
   #mkApp .warps{flex-wrap:wrap}
   #mkApp .warps button{flex:1 1 auto}
-  html[data-lang="en"] #mkApp .badge__kicker{font-size:7.5px}
-  html[data-lang="en"] #mkApp .badge__zone{font-size:11px}
-  html[data-lang="en"] #mkApp .badge__sub{font-size:8px}
-  html[data-lang="en"] #mkApp .seg button{font-size:9px;padding:7px 4px}
-  html[data-lang="en"] #mkApp .warps button{font-size:8.5px}
-  html[data-lang="en"] #mkApp .acts button{font-size:10px;padding:8px 3px}
+  html:not([data-lang="ko"]) #mkApp .badge__kicker{font-size:7.5px}
+  html:not([data-lang="ko"]) #mkApp .badge__zone{font-size:11px}
+  html:not([data-lang="ko"]) #mkApp .badge__sub{font-size:8px}
+  html:not([data-lang="ko"]) #mkApp .seg button{font-size:9px;padding:7px 4px}
+  html:not([data-lang="ko"]) #mkApp .warps button{font-size:8.5px}
+  html:not([data-lang="ko"]) #mkApp .acts button{font-size:10px;padding:8px 3px}
 }
 @media (max-width:380px){
-  html[data-lang="en"] #mkApp .seg button{font-size:8.5px;padding:7px 3px}
-  html[data-lang="en"] #mkApp .seg{gap:1px}
-  html[data-lang="en"] #mkApp .badge__zone{font-size:10.5px}
-  html[data-lang="en"] #mkApp .badge{padding:7px 8px 7px 6px;gap:5px}
+  html:not([data-lang="ko"]) #mkApp .seg button{font-size:8.5px;padding:7px 3px}
+  html:not([data-lang="ko"]) #mkApp .seg{gap:1px}
+  html:not([data-lang="ko"]) #mkApp .badge__zone{font-size:10.5px}
+  html:not([data-lang="ko"]) #mkApp .badge{padding:7px 8px 7px 6px;gap:5px}
   #mkApp .acts button{font-size:10px;padding:8px 3px}
   html[data-lang="ko"] #mkApp .warps button{font-size:9px}
 }
@@ -338,6 +339,59 @@
   #mkApp .acts button:not(.on):hover{background:rgba(255,255,255,.06);border-color:var(--line)}
 }
 
+/* --------------------------------------------------------------------------
+   모바일(≤760px) HUD 정리 — 기본 접힘 한 줄 바 · 미니맵 축소 · 상단 배지 컴팩트
+   데스크톱(>760px) 레이아웃은 그대로 둔다.
+   -------------------------------------------------------------------------- */
+@media (max-width:760px){
+  /* 캔버스 위 오버레이의 긴 PC 조작 안내문은 숨김(캔버스 아래 설명 문단은 유지) */
+  #mkApp .hint{display:none !important}
+
+  /* 조작 펼치기/접기 토글 */
+  #mkApp .dock__toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;
+    appearance:none;-webkit-appearance:none;border:1px solid rgba(226,255,0,.5);background:rgba(226,255,0,.14);color:var(--neon);
+    font:800 11.5px/1 var(--sans);padding:0 11px;min-height:44px;border-radius:12px;cursor:pointer;white-space:nowrap}
+  #mkApp .dock__toggle::after{content:"▾";font-size:9px;opacity:.85}
+  #mkApp.dock-open .dock__toggle::after{content:"▴"}
+  #mkApp .dock__toggle:active{transform:scale(.95)}
+
+  /* 기본(접힘): 조작 토글 + 먹이 + 부스트만 담긴 얇은 한 줄 */
+  #mkApp .dock{left:10px;bottom:10px;padding:6px 7px;border-radius:16px;gap:5px;
+    flex-direction:row;align-items:center;max-width:calc(100% - 112px);width:auto}
+  #mkApp:not(.dock-open) .warps,
+  #mkApp:not(.dock-open) .sliders{display:none}
+  #mkApp:not(.dock-open) .acts{flex-wrap:nowrap;overflow:visible;gap:5px}
+  #mkApp:not(.dock-open) .acts button{flex:0 0 auto;width:auto;min-height:44px;padding:0 10px;font-size:11.5px;border-radius:12px}
+  #mkApp:not(.dock-open) .acts button:not(#btnFeed):not(#btnBoost){display:none}
+
+  /* 펼침: 구역 칩 · 슬라이더 · 여행자/PNG/녹화/HUD 패널 */
+  #mkApp.dock-open .dock{flex-direction:column;align-items:stretch;padding:8px;gap:6px}
+  #mkApp.dock-open .dock__toggle{width:100%}
+  #mkApp.dock-open .warps{flex-wrap:wrap}
+  #mkApp.dock-open .warps button{flex:1 1 auto;min-height:44px}
+  #mkApp.dock-open .sliders{flex-direction:column;align-items:flex-start;gap:5px}
+  #mkApp.dock-open .sliders label{min-height:28px}
+  #mkApp.dock-open .sliders input[type=range]{width:134px}
+  #mkApp.dock-open .acts{flex-wrap:wrap;overflow:visible}
+  #mkApp.dock-open .acts button{flex:1 1 calc(33.33% - 4px);min-height:44px;padding:8px 4px;font-size:11px}
+
+  /* 미니맵 — 84px로 줄이고 접힌 하단 바 위로 띄운다 (겹침 0) */
+  #mkApp .mini{right:10px;bottom:80px;width:84px;height:84px}
+  #mkApp .mini__n{font-size:8px;top:3px}
+  #mkApp .mk-toast{bottom:132px}
+  #mkApp.dock-open .mk-toast{bottom:296px}
+
+  /* 상단 배지·모드 버튼 컴팩트 */
+  #mkApp .hud-tl{left:8px;top:8px;max-width:calc(100% - 150px)}
+  #mkApp .hud-tr{right:8px;top:8px;gap:5px}
+  #mkApp .badge{padding:6px 9px 6px 7px;border-radius:12px;gap:6px}
+  #mkApp .badge__kicker{font-size:7.5px;margin-bottom:1px}
+  #mkApp .badge__zone{font-size:12px}
+  #mkApp .badge__sub{font-size:8.5px}
+  #mkApp .seg{padding:2px;border-radius:11px}
+  #mkApp .seg button{padding:6px 5px;font-size:9px;min-height:32px;gap:2px;border-radius:9px}
+  #mkApp .rec-badge{top:52px;font-size:10.5px;padding:6px 11px}
+}
 </style>
 </head>
 
@@ -358,10 +412,17 @@
       <a href="../novels/index.html" data-ko="소설" data-en="Novels">소설</a>
       <a href="../index.html?cat=read" data-ko="읽을거리" data-en="Reading">읽을거리</a>
       <a href="../about.html" data-ko="소개" data-en="About">소개</a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang-btn="ko" aria-pressed="true">KR</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <div class="lang-picker">
+        <span class="lang-picker__icon" aria-hidden="true">🌐</span>
+        <select id="siteLang" class="lang-select" autocomplete="off" aria-label="언어" data-ko-aria="언어" data-en-aria="Language">
+          <option value="ko" lang="ko">한국어</option>
+          <option value="en" lang="en">English</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+          <option value="zh-TW" lang="zh-TW">繁體中文</option>
+          <option value="es" lang="es">Español</option>
+          <option value="th" lang="th">ไทย</option>
+        </select>
       </div>
     </nav>
   </div>
@@ -439,6 +500,7 @@
           <div class="rec-badge" id="recBadge" hidden><i></i>REC <b id="recTime">00:00</b></div>
 
           <div class="dock glass">
+            <button type="button" id="dockToggle" class="dock__toggle" aria-expanded="false" aria-controls="warpRow" data-ko="🎛️ 조작" data-en="🎛️ Controls">🎛️ 조작</button>
             <div class="warps" id="warpRow" role="group" aria-label="구역 빠른 이동" data-ko-aria="구역 빠른 이동" data-en-aria="Quick warp to a zone">
               <button type="button" data-warp="city" class="on" data-ko="🏙️ 도시" data-en="🏙️ City">🏙️ 도시</button>
               <button type="button" data-warp="ocean" data-ko="🌊 바다" data-en="🌊 Ocean">🌊 바다</button>
@@ -962,11 +1024,10 @@
         <a class="brand" href="../index.html" aria-label="쿵쿵 놀이터 홈" data-ko-aria="쿵쿵 놀이터 홈" data-en-aria="KoongKoong Playground home">
           <span class="brand__seal" aria-hidden="true">쿵</span><span class="brand__name"><span class="lang-ko">쿵쿵 놀이터</span><span class="lang-en">KoongKoong Playground</span></span>
         </a>
-        <p class="lang-ko">설치 없이 브라우저에서 바로 즐기는 게임과 심리테스트, 연재 소설, 3D 도구, 읽을거리를 한 사람이 직접 만들고 운영합니다.</p>
-        <p class="lang-en">Games, personality tests, serial novels, 3D tools and reading — all made and run by one creator, playable right in your browser.</p>
+        <p class="footer-brand__desc" data-ko="설치 없이 브라우저에서 바로 즐기는 게임과 심리테스트, 연재 소설, 3D 도구, 읽을거리를 한 사람이 직접 만들고 운영합니다." data-en="Games, personality tests, serial novels, 3D tools and reading — all made and run by one creator, playable right in your browser.">설치 없이 브라우저에서 바로 즐기는 게임과 심리테스트, 연재 소설, 3D 도구, 읽을거리를 한 사람이 직접 만들고 운영합니다.</p>
       </div>
       <div>
-        <h4>Play</h4>
+        <h4 data-ft="play">Play</h4>
         <ul>
           <li><a href="../index.html?cat=game" data-ko="미니게임" data-en="Mini games">미니게임</a></li>
           <li><a href="../index.html?cat=test" data-ko="심리테스트" data-en="Personality tests">심리테스트</a></li>
@@ -976,7 +1037,7 @@
         </ul>
       </div>
       <div>
-        <h4>Read</h4>
+        <h4 data-ft="read">Read</h4>
         <ul>
           <li><a href="../novels/index.html" data-ko="쿵소설" data-en="Koong Novels">쿵소설</a></li>
           <li><a href="../index.html?cat=read" data-ko="읽을거리" data-en="Reading">읽을거리</a></li>
@@ -985,7 +1046,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-ft="contact">Contact</h4>
         <ul>
           <li><a class="footer-mail" href="mailto:osy500133@gmail.com">osy500133@gmail.com</a></li>
           <li><a href="../contact.html" data-ko="문의하기" data-en="Contact">문의하기</a></li>
@@ -1007,7 +1068,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261228b"></script>
+<script src="../assets/js/site.js?v=20261228d"></script>
 <script>
 
 /* ============================================================================
@@ -1019,7 +1080,7 @@
    ========================================================================== */
 window.__bootFail = function () {
   var s = document.getElementById('bootS');
-  var _en = document.documentElement.getAttribute('data-lang') === 'en';
+  var _en = document.documentElement.getAttribute('data-lang') !== 'ko';
   if (s) s.innerHTML = _en
     ? 'Could not load the 3D engine (Three.js).<br>Check your internet connection and reload the page.'
     : 'Three.js를 불러오지 못했어요.<br>인터넷 연결을 확인하고 페이지를 새로고침해 주세요.';
@@ -1033,7 +1094,7 @@ window.__startApp = function () {
   } catch (err) {
     try { console.error(err); } catch (e) {}
     var s = document.getElementById('bootS');
-    if (s) s.textContent = (document.documentElement.getAttribute('data-lang') === 'en' ? 'Error while starting: ' : '시작 중 오류가 났어요: ') + (err && err.message ? err.message : err);
+    if (s) s.textContent = (document.documentElement.getAttribute('data-lang') !== 'ko' ? 'Error while starting: ' : '시작 중 오류가 났어요: ') + (err && err.message ? err.message : err);
   }
 
   function main() {
@@ -1042,7 +1103,7 @@ window.__startApp = function () {
     var appRoot = $('mkApp');
     function vw() { return (appRoot && appRoot.clientWidth) || window.innerWidth; }
     function vh() { return (appRoot && appRoot.clientHeight) || window.innerHeight; }
-    function isEN() { return document.documentElement.getAttribute('data-lang') === 'en'; }
+    function isEN() { return document.documentElement.getAttribute('data-lang') !== 'ko'; }
     function L(ko, en) { return isEN() ? en : ko; }
     function moodLabel() { return isEN() ? MOOD_DEFS[currentMood].labelEn : MOOD_DEFS[currentMood].label; }
     function zoneFile() { var zi = ZONE_INFO[zoneCur]; return isEN() ? zi.fileEn : zi.file; }
@@ -3308,6 +3369,15 @@ window.__startApp = function () {
     });
     btnHud.addEventListener('click', function () { appRoot.classList.add('hud-off'); });
     btnHudShow.addEventListener('click', function () { appRoot.classList.remove('hud-off'); });
+
+    /* 모바일: 조작 패널 접기/펼치기 (데스크톱에서는 토글 버튼이 숨겨져 있다) */
+    var dockToggle = $('dockToggle');
+    if (dockToggle) {
+      dockToggle.addEventListener('click', function () {
+        var open = appRoot.classList.toggle('dock-open');
+        dockToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
 
     /* ------------------------------------------------------------------ 16. PNG 스냅샷 */
     function takeSnapshot() {
