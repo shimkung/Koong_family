@@ -593,7 +593,7 @@ html[data-lang="ko"] .lang-en{display:none !important}
   transition:border-color .15s ease,color .15s ease,background .15s ease}
 .lang-picker:hover,.lang-picker:focus-within{border-color:var(--line-strong);color:var(--ink);background:var(--panel)}
 .lang-picker__icon{font-size:.92rem;line-height:1;pointer-events:none}
-.lang-picker::after{content:"▾";font-size:.64rem;line-height:1;color:var(--ink-faint);pointer-events:none;margin-left:-2px}
+.lang-picker::after{content:"▾";font-size:.64rem;line-height:1;color:var(--ink-faint);pointer-events:none;margin-left:1px}
 .lang-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:0;background:transparent;margin:0;padding:0;
   font-family:var(--font-latin);font-size:.84rem;font-weight:700;letter-spacing:.01em;color:inherit;cursor:pointer;
   min-height:42px;line-height:1.2;text-align:left}
