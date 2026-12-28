@@ -760,7 +760,7 @@ html[data-lang="ko"] .lang-en{display:none !important}
    ========================================================================== */
 
 /* 브랜드 — 한지 도장 마크 + 한 줄 이름 */
-.brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;line-height:1}
+.brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;line-height:1;min-height:44px}
 .brand__seal{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
   background:var(--neon);color:var(--ink);font-weight:900;font-size:.98rem;letter-spacing:0;
   box-shadow:inset 0 0 0 1px rgba(160,70,20,.2)}
@@ -820,7 +820,7 @@ html[data-lang="ko"] .lang-en{display:none !important}
 .search input::placeholder{color:var(--ink-faint);opacity:1}
 .search input:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(230,126,69,.18)}
 .catalog .filters{margin-bottom:16px}
-.catalog .filter{min-height:40px;padding:6px 14px;font-size:.9rem;box-shadow:0 1px 0 rgba(70,50,25,.04)}
+.catalog .filter{min-height:44px;padding:6px 15px;font-size:.9rem;box-shadow:0 1px 0 rgba(70,50,25,.04)}
 .catalog .filter b{font-family:var(--font-body);font-size:.86rem;font-weight:800;opacity:.62}
 .catalog .filter[aria-pressed="true"] b{opacity:.85}
 
@@ -904,3 +904,15 @@ html[data-theme="dark-main"] .toast{background:var(--fill);color:var(--neon-ink)
 .prose a.btn--neon,.prose a.btn--neon:hover{color:var(--neon-ink)}
 .prose a.btn--ghost,.prose a.btn--ghost:hover{color:var(--ink)}
 .prose a.btn--ghost:hover{border-color:var(--neon);background:var(--neon-soft)}
+
+/* 18) 터치 영역·모바일 가독성 보강 */
+@media (max-width:760px){
+  .lang-switch button{min-height:44px;padding:8px 16px}
+  .site-footer li a{display:inline-flex;align-items:center;min-height:44px;padding:2px 0}
+  .site-footer ul{gap:2px}
+  .footer-bottom .legal{gap:6px 14px}
+  .footer-bottom .legal a{display:inline-flex;align-items:center;min-height:44px}
+  .footer-bottom .legal a{padding:0 2px}
+  .nav a{min-height:44px;display:flex;align-items:center}
+}
+.footer-bottom .legal a{padding:4px 0}
