@@ -5,10 +5,11 @@
    실제 HTML 파일을 해당 폴더(games/ · tools/ · tests/ · articles/)에 만들면
    메인 화면 카드 그리드와 카테고리 필터에 자동으로 나타납니다.
 
-   cat  : 'game' | 'tool' | 'test' | 'novel' | 'drama' | 'book' | 'ai'
+   cat  : 'game' | 'tool' | 'test' | 'saju' | 'novel' | 'drama' | 'book' | 'ai' | 'gift'
    title/desc/tag/meta : { ko: '…', en: '…' } 두 언어를 함께 적습니다.
    date : YYYY-MM-DD (최신 항목이 위로 오도록 정렬됩니다)
-   new  : true 이면 카드 배지가 살짝 빛납니다.
+   new  : true 이고 가장 최근 날짜에서 7일 안이면 목록 카드에 NEW 배지가 붙습니다.
+   featured : true 로 지정한 항목이 메인 '대표 신작' 카드가 됩니다(없으면 최신 new 항목, 연재 소설 제외).
    ========================================================================== */
 window.KOONG_CATALOG = [
   {

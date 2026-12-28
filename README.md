@@ -5,7 +5,8 @@
 
 - **사이트 주소**: https://beathousemusic.today/
 - **저장소**: https://github.com/shimkung/Koong_family
-- **테마**: 검은 바탕(`#09090B`) + 형광 노랑(`#E2FF00`)
+- **테마**: 한지 느낌의 미색 바탕(`#F7F3EA`) + 연주황 포인트(`#E67E45` / 진한 테라코타 `#BF5520`)
+  - 다크 네온 게임·3D 도구·일부 테스트는 `<html data-theme="dark-main">` 로 표시해 두면 헤더·푸터만 한지 톤을 쓰고 본문(게임 캔버스)은 기존 어두운 토큰을 그대로 유지합니다.
 
 > 🌐 사이트는 커스텀 도메인 **`beathousemusic.today`** 로 서비스되고, 루트(`/`)에서 바로 열립니다.
 > 링크·canonical·og:url·sitemap에는 항상 `https://beathousemusic.today/` 기준으로 적어 주세요.
@@ -18,7 +19,7 @@
 
 ```
 .
-├─ index.html                      메인 (짧은 소개 · 카드 그리드 · 카테고리 필터)
+├─ index.html                      메인 (한지 단일 컬럼 포털 — 한 줄 소개 · 대표 신작 카드 · 카테고리 필터 · 검색 · 목록)
 ├─ about.html                      소개
 ├─ privacy.html                    개인정보처리방침 (AdSense 쿠키·맞춤광고 안내 포함)
 ├─ terms.html                      이용약관
@@ -29,7 +30,7 @@
 │   └─ catalog.js                  ★ 콘텐츠 목록 (여기만 고치면 메인 카드가 바뀝니다)
 ├─ assets/
 │   ├─ css/style.css               공용 디자인
-│   └─ js/site.js                  메뉴 · 카드 렌더 · 필터
+│   └─ js/site.js                  메뉴 · 대표 신작 카드 · 필터/검색/목록 렌더 · KR/EN
 │      js/ksbti-engine.js          K-SBTI 생존유형 테스트 엔진
 │      js/dopamine-2027-data.js    2027 내 뇌 사용설명서 · 도파민 공략집 데이터 (16문항·12유형)
 │      js/dopamine-2027-engine.js  2027 내 뇌 사용설명서 · 도파민 공략집 엔진
@@ -76,7 +77,8 @@
   href: 'games/my-new-game.html', // 최상위 기준 경로
   tag: { ko: '무료 게임', en: 'Free game' },
   meta: [{ ko: '1인 플레이', en: 'Single player' }, { ko: '모바일 지원', en: 'Mobile' }],
-  date: '2026-12-01'              // 최신 날짜가 위로 정렬됨
+  date: '2026-12-01',             // 최신 날짜가 위로 정렬됨 (최근 7일 신작에만 NEW 배지)
+  featured: true                  // (선택) 메인의 대표 신작 카드로 지정. 없으면 가장 최근 new 항목(연재 소설 제외)이 자동 선택됨
 }
 ```
 
