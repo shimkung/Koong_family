@@ -27,23 +27,23 @@ window.KOONG_CATALOG = [
       th: '🛋️ โซฟาตัวนี้ขึ้นลิฟต์ได้ไหม? — เกมปริศนากายภาพ 3D ผลัก หมุน เอียง'
     },
     desc: {
-      ko: '2인용 소파, 민트 양문형 냉장고, L자 코너 소파, 퀸 매트리스, 업라이트 피아노를 밀고 돌리고 기울여 좁은 엘리베이터 문을 통과시키는 무료 3D 퍼즐. 진짜 3D 박스 충돌로 ㄱ자 소파가 문틀에 끼고 걸리고, 긁힘 0회로 별 3개에 도전! 3/4·탑뷰·엘베 안 시점과 드래그 회전, 모바일 하단 독 조작, 7개 언어를 지원합니다.',
-      en: 'A free 3D physics puzzle: push, turn and tilt a cozy two-seater, a mint French-door fridge, a real L-shaped corner sofa, a queen mattress and an upright piano through a tight elevator door. True 3D box collision, scratch-free three-star runs, 3/4, top and inside-elevator views, drag-to-orbit, mobile dock controls and 7 languages.',
-      ja: '2人掛けソファ、ミントの観音開き冷蔵庫、L字コーナーソファ、クイーンマットレス、アップライトピアノを押して・回して・傾けて、狭いエレベーターの扉を通す無料3Dパズル。本物の3Dボックス衝突でL字ソファが扉枠に引っかかり、キズ0回で星3つに挑戦！3/4・真上・かご内の視点とドラッグ回転、モバイル下部ドック操作、7言語対応。',
-      'zh-CN': '把双人沙发、薄荷绿对开门冰箱、L 型转角沙发、Queen 床垫和立式钢琴推一推、转一转、倾一倾，穿过狭窄电梯门的免费 3D 物理益智游戏。真实 3D 盒体碰撞，让 L 型沙发真的会卡在门框上；零刮痕挑战三星！支持 3/4、俯视、轿厢内视角与拖动旋转，手机底部操控区，7 种语言。',
-      'zh-TW': '把雙人沙發、薄荷綠對開門冰箱、L 型轉角沙發、Queen 床墊和直立式鋼琴推一推、轉一轉、傾一傾，穿過狹窄電梯門的免費 3D 物理益智遊戲。真實 3D 盒體碰撞，讓 L 型沙發真的會卡在門框上；零刮痕挑戰三星！支援 3/4、俯視、轎廂內視角與拖動旋轉，手機底部操控區，7 種語言。',
-      es: 'Puzle físico 3D gratis: empuja, gira e inclina un sofá de dos plazas, una nevera menta, un sofá esquinero en L de verdad, un colchón queen y un piano vertical para cruzar una puerta de ascensor estrecha. Colisiones 3D reales, retos sin rasguños de tres estrellas, vistas 3/4, cenital y desde el ascensor, cámara arrastrable, controles táctiles y 7 idiomas.',
-      th: 'เกมปริศนากายภาพ 3D ฟรี ผลัก หมุน และเอียงโซฟาสองที่นั่ง ตู้เย็นประตูคู่สีมินต์ โซฟามุมรูปตัวแอล ที่นอนควีน และเปียโนตั้งพื้น ให้ผ่านประตูลิฟต์แคบ ๆ ระบบชนกล่อง 3D จริง โซฟาตัวแอลติดกรอบประตูได้จริง ลุ้นสามดาวแบบไม่มีรอยขีด มุมมอง 3/4 ด้านบน และในลิฟต์ ลากหมุนกล้อง ปุ่มบังคับด้านล่างบนมือถือ รองรับ 7 ภาษา'
+      ko: '소파·협탁·서랍장·원목 책상·책장부터 양문형 냉장고·L자 코너 소파·세탁기·TV 거실장, 퀸·킹 매트리스·전신거울·옷장·대형 액자·철제 선반·업라이트 피아노까지 50가지 가구를 밀고 돌리고 기울여 좁은 엘리베이터 문을 통과시키는 무료 3D 퍼즐. 5개 구간 50개 스테이지 — 복도의 기둥·화분·신발장·택배 더미도 실제 충돌 박스로 피해 가야 하고, 긁힘 0회로 별 3개에 도전! 3/4·탑뷰·엘베 안 시점과 드래그 회전, 모바일 하단 독 조작, 7개 언어를 지원합니다.',
+      en: 'A free 3D physics puzzle: push, turn and tilt 50 pieces — sofas, nightstand, drawer chest, desk, bookshelf, fridge, L-corner sofa, corner desk, washer, TV console, queen/king mattress, mirror, wardrobe, framed picture, steel shelf and upright piano — through tight elevator doors. 50 stages in five tiers, real 3D box collision (including pillars, plant pots, shoe cabinets and parcel stacks in the hall), scratch-free three-star runs, 3/4, top and inside-elevator views, drag-to-orbit, mobile dock controls and 7 languages.',
+      ja: 'ソファ・サイドテーブル・引き出し・書斎机・本棚から、観音開き冷蔵庫・L字コーナーソファ・洗濯機・TVボード、クイーン/キングマットレス・姿見・ワードローブ・額縁・スチール棚・アップライトピアノまで、50種の家具を押して・回して・傾けて狭いエレベーターの扉を通す無料3Dパズル。5段階・50ステージ、廊下の柱・鉢植え・靴箱・宅配の山も本物の衝突ボックス。キズ0回で星3つに挑戦！3/4・真上・かご内の視点とドラッグ回転、モバイル下部ドック操作、7言語対応。',
+      'zh-CN': '把沙发、床头柜、抽屉柜、书桌、书架、对开门冰箱、L 型转角沙发、转角书桌、洗衣机、电视柜、Queen/King 床垫、全身镜、衣柜、大画框、钢制置物架、立式钢琴等 50 件家具推一推、转一转、倾一倾，穿过狭窄电梯门的免费 3D 物理益智游戏。5 个区间 50 个关卡，走廊里的柱子、盆栽、鞋柜、快递堆也是真实碰撞盒；零刮痕挑战三星！支持 3/4、俯视、轿厢内视角与拖动旋转，手机底部操控区，7 种语言。',
+      'zh-TW': '把沙發、床頭櫃、抽屜櫃、書桌、書架、對開門冰箱、L 型轉角沙發、轉角書桌、洗衣機、電視櫃、Queen/King 床墊、全身鏡、衣櫃、大畫框、鋼製置物架、直立式鋼琴等 50 件家具推一推、轉一轉、傾一傾，穿過狹窄電梯門的免費 3D 物理益智遊戲。5 個區間 50 個關卡，走廊裡的柱子、盆栽、鞋櫃、快遞堆也是真實碰撞盒；零刮痕挑戰三星！支援 3/4、俯視、轎廂內視角與拖動旋轉，手機底部操控區，7 種語言。',
+      es: 'Puzle físico 3D gratis: empuja, gira e inclina 50 piezas — sofás, mesilla, cómoda, escritorio, estantería, nevera, sofá en L, mesa esquinera, lavadora, mueble de TV, colchón queen/king, espejo, armario, cuadro, estante metálico y piano vertical — para cruzar puertas de ascensor estrechas. 50 fases en cinco tramos, colisiones 3D reales (también con pilares, macetas, zapateros y paquetes del pasillo), retos sin rasguños de tres estrellas, vistas 3/4, cenital y desde el ascensor, cámara arrastrable, controles táctiles y 7 idiomas.',
+      th: 'เกมปริศนากายภาพ 3D ฟรี ผลัก หมุน และเอียงเฟอร์นิเจอร์ 50 ชิ้น ตั้งแต่โซฟา โต๊ะข้าง ตู้ลิ้นชัก โต๊ะเขียนหนังสือ ชั้นหนังสือ ตู้เย็น โซฟามุมตัวแอล โต๊ะมุม เครื่องซักผ้า ชั้นวางทีวี ที่นอนควีน/คิง กระจก ตู้เสื้อผ้า กรอบรูป ชั้นเหล็ก เปียโนตั้งพื้น ให้ผ่านประตูลิฟต์แคบ ๆ 50 ด่านใน 5 ช่วง ระบบชนกล่อง 3D จริง รวมถึงเสา กระถาง ตู้รองเท้า และกองพัสดุในทางเดิน ลุ้นสามดาวแบบไม่มีรอยขีด มุมมอง 3/4 ด้านบน และในลิฟต์ ลากหมุนกล้อง ปุ่มบังคับด้านล่างบนมือถือ รองรับ 7 ภาษา'
     },
     href: 'games/sofa-elevator.html',
     tag: { ko: '무료 3D 퍼즐', en: 'Free 3D Physics Puzzle', ja: '無料3Dパズル', 'zh-CN': '免费 3D 益智游戏', 'zh-TW': '免費 3D 益智遊戲', es: 'Puzle físico 3D gratis', th: 'เกมปริศนา 3D ฟรี' },
     meta: [
       { ko: '밀고·돌리고·기울이기', en: 'Push · turn · tilt' },
-      { ko: '5개 스테이지 · 보스 피아노', en: '5 stages · piano boss' },
-      { ko: '3/4·탑뷰·엘베 안 시점', en: '3/4, top & cab views' },
-      { ko: '모바일 독 · 7개 언어', en: 'Mobile dock · 7 languages' }
+      { ko: '5개 구간 50스테이지', en: '50 stages in 5 tiers' },
+      { ko: '복도 장애물 · 기울이기', en: 'Hall obstacles · tilt' },
+      { ko: '3/4·탑뷰·엘베 안 시점', en: '3/4, top & cab views' }
     ],
-    date: '2026-12-28',
+    date: '2026-12-29',
     new: true,
     featured: true
   },
