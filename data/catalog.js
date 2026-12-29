@@ -571,67 +571,67 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep28',
+    id: 'dongsi-hoga-ep29',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 28화 · 위약금 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 28 · The Penalty',
-      ja: '『同時呼値』第28話・違約金 — ソ・ドユン ♥ ムン・セア',
-      'zh-CN': '《同时竞价》第 28 话 · 违约金 — 徐道允 ♥ 文世雅',
-      'zh-TW': '《同時競價》第 28 話 · 違約金 — 徐道允 ♥ 文世雅',
-      es: '«The Closing Call» Ep. 28 · La penalización — Seo Do-yun ♥ Moon Se-ah',
-      th: '“The Closing Call” ตอนที่ 28 · ค่าปรับ — ซอโดยุน ♥ มุนเซอา'
+      ko: '《동시호가》 29화 · 아들의 자리 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 29 · The Son’s Seat',
+      ja: '『同時呼値』第29話・息子の席 — ソ・ドユン ♥ ムン・セア',
+      'zh-CN': '《同时竞价》第 29 话 · 儿子的位子 — 徐道允 ♥ 文世雅',
+      'zh-TW': '《同時競價》第 29 話 · 兒子的位子 — 徐道允 ♥ 文世雅',
+      es: '«The Closing Call» Ep. 29 · El sillón del hijo — Seo Do-yun ♥ Moon Se-ah',
+      th: '“The Closing Call” ตอนที่ 29 · เก้าอี้ของลูกชาย — ซอโดยุน ♥ มุนเซอา'
     },
     desc: {
-      ko: '정우진은 이십억을 낼 수 있다고 말한다. 그리고 그날 오후, 회장은 아들을 이사 후보에 올린다.',
-      en: 'Jung Woo-jin says he can pay two billion. That afternoon the chairman puts his son up for the board.',
-      ja: 'チョン・ウジンは二十億を払えると言う。そしてその日の午後、会長は息子を理事候補に上げる。',
-      'zh-CN': '郑宇镇说自己付得起二十亿。当天下午，会长把儿子推上了理事候选人名单。',
-      'zh-TW': '鄭宇鎮說自己付得起二十億。當天下午，會長把兒子推上了理事候選人名單。',
-      es: 'Jung Woo-jin dice que puede pagar dos mil millones. Esa tarde el presidente postula a su hijo para el consejo.',
-      th: 'ช็องอูจินบอกว่าเขาจ่ายสองพันล้านได้ บ่ายวันนั้นเอง ประธานก็เสนอชื่อลูกชายเป็นกรรมการ'
+      ko: '회장이 아들에게 내민 것은 세아의 자리였다. 상장회사의 이사는, 소집통지로 알린 이름 중에서만 뽑을 수 있다.',
+      en: 'What the chairman held out to his son was Se-ah’s seat. A listed company can elect a director only from a name it has notified.',
+      ja: '会長が息子に差し出したのはセアの席だった。上場会社の取締役は、招集通知で知らせた名前の中からしか選べない。',
+      'zh-CN': '会长递给儿子的，是世雅的位子。上市公司的董事，只能从召集通知所告知的名字中选出。',
+      'zh-TW': '會長遞給兒子的，是世雅的位子。上市公司的董事，只能從召集通知所告知的名字中選出。',
+      es: 'Lo que el presidente ofreció a su hijo era el sillón de Se-ah. Una sociedad cotizada solo puede elegir consejero entre los nombres notificados en la convocatoria.',
+      th: 'สิ่งที่ประธานยื่นให้ลูกชายคือเก้าอี้ของเซอา บริษัทจดทะเบียนเลือกกรรมการได้จากชื่อที่แจ้งในหนังสือเรียกประชุมเท่านั้น'
     },
-    href: 'novels/dongsi-hoga-ep28.html',
+    href: 'novels/dongsi-hoga-ep29.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '28화 공개', en: 'Ep. 28 out' },
+      { ko: '29화 공개', en: 'Ep. 29 out' },
       { ko: '총 60화 예정', en: '60 planned' },
-      { ko: '약 8분', en: '8 min' }
+      { ko: '약 9분', en: '9 min' }
     ],
-    date: '2026-12-29',
+    date: '2026-12-30',
     new: true
   },
   {
-    id: 'taejun-seorin-ep28',
+    id: 'taejun-seorin-ep29',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 28화 · 본 것 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 28 · What She Saw',
-      ja: '『冷血の温度』第28話・見たもの — カン・テジュン ♥ オ・ソリン',
-      'zh-CN': '《冷血的温度》第 28 话 · 所见 — 姜泰俊 ♥ 吴瑞琳',
-      'zh-TW': '《冷血的溫度》第 28 話 · 所見 — 姜泰俊 ♥ 吳瑞琳',
-      es: '«La temperatura de la sangre fría» Ep. 28 · Lo que ella vio — Kang Tae-jun ♥ Oh Seo-rin',
-      th: '“The Temperature of Cold Blood” ตอนที่ 28 · สิ่งที่เธอเห็น — คังแทจุน ♥ โอซอริน'
+      ko: '《냉혈의 온도》 29화 · 창 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 29 · The Window',
+      ja: '『冷血の温度』第29話・窓 — カン・テジュン ♥ オ・ソリン',
+      'zh-CN': '《冷血的温度》第 29 话 · 窗 — 姜泰俊 ♥ 吴瑞琳',
+      'zh-TW': '《冷血的溫度》第 29 話 · 窗 — 姜泰俊 ♥ 吳瑞琳',
+      es: '«La temperatura de la sangre fría» Ep. 29 · La ventana — Kang Tae-jun ♥ Oh Seo-rin',
+      th: '“The Temperature of Cold Blood” ตอนที่ 29 · หน้าต่าง — คังแทจุน ♥ โอซอริน'
     },
     desc: {
-      ko: '세 살의 기억이 돌아온다. 회장이 손을 놓은 뒤, 어머니가 아버지 손을 잡았고, 아버지가 그 손을 놓았다.',
-      en: 'A three-year-old memory returns. After the chairman let go, her mother caught her father’s hand — and her father let go of hers.',
-      ja: '三歳の記憶が戻る。会長が手を離したあと、母が父の手をつかみ、父はその手を離した。',
-      'zh-CN': '三岁时的记忆回来了。会长松手之后，母亲抓住了父亲的手，而父亲又松开了母亲的手。',
-      'zh-TW': '三歲時的記憶回來了。會長鬆手之後，母親抓住了父親的手，而父親又鬆開了母親的手。',
-      es: 'Vuelve un recuerdo de los tres años. Tras soltar el presidente, su madre atrapó la mano del padre, y el padre soltó la de ella.',
-      th: 'ความทรงจำวัยสามขวบกลับมา หลังประธานปล่อยมือ แม่คว้ามือพ่อไว้ และพ่อก็ปล่อยมือแม่'
+      ko: '그 새벽 이층 창의 불을 켠 사람도, 여덟 살을 창턱에 올려놓은 사람도 어머니였다.',
+      en: 'Both the one who lit the second-floor window that dawn and the one who set the eight-year-old on its ledge were his mother.',
+      ja: 'その夜明け、二階の窓に明かりをつけたのも、八歳を窓辺に立たせたのも母だった。',
+      'zh-CN': '那天凌晨点上二楼窗灯的，把八岁的孩子抱上窗台的，都是母亲。',
+      'zh-TW': '那天凌晨點上二樓窗燈的，把八歲的孩子抱上窗台的，都是母親。',
+      es: 'Quien encendió la luz de la ventana del segundo piso esa madrugada y quien subió al niño de ocho años al alféizar fue su madre.',
+      th: 'คนที่เปิดไฟหน้าต่างชั้นสองเช้าวันนั้น และคนที่ยกเด็กแปดขวบขึ้นขอบหน้าต่าง คือแม่ของเขา'
     },
-    href: 'novels/taejun-seorin-ep28.html',
+    href: 'novels/taejun-seorin-ep29.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '28화 공개', en: 'Ep. 28 out' },
+      { ko: '29화 공개', en: 'Ep. 29 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-29',
+    date: '2026-12-30',
     new: true
   },
   {
