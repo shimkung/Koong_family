@@ -950,6 +950,66 @@ function pureApply(st, action, stage) {
   return { ok: true, blocked: false, noop: false, state: ns, success: isGoal(ns, stage) };
 }
 
+/* =========================================================
+   3-b) 화면 기준 입력 — 카메라가 보는 방향을 XZ 바닥 평면에 투영
+        (pureApply는 월드 축 고정 동작으로 그대로 두고, 입력 매핑만 여기서 분리)
+   ========================================================= */
+let _camDirV = null, _camUpV = null;
+const AXIS_SNAP_DEG = 30;   // 카메라 전방이 월드 축에서 이 각도 안이면 축으로 스냅
+
+function screenAxes() {
+  // 기본값: +z가 화면 위, -x가 화면 오른쪽 (이 게임 카메라의 기본 자세)
+  let fx = 0, fz = 1, rx = -1, rz = 0, raw = false;
+  if (camera && THREE) {
+    if (!_camDirV) { _camDirV = new THREE.Vector3(); _camUpV = new THREE.Vector3(); }
+    camera.updateMatrixWorld();
+    camera.getWorldDirection(_camDirV);
+    let ax = _camDirV.x, az = _camDirV.z;
+    let len = Math.sqrt(ax * ax + az * az);
+    if (len < 0.25) {
+      // 탑다운처럼 카메라가 거의 수직으로 내려다볼 때: 카메라 up 벡터를 XZ에 투영해 forward로 사용
+      _camUpV.set(0, 1, 0).applyQuaternion(camera.quaternion);
+      ax = _camUpV.x; az = _camUpV.z;
+      len = Math.sqrt(ax * ax + az * az);
+    }
+    if (len > 1e-4) {
+      ax /= len; az /= len;
+      // 전방의 XZ 방향각(0°=+z, +90°=+x). 월드 축과 30° 안이면 그 축으로 스냅해 복도 격자에 맞춘 이동을
+      // 유지하고, 드래그로 그 이상 돌아가 있으면 정확한 카메라 기준 방향을 그대로 쓴다.
+      const ang = Math.atan2(ax, az) * 180 / Math.PI;
+      const snapAng = Math.round(ang / 90) * 90;
+      raw = Math.abs(ang - snapAng) > AXIS_SNAP_DEG;
+      if (!raw) {
+        const a = snapAng * Math.PI / 180;
+        ax = Math.round(Math.sin(a)); az = Math.round(Math.cos(a));
+      }
+      fx = ax; fz = az;
+      rx = -fz; rz = fx;   // right = forward × up(0,1,0)
+    }
+  }
+  return { fx: fx, fz: fz, rx: rx, rz: rz, raw: raw };
+}
+
+/* 화면 기준 입력(앞/뒤/왼/오른/왼회전/오른회전)을 월드 상태 변화로 시험 적용 */
+function pureApplyScreen(st, action, stage) {
+  if (action === 'fwd' || action === 'back' || action === 'left' || action === 'right') {
+    const ax = screenAxes();
+    let dx = 0, dz = 0;
+    if (action === 'fwd') { dx = ax.fx; dz = ax.fz; }
+    else if (action === 'back') { dx = -ax.fx; dz = -ax.fz; }
+    else if (action === 'left') { dx = -ax.rx; dz = -ax.rz; }
+    else { dx = ax.rx; dz = ax.rz; }
+    const ns = { x: round4(st.x + dx * MOVE_STEP), z: round4(st.z + dz * MOVE_STEP), yaw: st.yaw, tilt: st.tilt };
+    const hit = collidesState(ns, stage);
+    if (hit) return { ok: false, blocked: true, noop: false, state: st, attempted: ns, hit: hit, success: false };
+    return { ok: true, blocked: false, noop: false, state: ns, success: isGoal(ns, stage) };
+  }
+  // 월드 기준 yaw +는 위에서 볼 때 반시계 방향 → 화면의 '왼회전(↺)'이 +yaw가 되도록 뒤집어 매핑
+  if (action === 'rotL') return pureApply(st, 'rotR', stage);
+  if (action === 'rotR') return pureApply(st, 'rotL', stage);
+  return pureApply(st, action, stage);
+}
+
 
 /* =========================================================
    4) Three.js 씬·아트 디렉션 — 밝고 따뜻한 로우폴리 미니어처
@@ -2240,7 +2300,7 @@ function doAction(action, opts) {
   opts = opts || {};
   if (!state || modalOpen || gameStatus === 'clear') return false;
   if (!opts.silent) ensureAudio();
-  const res = pureApply(state, action, currentStage);
+  const res = opts.world ? pureApply(state, action, currentStage) : pureApplyScreen(state, action, currentStage);
   if (res.noop) {
     if (res.reason === 'notilt' && !opts.silent) showToast(t('toastNoTilt'));
     return false;
@@ -2455,8 +2515,11 @@ window.SofaElevator = {
   get muted() { return muted; },
   _scene: function () { return scene; },
   _furniture: function () { return furnitureGroup; },
+  _camera: function () { return camera; },
+  _axes: function () { return screenAxes(); },
   loadStage: function (i) { return loadStage(i, { silent: true }); },
   setView: setView,
+  /* act는 플레이어 입력과 같은 화면 기준(카메라 기준) 동작. 월드 축 고정 이동은 { world: true } */
   act: function (a, opts) { return doAction(a, Object.assign({ silent: true, count: false }, opts || {})); },
   reset: resetPosition,
   check: function (st, si) {
