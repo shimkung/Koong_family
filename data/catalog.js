@@ -604,67 +604,67 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep29',
+    id: 'dongsi-hoga-ep30',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 29화 · 아들의 자리 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 29 · The Son’s Seat',
-      ja: '『同時呼値』第29話・息子の席 — ソ・ドユン ♥ ムン・セア',
-      'zh-CN': '《同时竞价》第 29 话 · 儿子的位子 — 徐道允 ♥ 文世雅',
-      'zh-TW': '《同時競價》第 29 話 · 兒子的位子 — 徐道允 ♥ 文世雅',
-      es: '«The Closing Call» Ep. 29 · El sillón del hijo — Seo Do-yun ♥ Moon Se-ah',
-      th: '“The Closing Call” ตอนที่ 29 · เก้าอี้ของลูกชาย — ซอโดยุน ♥ มุนเซอา'
+      ko: '《동시호가》 30화 · 두 주 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 30 · Two Weeks',
+      ja: '『同時呼値』第30話・二週間 — ソ・ドユン ♥ ムン・セア',
+      'zh-CN': '《同时竞价》第 30 话 · 两周 — 徐道允 ♥ 文世雅',
+      'zh-TW': '《同時競價》第 30 話 · 兩週 — 徐道允 ♥ 文世雅',
+      es: '«The Closing Call» Ep. 30 · Dos semanas — Seo Do-yun ♥ Moon Se-ah',
+      th: '“The Closing Call” ตอนที่ 30 · สองสัปดาห์ — ซอโดยุน ♥ มุนเซอา'
     },
     desc: {
-      ko: '회장이 아들에게 내민 것은 세아의 자리였다. 상장회사의 이사는, 소집통지로 알린 이름 중에서만 뽑을 수 있다.',
-      en: 'What the chairman held out to his son was Se-ah’s seat. A listed company can elect a director only from a name it has notified.',
-      ja: '会長が息子に差し出したのはセアの席だった。上場会社の取締役は、招集通知で知らせた名前の中からしか選べない。',
-      'zh-CN': '会长递给儿子的，是世雅的位子。上市公司的董事，只能从召集通知所告知的名字中选出。',
-      'zh-TW': '會長遞給兒子的，是世雅的位子。上市公司的董事，只能從召集通知所告知的名字中選出。',
-      es: 'Lo que el presidente ofreció a su hijo era el sillón de Se-ah. Una sociedad cotizada solo puede elegir consejero entre los nombres notificados en la convocatoria.',
-      th: 'สิ่งที่ประธานยื่นให้ลูกชายคือเก้าอี้ของเซอา บริษัทจดทะเบียนเลือกกรรมการได้จากชื่อที่แจ้งในหนังสือเรียกประชุมเท่านั้น'
+      ko: '회장이 총회를 미뤘다. 회일이 바뀌자 모든 위임장의 날짜가 사라졌고, 두 주는 모두에게 다시 시작이 되었다.',
+      en: 'The chairman postpones the meeting. The date moves, every proxy loses its date — and two weeks start everyone over.',
+      ja: '会長が総会を延期した。開催日が変わると、すべての委任状の日付が消え、二週間は誰にとってもやり直しになった。',
+      'zh-CN': '会长推迟了股东大会。日期一改，所有委托书的日期都消失了，两周成了所有人的重新开始。',
+      'zh-TW': '會長推遲了股東大會。日期一改，所有委託書的日期都消失了，兩週成了所有人的重新開始。',
+      es: 'El presidente aplaza la junta. Cambia la fecha, cada poder pierde su fecha, y dos semanas devuelven a todos al inicio.',
+      th: 'ประธานเลื่อนประชุมผู้ถือหุ้น เมื่อวันที่เปลี่ยน ใบมอบฉันทะทุกใบก็ไร้วันที่ และสองสัปดาห์กลายเป็นการเริ่มต้นใหม่ของทุกฝ่าย'
     },
-    href: 'novels/dongsi-hoga-ep29.html',
+    href: 'novels/dongsi-hoga-ep30.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '29화 공개', en: 'Ep. 29 out' },
-      { ko: '총 60화 예정', en: '60 planned' },
-      { ko: '약 9분', en: '9 min' }
-    ],
-    date: '2026-12-30',
-    new: true
-  },
-  {
-    id: 'taejun-seorin-ep29',
-    cat: 'novel',
-    emoji: '📖',
-    title: {
-      ko: '《냉혈의 온도》 29화 · 창 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 29 · The Window',
-      ja: '『冷血の温度』第29話・窓 — カン・テジュン ♥ オ・ソリン',
-      'zh-CN': '《冷血的温度》第 29 话 · 窗 — 姜泰俊 ♥ 吴瑞琳',
-      'zh-TW': '《冷血的溫度》第 29 話 · 窗 — 姜泰俊 ♥ 吳瑞琳',
-      es: '«La temperatura de la sangre fría» Ep. 29 · La ventana — Kang Tae-jun ♥ Oh Seo-rin',
-      th: '“The Temperature of Cold Blood” ตอนที่ 29 · หน้าต่าง — คังแทจุน ♥ โอซอริน'
-    },
-    desc: {
-      ko: '그 새벽 이층 창의 불을 켠 사람도, 여덟 살을 창턱에 올려놓은 사람도 어머니였다.',
-      en: 'Both the one who lit the second-floor window that dawn and the one who set the eight-year-old on its ledge were his mother.',
-      ja: 'その夜明け、二階の窓に明かりをつけたのも、八歳を窓辺に立たせたのも母だった。',
-      'zh-CN': '那天凌晨点上二楼窗灯的，把八岁的孩子抱上窗台的，都是母亲。',
-      'zh-TW': '那天凌晨點上二樓窗燈的，把八歲的孩子抱上窗台的，都是母親。',
-      es: 'Quien encendió la luz de la ventana del segundo piso esa madrugada y quien subió al niño de ocho años al alféizar fue su madre.',
-      th: 'คนที่เปิดไฟหน้าต่างชั้นสองเช้าวันนั้น และคนที่ยกเด็กแปดขวบขึ้นขอบหน้าต่าง คือแม่ของเขา'
-    },
-    href: 'novels/taejun-seorin-ep29.html',
-    tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
-    meta: [
-      { ko: '29화 공개', en: 'Ep. 29 out' },
+      { ko: '30화 공개', en: 'Ep. 30 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-30',
+    date: '2026-12-31',
+    new: true
+  },
+  {
+    id: 'taejun-seorin-ep30',
+    cat: 'novel',
+    emoji: '📖',
+    title: {
+      ko: '《냉혈의 온도》 30화 · 매수자 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 30 · The Buyer',
+      ja: '『冷血の温度』第30話・買い手 — カン・テジュン ♥ オ・ソリン',
+      'zh-CN': '《冷血的温度》第 30 话 · 买家 — 姜泰俊 ♥ 吴瑞琳',
+      'zh-TW': '《冷血的溫度》第 30 話 · 買家 — 姜泰俊 ♥ 吳瑞琳',
+      es: '«La temperatura de la sangre fría» Ep. 30 · El comprador — Kang Tae-jun ♥ Oh Seo-rin',
+      th: '“The Temperature of Cold Blood” ตอนที่ 30 · ผู้ซื้อ — คังแทจุน ♥ โอซอริน'
+    },
+    desc: {
+      ko: '매수자는 이 집의 주치의의 아들이었다. 그리고 그 새벽 그 창에 있던 사람에게 이 집의 값을 정하게 한다.',
+      en: 'The buyer is the son of this house’s physician. And he leaves the price of the house to the one who stood at that window that dawn.',
+      ja: '買い手はこの家の主治医の息子だった。そしてあの夜明け、あの窓にいた者にこの家の値段を決めさせる。',
+      'zh-CN': '买家是这栋住宅主治医生的儿子。他让那天凌晨站在那扇窗前的人来定这栋房子的价格。',
+      'zh-TW': '買家是這棟住宅主治醫生的兒子。他讓那天凌晨站在那扇窗前的人來定這棟房子的價格。',
+      es: 'El comprador es el hijo del médico de esta casa. Y deja que el precio lo fije quien estuvo en aquella ventana esa madrugada.',
+      th: 'ผู้ซื้อคือลูกชายของแพทย์ประจำบ้านหลังนี้ และให้คนที่อยู่ที่หน้าต่างบานนั้นในเช้าวันนั้นกำหนดราคาบ้านหลังนี้'
+    },
+    href: 'novels/taejun-seorin-ep30.html',
+    tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
+    meta: [
+      { ko: '30화 공개', en: 'Ep. 30 out' },
+      { ko: '총 60화 예정', en: '60 planned' },
+      { ko: '약 8분', en: '8 min' }
+    ],
+    date: '2026-12-31',
     new: true
   },
   {
