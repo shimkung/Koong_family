@@ -14,6 +14,40 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'double-parking',
+    cat: 'game',
+    emoji: '🚗',
+    title: {
+      ko: '🚗 빌라촌 이중주차 5cm 탈출 — 이중주차 차를 밀고 빠져나오는 3D 주차 퍼즐',
+      en: '🚗 Villa Alley Double-Parking: 5cm Escape — a push-and-drive 3D parking puzzle',
+      ja: '🚗 ビラ村の二重駐車 5cm脱出 — 二重駐車の車を押して抜け出す3D駐車パズル',
+      'zh-CN': '🚗 别墅村双排停车 5cm 脱出 — 推开双排车驶出的 3D 停车益智游戏',
+      'zh-TW': '🚗 別墅村雙排停車 5cm 脫出 — 推開雙排車駛出的 3D 停車益智遊戲',
+      es: '🚗 Doble estacionamiento en la villa: escapa por 5 cm — puzle 3D de empujar y conducir',
+      th: '🚗 จอดซ้อนคันซอยวิลล่า หนีให้พ้น 5 ซม. — เกมปริศนาจอดรถ 3D ผลักแล้วขับออก'
+    },
+    desc: {
+      ko: '좁은 빌라촌 골목에서 이중주차된 차를 중립(N)으로 밀어 틈을 열고, 앞바퀴 조향·뒷바퀴 기준 회전 물리로 내 차를 몰아 EXIT 출구까지 빠져나오는 무료 3D 주차 퍼즐. 경차·세단·SUV·용달 트럭이 섞인 3개 구간 15개 스테이지, 실제 OBB 충돌과 긁힘 0회 별 3개, 3/4 쿼터뷰·탑뷰 전환, 화면에서 N 차 탭 선택, 모바일 하단 독 조작, 7개 언어 지원.',
+      en: 'A free 3D parking puzzle: push double-parked cars in neutral (N) along the lane to open a gap, then drive your car out to the EXIT using front-wheel steering and rear-axle rotation. 15 stages in three tiers with compacts, sedans, SUVs and delivery trucks, real OBB collision, a zero-scratch three-star rating, 3/4 and top views, tap an N car to select it, mobile dock controls and 7 languages.',
+      ja: '狭いビラ村の路地で二重駐車の車をニュートラル（N）のまま押して隙間を作り、前輪操舵・後輪軸まわりの回転で自分の車をEXITまで導く無料3D駐車パズル。軽自動車・セダン・SUV・軽トラックが混在する3段階15ステージ、本物のOBB衝突とキズ0回の星3つ、3/4・真上視点、画面でN車をタップして選択、モバイル下部ドック操作、7言語対応。',
+      'zh-CN': '在狭窄的别墅村小巷里，把双排停车的车辆挂空挡（N）沿车道推开，再以前轮转向、绕后轴旋转的物理驾驶自己的车驶向 EXIT 出口区的免费 3D 停车益智游戏。小型车、轿车、SUV、小货车混编的 3 个区间 15 个关卡，真实 OBB 碰撞与零刮痕三星，3/4 与俯视图切换，点按画面里的 N 车即可选中，手机底部操控区，7 种语言。',
+      'zh-TW': '在狹窄的別墅村巷弄裡，把雙排停車的車輛排空檔（N）沿車道推開，再以前輪轉向、繞後軸旋轉的物理駕駛自己的車駛向 EXIT 出口區的免費 3D 停車益智遊戲。小型車、轎車、SUV、小貨車混編的 3 個區間 15 個關卡，真實 OBB 碰撞與零刮痕三星，3/4 與俯視圖切換，點按畫面裡的 N 車即可選中，手機底部操控區，7 種語言。',
+      es: 'Puzle 3D de aparcamiento gratis: empuja los coches en doble fila (punto muerto N) a lo largo del carril para abrir hueco y saca tu coche hasta la zona EXIT con dirección delantera y giro sobre el eje trasero. 15 fases en tres tramos con utilitarios, sedanes, SUV y camiones de reparto, colisiones OBB reales, tres estrellas sin rasguños, vistas 3/4 y cenital, toca un coche N para elegirlo, controles táctiles y 7 idiomas.',
+      th: 'เกมปริศนาจอดรถ 3D ฟรี ผลักรถที่จอดซ้อนคันเกียร์ว่าง (N) ออกไปตามเลนเพื่อเปิดช่อง แล้วขับรถของคุณออกไปยังโซน EXIT ด้วยระบบบังคับเลี้ยวล้อหน้าและหมุนรอบเพลาหลัง 15 ด่านใน 3 ช่วง ทั้งรถเล็ก รถเก๋ง SUV และรถกระบะส่งของ ชนจริงด้วย OBB ลุ้นสามดาวแบบไม่มีรอยขีด สลับมุมมอง 3/4 และด้านบน แตะรถ N เพื่อเลือกได้ ปุ่มบังคับด้านล่างบนมือถือ รองรับ 7 ภาษา'
+    },
+    href: 'games/double-parking.html',
+    tag: { ko: '무료 3D 주차 퍼즐', en: 'Free 3D Parking Puzzle', ja: '無料3D駐車パズル', 'zh-CN': '免费 3D 停车益智', 'zh-TW': '免費 3D 停車益智', es: 'Puzle 3D de aparcar gratis', th: 'เกมปริศนาจอดรถ 3D ฟรี' },
+    meta: [
+      { ko: '밀고 빠져나오기', en: 'Push & escape' },
+      { ko: '3개 구간 15스테이지', en: '15 stages in 3 tiers' },
+      { ko: '이중주차 연쇄 밀기', en: 'Chain-push an N car' },
+      { ko: '3/4·탑뷰 전환', en: '3/4 & top views' }
+    ],
+    date: '2026-12-30',
+    new: true,
+    featured: true
+  },
+  {
     id: 'sofa-elevator',
     cat: 'game',
     emoji: '🛋️',
@@ -44,8 +78,7 @@ window.KOONG_CATALOG = [
       { ko: '3/4·탑뷰·엘베 안 시점', en: '3/4, top & cab views' }
     ],
     date: '2026-12-29',
-    new: true,
-    featured: true
+    new: true
   },
   {
     id: 'saju-2027',
