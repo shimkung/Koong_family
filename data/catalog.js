@@ -604,67 +604,67 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep30',
+    id: 'dongsi-hoga-ep31',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 30화 · 두 주 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 30 · Two Weeks',
-      ja: '『同時呼値』第30話・二週間 — ソ・ドユン ♥ ムン・セア',
-      'zh-CN': '《同时竞价》第 30 话 · 两周 — 徐道允 ♥ 文世雅',
-      'zh-TW': '《同時競價》第 30 話 · 兩週 — 徐道允 ♥ 文世雅',
-      es: '«The Closing Call» Ep. 30 · Dos semanas — Seo Do-yun ♥ Moon Se-ah',
-      th: '“The Closing Call” ตอนที่ 30 · สองสัปดาห์ — ซอโดยุน ♥ มุนเซอา'
+      ko: '《동시호가》 31화 · 다시 부르는 값 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 31 · The Price, Called Again',
+      ja: '『同時呼値』第31話・再び告げる値 — ソ・ドユン ♥ ムン・セア',
+      'zh-CN': '《同时竞价》第 31 话 · 再次报出的价 — 徐道允 ♥ 文世雅',
+      'zh-TW': '《同時競價》第 31 話 · 再次報出的價 — 徐道允 ♥ 文世雅',
+      es: '«The Closing Call» Ep. 31 · El precio, otra vez — Seo Do-yun ♥ Moon Se-ah',
+      th: '“The Closing Call” ตอนที่ 31 · ราคาที่เรียกอีกครั้ง — ซอโดยุน ♥ มุนเซอา'
     },
     desc: {
-      ko: '회장이 총회를 미뤘다. 회일이 바뀌자 모든 위임장의 날짜가 사라졌고, 두 주는 모두에게 다시 시작이 되었다.',
-      en: 'The chairman postpones the meeting. The date moves, every proxy loses its date — and two weeks start everyone over.',
-      ja: '会長が総会を延期した。開催日が変わると、すべての委任状の日付が消え、二週間は誰にとってもやり直しになった。',
-      'zh-CN': '会长推迟了股东大会。日期一改，所有委托书的日期都消失了，两周成了所有人的重新开始。',
-      'zh-TW': '會長推遲了股東大會。日期一改，所有委託書的日期都消失了，兩週成了所有人的重新開始。',
-      es: 'El presidente aplaza la junta. Cambia la fecha, cada poder pierde su fecha, y dos semanas devuelven a todos al inicio.',
-      th: 'ประธานเลื่อนประชุมผู้ถือหุ้น เมื่อวันที่เปลี่ยน ใบมอบฉันทะทุกใบก็ไร้วันที่ และสองสัปดาห์กลายเป็นการเริ่มต้นใหม่ของทุกฝ่าย'
+      ko: '회일이 바뀌자 위임장도, 표도, 파는 사람의 값도 처음으로 돌아갔다. 두 주 동안 다시 모아야 할 천백팔십만 표와 십오만 한 표, 그리고 네 벌의 참고서류.',
+      en: 'The date moved, and the proxies, the votes and the seller’s price all went back to the start. Two weeks to gather eleven million votes again — and four sets of reference documents.',
+      ja: '開催日が変わると、委任状も票も売る側の値も最初に戻った。二週間で集め直す千百八十万票と十五万の一票、そして四通の参考書類。',
+      'zh-CN': '日期一变，委托书、票和卖方报出的价都回到了原点。两周内要重新收集的一千一百八十万票、十五万零一票，还有四份参考文件。',
+      'zh-TW': '日期一變，委託書、票和賣方報出的價都回到了原點。兩週內要重新收集的一千一百八十萬票、十五萬零一票，還有四份參考文件。',
+      es: 'Cambió la fecha y los poderes, los votos y el precio del vendedor volvieron al principio. Dos semanas para reunir de nuevo once millones de votos, y cuatro juegos de documentos de referencia.',
+      th: 'เมื่อวันประชุมเปลี่ยน ใบมอบฉันทะ คะแนนเสียง และราคาของฝ่ายขายก็กลับไปเริ่มต้นใหม่หมด สองสัปดาห์ที่ต้องรวมเสียงสิบเอ็ดล้านแปดแสนอีกครั้ง และเอกสารอ้างอิงสี่ชุด'
     },
-    href: 'novels/dongsi-hoga-ep30.html',
+    href: 'novels/dongsi-hoga-ep31.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '30화 공개', en: 'Ep. 30 out' },
+      { ko: '31화 공개', en: 'Ep. 31 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-31',
+    date: '2027-01-01',
     new: true
   },
   {
-    id: 'taejun-seorin-ep30',
+    id: 'taejun-seorin-ep31',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 30화 · 매수자 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 30 · The Buyer',
-      ja: '『冷血の温度』第30話・買い手 — カン・テジュン ♥ オ・ソリン',
-      'zh-CN': '《冷血的温度》第 30 话 · 买家 — 姜泰俊 ♥ 吴瑞琳',
-      'zh-TW': '《冷血的溫度》第 30 話 · 買家 — 姜泰俊 ♥ 吳瑞琳',
-      es: '«La temperatura de la sangre fría» Ep. 30 · El comprador — Kang Tae-jun ♥ Oh Seo-rin',
-      th: '“The Temperature of Cold Blood” ตอนที่ 30 · ผู้ซื้อ — คังแทจุน ♥ โอซอริน'
+      ko: '《냉혈의 온도》 31화 · 봉투 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 31 · The Envelope',
+      ja: '『冷血の温度』第31話・封筒 — カン・テジュン ♥ オ・ソリン',
+      'zh-CN': '《冷血的温度》第 31 话 · 信封 — 姜泰俊 ♥ 吴瑞琳',
+      'zh-TW': '《冷血的溫度》第 31 話 · 信封 — 姜泰俊 ♥ 吳瑞琳',
+      es: '«La temperatura de la sangre fría» Ep. 31 · El sobre — Kang Tae-jun ♥ Oh Seo-rin',
+      th: '“The Temperature of Cold Blood” ตอนที่ 31 · ซองจดหมาย — คังแทจุน ♥ โอซอริน'
     },
     desc: {
-      ko: '매수자는 이 집의 주치의의 아들이었다. 그리고 그 새벽 그 창에 있던 사람에게 이 집의 값을 정하게 한다.',
-      en: 'The buyer is the son of this house’s physician. And he leaves the price of the house to the one who stood at that window that dawn.',
-      ja: '買い手はこの家の主治医の息子だった。そしてあの夜明け、あの窓にいた者にこの家の値段を決めさせる。',
-      'zh-CN': '买家是这栋住宅主治医生的儿子。他让那天凌晨站在那扇窗前的人来定这栋房子的价格。',
-      'zh-TW': '買家是這棟住宅主治醫生的兒子。他讓那天凌晨站在那扇窗前的人來定這棟房子的價格。',
-      es: 'El comprador es el hijo del médico de esta casa. Y deja que el precio lo fije quien estuvo en aquella ventana esa madrugada.',
-      th: 'ผู้ซื้อคือลูกชายของแพทย์ประจำบ้านหลังนี้ และให้คนที่อยู่ที่หน้าต่างบานนั้นในเช้าวันนั้นกำหนดราคาบ้านหลังนี้'
+      ko: '봉투 안에는 어머니가 여덟 살 아들에게 남긴 한 장이 들어 있었다. 스물아홉 해 만에 창가의 아이에게 돌아온 편지가, 서재의 모든 사람을 멈춰 세운다.',
+      en: 'Inside the envelope was one sheet his mother left for her eight-year-old son. The letter that came back to the child at the window after twenty-nine years stops everyone in the study.',
+      ja: '封筒の中には、母が八歳の息子に残した一枚が入っていた。二十九年ぶりに窓辺の子のもとへ戻った手紙が、書斎のすべての人を止める。',
+      'zh-CN': '信封里是母亲留给八岁儿子的一页纸。二十九年之后回到窗前孩子手中的这封信，让书房里的所有人都停了下来。',
+      'zh-TW': '信封裡是母親留給八歲兒子的一頁紙。二十九年之後回到窗前孩子手中的這封信，讓書房裡的所有人都停了下來。',
+      es: 'Dentro del sobre había una hoja que su madre dejó a su hijo de ocho años. La carta que volvió al niño de la ventana veintinueve años después detiene a todos en el estudio.',
+      th: 'ในซองมีกระดาษหนึ่งแผ่นที่แม่ฝากไว้ให้ลูกชายวัยแปดขวบ จดหมายที่กลับมาถึงเด็กที่หน้าต่างในยี่สิบเก้าปีต่อมา ทำให้ทุกคนในห้องหนังสือหยุดชะงัก'
     },
-    href: 'novels/taejun-seorin-ep30.html',
+    href: 'novels/taejun-seorin-ep31.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '30화 공개', en: 'Ep. 30 out' },
+      { ko: '31화 공개', en: 'Ep. 31 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2026-12-31',
+    date: '2027-01-01',
     new: true
   },
   {
