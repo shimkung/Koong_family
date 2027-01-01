@@ -604,67 +604,67 @@ window.KOONG_CATALOG = [
     new: true
   },
   {
-    id: 'dongsi-hoga-ep31',
+    id: 'dongsi-hoga-ep32',
     cat: 'novel',
     emoji: '📈',
     title: {
-      ko: '《동시호가》 31화 · 다시 부르는 값 — 서도윤 ♥ 문세아',
-      en: '“The Closing Call” Ep. 31 · The Price, Called Again',
-      ja: '『同時呼値』第31話・再び告げる値 — ソ・ドユン ♥ ムン・セア',
-      'zh-CN': '《同时竞价》第 31 话 · 再次报出的价 — 徐道允 ♥ 文世雅',
-      'zh-TW': '《同時競價》第 31 話 · 再次報出的價 — 徐道允 ♥ 文世雅',
-      es: '«The Closing Call» Ep. 31 · El precio, otra vez — Seo Do-yun ♥ Moon Se-ah',
-      th: '“The Closing Call” ตอนที่ 31 · ราคาที่เรียกอีกครั้ง — ซอโดยุน ♥ มุนเซอา'
+      ko: '《동시호가》 32화 · 사임서 — 서도윤 ♥ 문세아',
+      en: '“The Closing Call” Ep. 32 · The Resignation',
+      ja: '『同時呼値』第32話・辞任届 — ソ・ドユン ♥ ムン・セア',
+      'zh-CN': '《同时竞价》第 32 话 · 辞呈 — 徐道允 ♥ 文世雅',
+      'zh-TW': '《同時競價》第 32 話 · 辭呈 — 徐道允 ♥ 文世雅',
+      es: '«The Closing Call» Ep. 32 · La dimisión — Seo Do-yun ♥ Moon Se-ah',
+      th: '“The Closing Call” ตอนที่ 32 · ใบลาออก — ซอโดยุน ♥ มุนเซอา'
     },
     desc: {
-      ko: '회일이 바뀌자 위임장도, 표도, 파는 사람의 값도 처음으로 돌아갔다. 두 주 동안 다시 모아야 할 천백팔십만 표와 십오만 한 표, 그리고 네 벌의 참고서류.',
-      en: 'The date moved, and the proxies, the votes and the seller’s price all went back to the start. Two weeks to gather eleven million votes again — and four sets of reference documents.',
-      ja: '開催日が変わると、委任状も票も売る側の値も最初に戻った。二週間で集め直す千百八十万票と十五万の一票、そして四通の参考書類。',
-      'zh-CN': '日期一变，委托书、票和卖方报出的价都回到了原点。两周内要重新收集的一千一百八十万票、十五万零一票，还有四份参考文件。',
-      'zh-TW': '日期一變，委託書、票和賣方報出的價都回到了原點。兩週內要重新收集的一千一百八十萬票、十五萬零一票，還有四份參考文件。',
-      es: 'Cambió la fecha y los poderes, los votos y el precio del vendedor volvieron al principio. Dos semanas para reunir de nuevo once millones de votos, y cuatro juegos de documentos de referencia.',
-      th: 'เมื่อวันประชุมเปลี่ยน ใบมอบฉันทะ คะแนนเสียง และราคาของฝ่ายขายก็กลับไปเริ่มต้นใหม่หมด สองสัปดาห์ที่ต้องรวมเสียงสิบเอ็ดล้านแปดแสนอีกครั้ง และเอกสารอ้างอิงสี่ชุด'
+      ko: '회장이 내민 사임서에는 구멍이 셋 있었다. 조건과, 도달과, 그리고 대표이사를 뽑는 이사회. 서도윤은 그 종이의 값을 다시 매긴다.',
+      en: 'The resignation the chairman held out had three holes in it — a condition, a delivery, and the board that elects the representative director. Seo Do-yun prices the paper again.',
+      ja: '会長が出した辞任届には三つの穴があった。条件、到達、そして代表取締役を選ぶ取締役会。ソ・ドユンはその紙の値を付け直す。',
+      'zh-CN': '会长递来的辞呈上有三个漏洞：条件、送达，以及选出代表董事的董事会。徐道允重新为那张纸估价。',
+      'zh-TW': '會長遞來的辭呈上有三個漏洞：條件、送達，以及選出代表董事的董事會。徐道允重新為那張紙估價。',
+      es: 'La dimisión que el presidente le tendió tenía tres agujeros: una condición, la entrega y el consejo que elige al director representante. Seo Do-yun vuelve a poner precio al papel.',
+      th: 'ใบลาออกที่ประธานยื่นให้มีรูอยู่สามรู ทั้งเงื่อนไข การส่งมอบ และคณะกรรมการที่เลือกกรรมการผู้แทน ซอโดยุนจึงตีราคากระดาษแผ่นนั้นใหม่อีกครั้ง'
     },
-    href: 'novels/dongsi-hoga-ep31.html',
+    href: 'novels/dongsi-hoga-ep32.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '31화 공개', en: 'Ep. 31 out' },
+      { ko: '32화 공개', en: 'Ep. 32 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2027-01-01',
+    date: '2027-01-02',
     new: true
   },
   {
-    id: 'taejun-seorin-ep31',
+    id: 'taejun-seorin-ep32',
     cat: 'novel',
     emoji: '📖',
     title: {
-      ko: '《냉혈의 온도》 31화 · 봉투 — 강태준 ♥ 오서린',
-      en: '“The Temperature of Cold Blood” Ep. 31 · The Envelope',
-      ja: '『冷血の温度』第31話・封筒 — カン・テジュン ♥ オ・ソリン',
-      'zh-CN': '《冷血的温度》第 31 话 · 信封 — 姜泰俊 ♥ 吴瑞琳',
-      'zh-TW': '《冷血的溫度》第 31 話 · 信封 — 姜泰俊 ♥ 吳瑞琳',
-      es: '«La temperatura de la sangre fría» Ep. 31 · El sobre — Kang Tae-jun ♥ Oh Seo-rin',
-      th: '“The Temperature of Cold Blood” ตอนที่ 31 · ซองจดหมาย — คังแทจุน ♥ โอซอริน'
+      ko: '《냉혈의 온도》 32화 · 쇠함 — 강태준 ♥ 오서린',
+      en: '“The Temperature of Cold Blood” Ep. 32 · The Tin Box',
+      ja: '『冷血の温度』第32話・鉄の箱 — カン・テジュン ♥ オ・ソリン',
+      'zh-CN': '《冷血的温度》第 32 话 · 铁盒 — 姜泰俊 ♥ 吴瑞琳',
+      'zh-TW': '《冷血的溫度》第 32 話 · 鐵盒 — 姜泰俊 ♥ 吳瑞琳',
+      es: '«La temperatura de la sangre fría» Ep. 32 · La caja de hierro — Kang Tae-jun ♥ Oh Seo-rin',
+      th: '“The Temperature of Cold Blood” ตอนที่ 32 · หีบเหล็ก — คังแทจุน ♥ โอซอริน'
     },
     desc: {
-      ko: '봉투 안에는 어머니가 여덟 살 아들에게 남긴 한 장이 들어 있었다. 스물아홉 해 만에 창가의 아이에게 돌아온 편지가, 서재의 모든 사람을 멈춰 세운다.',
-      en: 'Inside the envelope was one sheet his mother left for her eight-year-old son. The letter that came back to the child at the window after twenty-nine years stops everyone in the study.',
-      ja: '封筒の中には、母が八歳の息子に残した一枚が入っていた。二十九年ぶりに窓辺の子のもとへ戻った手紙が、書斎のすべての人を止める。',
-      'zh-CN': '信封里是母亲留给八岁儿子的一页纸。二十九年之后回到窗前孩子手中的这封信，让书房里的所有人都停了下来。',
-      'zh-TW': '信封裡是母親留給八歲兒子的一頁紙。二十九年之後回到窗前孩子手中的這封信，讓書房裡的所有人都停了下來。',
-      es: 'Dentro del sobre había una hoja que su madre dejó a su hijo de ocho años. La carta que volvió al niño de la ventana veintinueve años después detiene a todos en el estudio.',
-      th: 'ในซองมีกระดาษหนึ่งแผ่นที่แม่ฝากไว้ให้ลูกชายวัยแปดขวบ จดหมายที่กลับมาถึงเด็กที่หน้าต่างในยี่สิบเก้าปีต่อมา ทำให้ทุกคนในห้องหนังสือหยุดชะงัก'
+      ko: '창 아래 오른쪽 벽돌 하나가 움직였다. 스물아홉 해 만에 쇠함이 열리고, 그 안에서 오 씨의 글씨와 어머니의 글씨가 차례로 나온다. 그리고 쇠함 맨 아래, 1932년 봄의 사진 한 장.',
+      en: 'One brick beneath the window moved. Twenty-nine years on, the iron box is opened, and out come first Oh’s hand and then his mother’s — and at the bottom, one photograph from the spring of 1932.',
+      ja: '窓の下の右側の煉瓦が一つ動いた。二十九年ぶりに開いた鉄の箱から、オ氏の字と母の字が順に現れる。そして箱の底には、一九三二年春の写真が一枚。',
+      'zh-CN': '窗下右侧的一块砖动了。二十九年之后铁盒打开，里面依次出现吴氏的字迹和母亲的字迹。而在铁盒最底下，是一张1932年春天的照片。',
+      'zh-TW': '窗下右側的一塊磚動了。二十九年之後鐵盒打開，裡面依次出現吳氏的字跡和母親的字跡。而在鐵盒最底下，是一張1932年春天的照片。',
+      es: 'Un ladrillo bajo la ventana se movió. Veintinueve años después se abre la caja de hierro: primero sale la letra de Oh, luego la de su madre. Y en el fondo, una fotografía de la primavera de 1932.',
+      th: 'อิฐหนึ่งก้อนใต้หน้าต่างขยับ ยี่สิบเก้าปีผ่านไปหีบเหล็กก็เปิดออก ภายในมีลายมือของนายโอและของแม่ตามลำดับ และที่ก้นหีบคือภาพถ่ายหนึ่งใบจากฤดูใบไม้ผลิปี 1932'
     },
-    href: 'novels/taejun-seorin-ep31.html',
+    href: 'novels/taejun-seorin-ep32.html',
     tag: { ko: '쿵소설 연재', en: 'Koong Novel', ja: 'クン小説連載', 'zh-CN': '咚咚小说连载', 'zh-TW': '咚咚小說連載', es: 'Novela en curso', th: 'นิยายกำลังลง' },
     meta: [
-      { ko: '31화 공개', en: 'Ep. 31 out' },
+      { ko: '32화 공개', en: 'Ep. 32 out' },
       { ko: '총 60화 예정', en: '60 planned' },
       { ko: '약 8분', en: '8 min' }
     ],
-    date: '2027-01-01',
+    date: '2027-01-02',
     new: true
   },
   {
