@@ -77,12 +77,13 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "설치나 회원가입 없이 할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 링크를 열면 바로 시작합니다. 설치·로그인·결제가 없고, 최고 별점과 기록은 서버가 아니라 쓰는 기기의 브라우저(localStorage)에만 저장됩니다." } },
+{ "@type": "Question", "name": "아슬아슬 회피와 피버 타임이란 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "이벤트가 지나는 동안 커피가 거의 출렁이지 않으면 아슬아슬 회피가 쌓이고, 황금 스파크와 짧은 슬로모션이 나오며 피버 게이지가 찹니다. 게이지가 100%가 되면 7초 동안 피버 타임이 켜져 커피 3%를 보충하고 쏟은 양의 손실을 절반으로 줄여 줍니다." } },
+        { "@type": "Question", "name": "설치나 회원가입 없이 할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 링크를 열면 바로 시작합니다. 설치·로그인·결제가 없고, 최고 별점과 기록은 서버가 아니라 쓰는 기기의 브라우저(localStorage)에만 저장됩니다." } },
     { "@type": "Question", "name": "어떻게 조작하나요?", "acceptedAnswer": { "@type": "Answer", "text": "모바일에서는 게임 화면을 손가락으로 누르고 드래그하면 그 방향으로 컵이 기울어집니다. 오른쪽·왼쪽으로 기울이면 곡선과 인파를, 위·아래로 기울이면 가속과 급정거를 잡습니다. PC에서는 방향키·WASD 또는 마우스 드래그로 같은 조작을 합니다." } },
     { "@type": "Question", "name": "커피가 쏟아지지 않게 하려면 어떻게 해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "커피는 열차가 가속하는 반대쪽으로 쏠립니다. 급정거 때는 커피가 앞으로 쏠리므로 컵을 아래(뒤)로, 출발할 때는 위(앞)로 기울이고, 곡선에서는 열차가 쏠리는 쪽으로 컵을 기울이면 수면이 다시 수평으로 돌아옵니다. 경고 배너가 1초 먼저 방향을 알려 줍니다." } },
     { "@type": "Question", "name": "별점은 어떻게 매겨지나요?", "acceptedAnswer": { "@type": "Answer", "text": "도착역에 닿았을 때 남은 커피가 85% 이상이면 별 3개, 60~84%면 별 2개, 25~59%면 별 1개입니다. 남은 커피가 25% 미만이거나 이동 중 0%가 되면 실패입니다." } },
     { "@type": "Question", "name": "스테이지는 몇 개인가요?", "acceptedAnswer": { "@type": "Answer", "text": "50개이며 5개 구간입니다. 1~10 한가한 첫차, 11~20 출근길 워밍업, 21~30 환승역 지옥, 31~40 급행 열차, 41~50 월요일 지옥철(50스테이지 최종 보스) 순서입니다. 왼쪽 위 1/50 칩을 누르면 모든 스테이지를 잠금 없이 바로 골라 탈 수 있습니다." } },
-    { "@type": "Question", "name": "어떤 열차 이벤트가 나오나요?", "acceptedAnswer": { "@type": "Answer", "text": "출발 가속, 급정거, 급커브(왼쪽·오른쪽), 선로 이음새 덜컹, 환승역 인파 밀치기, 급정거와 커브가 겹치는 콤보가 나옵니다. 각 이벤트는 1초 안팎의 경고 배너와 소리로 미리 알려 줍니다." } },
+    { "@type": "Question", "name": "어떤 열차 이벤트가 나오나요?", "acceptedAnswer": { "@type": "Answer", "text": "출발 가속, 급정거, 급커브(왼쪽·오른쪽), 선로 이음새 덜컹, 돌진 승객(뛰어드는 승객·백팩 회전·막차 질주), 급정거와 커브가 겹치는 콤보가 나오고, 스테이지마다 문이 열리는 중간 환승역 정차가 한 번 있습니다. 각 이벤트는 1초 안팎의 경고 배너와 소리로 미리 알려 줍니다." } },
     { "@type": "Question", "name": "배경음악과 효과음은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "로파이 하우스풍 배경음악은 Web Audio로 그 자리에서 합성하고, 버튼·경고·성공·실패·커피 쏟기·찻잔·앰비언트 효과음은 GoldenRatioStudios의 무료 에셋 팩(Arcade Cabinet UI, Moss & Ember – Cozy Game Foley 샘플러)에서 경량화해 사용했습니다. 오른쪽 위 소리 버튼 하나로 함께 켜고 끕니다." } },
     { "@type": "Question", "name": "3D 화면이 나오지 않을 때는 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "인터넷 연결을 확인한 뒤 화면의 '다시 불러오기'를 누르거나 페이지를 새로고침해 주세요. WebGL을 지원하는 최신 Chrome, 삼성 인터넷, Safari, Edge에서 잘 동작합니다." } }
   ]
@@ -112,6 +113,22 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 #scCanvas.is-drag{cursor:grabbing}
 .sc-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(120% 92% at 50% 40%,rgba(255,250,240,0) 56%,rgba(96,62,32,.16) 100%)}
+/* ---------- v2 스펙터클 FX ---------- */
+.sc-fx{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity}
+.sc-speed{z-index:2;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(255,250,235,0) 0deg 2.6deg,rgba(255,250,235,.42) 2.6deg 3.1deg);-webkit-mask-image:radial-gradient(ellipse 46% 42% at 50% 46%,transparent 0 62%,#000 100%);mask-image:radial-gradient(ellipse 46% 42% at 50% 46%,transparent 0 62%,#000 100%)}
+.sc-hit{z-index:3;background:radial-gradient(120% 96% at 50% 45%,rgba(190,35,15,0) 50%,rgba(180,30,12,.78) 100%)}
+.sc-flash{z-index:4;background:radial-gradient(90% 72% at 50% 55%,rgba(255,244,200,.96) 0%,rgba(255,206,96,.6) 42%,rgba(255,190,60,0) 80%);mix-blend-mode:screen}
+.sc-near{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-4deg);z-index:11;pointer-events:none;opacity:0;text-align:center;white-space:nowrap}
+.sc-near b{font-family:var(--font-latin);font-weight:900;font-style:italic;font-size:clamp(30px,7vw,58px);letter-spacing:.02em;color:#FFF6CC;text-shadow:0 3px 0 #B8661A,0 0 26px rgba(255,180,60,.95),0 10px 30px rgba(120,60,10,.5)}
+.sc-near.is-on{animation:scNear .95s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes scNear{0%{opacity:0;transform:translate(-50%,-50%) rotate(-10deg) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1.14)}32%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) rotate(-4deg) scale(1.03)}}
+.sc-fever{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:6;pointer-events:none;display:none;align-items:center;gap:5px;background:rgba(58,32,12,.86);color:#FFE9B0;border:1px solid rgba(255,196,92,.55);border-radius:999px;padding:4px 11px 4px 8px;font-size:.70rem;font-weight:800;box-shadow:0 8px 18px -10px rgba(60,30,0,.7);white-space:nowrap}
+.sc-fever.is-on{display:inline-flex}
+.sc-fever span:first-child{font-size:.86rem;line-height:1}
+.sc-fever__bar{display:inline-block;width:70px;height:7px;border-radius:99px;background:rgba(255,236,190,.2);overflow:hidden}
+.sc-fever__bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#FFB347,#FFE27A)}
+.sc-fever b{font-family:var(--font-latin);font-variant-numeric:tabular-nums;font-size:.72rem;min-width:30px;text-align:right}
+.sc-fever.is-hot{border-color:#FFD35C;box-shadow:0 0 18px rgba(255,190,70,.8);background:rgba(120,52,10,.92)}
 
 /* ---------- HUD ---------- */
 .sc-hud,.sc-route{transition:opacity .25s ease}
@@ -186,7 +203,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 @keyframes scCount{0%{transform:translate(-50%,-50%) scale(1.55);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(.92);opacity:0}}
 
 /* ---------- 스테이지 메뉴 ---------- */
-.sc-stage-menu{position:absolute;top:56px;left:8px;z-index:16;width:min(344px,calc(100% - 16px));max-height:calc(100% - 70px);
+.sc-stage-menu{position:absolute;top:56px;left:8px;z-index:19;width:min(344px,calc(100% - 16px));max-height:calc(100% - 70px);
   display:flex;flex-direction:column;gap:6px;background:#FFFDF8;border:1px solid #E4D5BF;border-radius:16px;padding:8px 8px 6px;
   box-shadow:0 22px 46px -22px rgba(80,52,24,.55),0 2px 6px rgba(80,52,24,.10);animation:scPop .16s ease}
 @keyframes scPop{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:none}}
@@ -300,6 +317,9 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 }
 @media(max-width:760px){
   .sc-band{padding:0}
+  .sc-fever{bottom:48px;font-size:.66rem}
+  .sc-fever__bar{width:56px}
+  .sc-near{top:32%}
   .sc-shell{height:calc(100svh - var(--header-h) - 1px);min-height:520px;max-height:none;border-radius:0;border-left:0;border-right:0;border-bottom:0}
   .sc-hud{top:6px;left:6px;right:6px;gap:4px}
   .sc-chip{min-height:44px;padding:0 6px;font-size:.76rem}
@@ -328,8 +348,13 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
   .sc-chip{font-size:.72rem}
   .sc-coffee__bar{width:28px}
 }
+@media(max-width:560px){
+  .sc-combo{display:none}
+  .sc-fever{bottom:46px}
+}
 @media(prefers-reduced-motion:reduce){
-  .sc-banner,.sc-toast,.sc-card,.sc-stars span,.sc-count{animation:none !important;transition:none !important}
+  .sc-banner,.sc-toast,.sc-card,.sc-stars span,.sc-count,.sc-near{animation:none !important;transition:none !important}
+  .sc-speed{display:none}
 }
 </style>
 </head>
@@ -373,6 +398,10 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
     <div class="sc-stage" id="scStage" role="application" aria-label="만원 지하철 커피 안 쏟기 3D 게임" tabindex="0">
       <canvas id="scCanvas" role="img" aria-label="아침 햇살이 드는 지하철 객차 안, 손에 든 테이크아웃 커피 컵이 보이는 3D 게임 화면"></canvas>
       <div class="sc-vignette" aria-hidden="true"></div>
+      <div class="sc-fx sc-speed" id="scSpeed" aria-hidden="true"></div>
+      <div class="sc-fx sc-hit" id="scHit" aria-hidden="true"></div>
+      <div class="sc-fx sc-flash" id="scFlash" aria-hidden="true"></div>
+      <div class="sc-near" id="scNear" aria-hidden="true"><b id="scNearText">NEAR MISS!</b></div>
 
       <div class="sc-hud" id="scHud">
         <div class="sc-hud__left">
@@ -410,6 +439,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       </div>
 
       <div class="sc-combo" id="scCombo"><img src="../assets/img/subway-coffee/combo.png" alt="" width="22" height="22"><span id="scComboText"></span></div>
+      <div class="sc-fever" id="scFever" aria-hidden="true"><span>🔥</span><span class="sc-fever__lab" data-sc-i18n="fever">피버</span><i class="sc-fever__bar"><i id="scFeverBar"></i></i><b id="scFeverPct">0%</b></div>
       <div class="sc-toast" id="scToast" role="status" aria-live="polite"></div>
       <div class="sc-count" id="scCount" aria-hidden="true">3</div>
 
@@ -528,10 +558,19 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>급정거!</strong> — 가장 자주 나오고 가장 위험한 이벤트입니다. 커피가 앞으로 쏠리므로 <strong>컵을 아래로</strong> 기울여요. 늦으면 순식간에 몇 %가 날아갑니다.</li>
         <li><strong>급커브! 왼쪽 / 오른쪽</strong> — 곡선 구간에서 2~3초 동안 옆으로 쏠림이 이어집니다. <strong>커브 방향 그대로 컵을 왼쪽이나 오른쪽으로</strong> 유지해야 해요. 중간에 손을 떼면 커피가 다시 출렁입니다.</li>
         <li><strong>덜컹!</strong> — 선로 이음새를 지나며 짧게 두 번 흔들립니다. 화면이 살짝 흔들리고 커피 수면에 작은 파문이 생겨요. 경고 시간이 짧으니 컵을 단단히 잡고 중심을 유지합니다.</li>
-        <li><strong>인파! 왼쪽으로 / 오른쪽으로 밀려요</strong> — 환승역에서 승객들이 밀려들어 몸을 두세 번 밀칩니다. 밀리는 방향 그대로 <strong>컵을 그쪽으로</strong> 기울여 버팁니다.</li>
+        <li><strong>⚡ 뛰어드는 승객! / 💼 백팩 회전! / 🏃 막차 질주!</strong> — 환승 인파 이벤트입니다. 통로 저쪽에서 승객이 백팩이나 가방을 휘두르며 <strong>실제로 뛰어 들어와</strong> 내 어깨를 두세 번 치고 지나갑니다. 치고 가는 방향 그대로 <strong>컵을 그쪽으로</strong> 기울여 버팁니다.</li>
         <li><strong>급정거 + 왼쪽/오른쪽 커브!</strong> — 급정거와 급커브가 동시에 겹치는 콤보입니다. <strong>컵을 아래와 왼쪽(또는 오른쪽)으로 동시에</strong> 기울여야 하므로, 화면을 왼쪽 아래나 오른쪽 아래 대각선으로 드래그하면 됩니다.</li>
       </ul>
       <p>이벤트가 지나가면 객차가 잠시 잔잔해지는 <strong>회복 구간</strong>이 옵니다. 이때 손을 떼고 컵을 가운데로 돌려놓으세요. 출렁이던 커피는 금세 잔잔해지고, 다음 경고 배너를 받을 준비가 됩니다.</p>
+      <h2>v2 스펙터클 — 문이 열리고, 사람이 걷고, 돌진한다</h2>
+      <p>이 게임은 v2에서 한층 살아 움직이는 열차로 바뀌었습니다. 승객들은 이제 제자리에 서 있지 않고 <strong>팔과 다리를 흔들며 실제로 걸어 다닙니다.</strong></p>
+      <ul>
+        <li><strong>문 열림 · 승하차</strong> — 게임은 출발역에서 문이 열린 채 시작합니다. 카운트다운 동안 새 승객들이 플랫폼에서 걸어 들어와 자리를 잡고, 출발과 동시에 좌우 슬라이딩 도어와 스크린도어가 닫힙니다. 스테이지 중간에는 <strong>환승역 정차</strong>가 한 번 있어요. 열차가 감속해 서면 문이 열리고 기존 승객 셋이 우르르 내려 플랫폼으로 걸어가고, 새 승객 셋이 걸어 타서 빈자리를 채웁니다. 도착역에서도 문이 열리고 승객들이 쏟아져 내립니다. 승객마다 외투·머리 모양이 다르고, 백팩·숄더백·장바구니·우산·스마트폰·커피컵 같은 소품을 들고 다녀요.</li>
+        <li><strong>창밖 풍경 변화</strong> — 출발하면 <strong>어두운 터널</strong>을 달리며 창밖으로 터널 조명이 줄줄이 번쩍 지나갑니다. 잠시 뒤 눈부신 <strong>한강 다리</strong>로 튀어나와 햇살과 강물, 사장교 케이블이 흐르고, 다시 터널을 지나 도착역 플랫폼으로 감속 진입합니다.</li>
+        <li><strong>급정거 드라마</strong> — 급정거 순간에는 카메라가 앞으로 덜컥 쏠렸다가 스프링처럼 튀어 돌아오고, 입석 승객들이 한꺼번에 앞으로 쏠리며, 속도선·화면 흔들림·LED 전광판 깜빡임이 함께 터집니다.</li>
+        <li><strong>아슬아슬 회피(NEAR MISS)와 피버 타임</strong> — 이벤트 하나를 한 방울도 쏟지 않고 넘기면 <strong>“아슬아슬 회피 xN!”</strong> 문구가 터지고, 짧은 슬로모션과 황금 스파크, 화면 플래시가 함께 나옵니다. 회피가 이어지면 화면 아래 <strong>피버 게이지</strong>가 차오르고, 100%가 되면 7초 동안 <strong>피버 타임</strong>이 켜져 커피 3%를 보충해 주고 쏟아도 손실이 절반으로 줄어요. 커피가 넘칠 때는 붉은 비네트와 물보라가 더 크게 터집니다.</li>
+      </ul>
+      <p>스테이지 길이는 중간 정차가 더해져 약 28~50초입니다. 50개 스테이지의 이벤트 순서는 그대로이므로 예전처럼 같은 스테이지에서는 항상 같은 리듬으로 열차가 흔들립니다.</p>
 
       <h2>별점과 기록 — 남은 커피 %로 결정됩니다</h2>
       <ul>
@@ -540,8 +579,8 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>★ 1개</strong> — 남은 커피 <strong>25~59%</strong></li>
         <li><strong>실패</strong> — 도착했을 때 남은 커피가 <strong>25% 미만</strong>이거나, 이동 중 커피가 <strong>0%</strong>가 되어 바닥을 보인 경우</li>
       </ul>
-      <p>커피가 한 번에 쏟아지는 양은 넘친 정도에 비례합니다. 수면이 컵 입구를 살짝 넘을 정도면 1% 안팎이 천천히 줄지만, 크게 기울어져 확 쏟아지면 순식간에 10% 이상이 날아갑니다. 쏟는 순간마다 화면 아래에 "쏟았다! -n%" 토스트가 뜨고, 커피 방울이 컵 밖으로 튀어 오릅니다. 반대로 이벤트 하나를 <strong>한 방울도 쏟지 않고</strong> 넘기면 <strong>완벽 방어</strong>가 쌓이고, 오른쪽 위에 "완벽 방어 x2!"처럼 콤보가 표시됩니다.</p>
-      <p>결과 카드에는 별점과 함께 <strong>남은 커피 % · 쏟은 횟수 · 완벽 방어 횟수 · 최고 기록</strong>이 표시됩니다. 스테이지마다 가장 높은 별점과 가장 많이 남긴 커피 %가 최고 기록으로 저장되고, 50스테이지를 모두 별 3개로 클리어하면 "50개 역 완주!" 카드가 나옵니다. 기록은 서버가 아니라 지금 쓰는 브라우저(localStorage)에만 저장되고, 브라우저 기록을 지우면 함께 사라집니다.</p>
+      <p>커피가 한 번에 쏟아지는 양은 넘친 정도에 비례합니다. 수면이 컵 입구를 살짝 넘을 정도면 1% 안팎이 천천히 줄지만, 크게 기울어져 확 쏟아지면 순식간에 10% 이상이 날아갑니다. 쏟는 순간마다 화면 아래에 "쏟았다! -n%" 토스트가 뜨고, 커피 방울이 컵 밖으로 튀어 오릅니다. 반대로 이벤트 하나를 <strong>한 방울도 쏟지 않고</strong> 넘기면 <strong>아슬아슬 회피(니어 미스)</strong>가 쌓이고, 화면 가운데에 "아슬아슬 회피 x2!" 문구와 오른쪽 위 콤보 표시가 함께 터집니다.</p>
+      <p>결과 카드에는 별점과 함께 <strong>남은 커피 % · 쏟은 횟수 · 아슬아슬 회피 횟수 · 최고 기록</strong>이 표시됩니다. 스테이지마다 가장 높은 별점과 가장 많이 남긴 커피 %가 최고 기록으로 저장되고, 50스테이지를 모두 별 3개로 클리어하면 "50개 역 완주!" 카드가 나옵니다. 기록은 서버가 아니라 지금 쓰는 브라우저(localStorage)에만 저장되고, 브라우저 기록을 지우면 함께 사라집니다.</p>
 
       <h2>실전 공략 팁 다섯 가지</h2>
       <ol>
@@ -549,11 +588,11 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>드래그는 조금만, 부드럽게.</strong> 컵 최대 기울기가 27도 정도인데, 손가락으로 화면을 8cm쯤 움직이면 최대에 닿습니다. 크게 휘두르면 반대로 지나쳐 커피가 다른 쪽으로 쏠릴 수 있으니, 배너가 시키는 방향으로 짧게 밀고 그 자리에서 버티는 것이 안전합니다.</li>
         <li><strong>대각선 이벤트는 대각선 드래그.</strong> 급정거와 커브가 겹치면 한 손가락으로 왼쪽 아래나 오른쪽 아래로 드래그하세요. 키보드라면 ↓와 ← 또는 ↓와 →를 함께 누르면 됩니다.</li>
         <li><strong>급행·지옥철에서는 이벤트 사이 1초가 승부처.</strong> 31단계부터는 이벤트 사이 간격이 짧아집니다. 배너가 사라지자마자 컵을 가운데로 되돌려 다음 이벤트에 대비하세요. 계속 기울이고 있으면 다음 이벤트 때 오히려 커피가 반대로 쏠립니다.</li>
-        <li><strong>한 방울 아낀 기세로 별 3개를 노려요.</strong> 별 3개는 85% 이상. 급정거 한 번을 완벽하게 막으면 그만큼 여유가 생깁니다. 50스테이지 "월요일 8시 17분"은 급정거·콤보·인파가 15번 몰아치니, 모두 완벽 방어해 100%로 도착하는 것이 진짜 목표입니다.</li>
+        <li><strong>한 방울 아낀 기세로 별 3개를 노려요.</strong> 별 3개는 85% 이상. 급정거 한 번을 아슬아슬하게 막아내면 그만큼 여유가 생기고, 그 회피가 쌓여 피버 타임까지 이어지면 커피가 다시 차올라요. 50스테이지 "월요일 8시 17분"은 급정거·콤보·돌진 승객이 15번 몰아치니, 모두 회피해 100%로 도착하는 것이 진짜 목표입니다.</li>
       </ol>
 
       <h2>만든 이야기 — 무엇으로 만들었나</h2>
-      <p>이 게임의 핵심은 세 가지입니다. 첫째, 컵 안 커피를 <strong>탄성진자(용수철-감쇠 진동)</strong> 모델로 계산합니다. 열차의 가로·세로 가속도와 컵의 기울기로부터 커피 수면이 받는 힘을 구하고, 수면이 컵 입구 안쪽 한계를 넘으면 넘친 정도에 비례해 커피가 줄어드는 방식입니다. 둘째, 50개 스테이지는 스테이지 번호를 씨앗으로 하는 난수로 <strong>이벤트 타임라인</strong>을 만들기 때문에, 같은 스테이지는 언제 다시 해도 똑같은 순서로 열차가 흔들립니다. 셋째, 장면은 <strong>Three.js</strong> 로우폴리 3D로 만들었습니다. 스테인리스 봉과 손잡이, 창밖으로 스크롤되는 플랫폼과 아침 하늘, 상단 다음 역 LED 전광판, 흔들리는 승객들이 가속도에 맞춰 기울고 손잡이는 진자처럼 흔들립니다.</p>
+      <p>이 게임의 핵심은 세 가지입니다. 첫째, 컵 안 커피를 <strong>탄성진자(용수철-감쇠 진동)</strong> 모델로 계산합니다. 열차의 가로·세로 가속도와 컵의 기울기로부터 커피 수면이 받는 힘을 구하고, 수면이 컵 입구 안쪽 한계를 넘으면 넘친 정도에 비례해 커피가 줄어드는 방식입니다. 둘째, 50개 스테이지는 스테이지 번호를 씨앗으로 하는 난수로 <strong>이벤트 타임라인</strong>을 만들기 때문에, 같은 스테이지는 언제 다시 해도 똑같은 순서로 열차가 흔들립니다. 셋째, 장면은 <strong>Three.js</strong> 로우폴리 3D로 만들었습니다. 스테인리스 봉과 손잡이는 진자처럼 흔들리고, 상단 다음 역 LED 전광판은 정차 중에는 역 이름과 문 열림·닫힘을 알려 주며 급정거 때는 깜빡입니다. v2에서는 승객을 어깨·팔꿈치·다리 관절이 있는 리그로 다시 만들어 <strong>걸음걸이 애니메이션</strong>으로 승하차하고, 객차 문은 실제로 열리고 닫히며 문 너머로 스크린도어와 승강장 통로·계단 출구가 이어집니다. 창밖은 터널·한강 다리·역 플랫폼 세 가지 풍경을 절차적으로 그려 장면마다 조명과 함께 바뀝니다.</p>
       <p>소리는 두 갈래입니다. 로파이 하우스풍 배경음악은 외부 음원 없이 브라우저의 <strong>Web Audio</strong>로 그 자리에서 합성하고, 버튼·카운트다운·경고·성공·실패 같은 UI 효과음과 찻잔 붓기·컵 내려놓기·앰비언트 루프 같은 포근한 효과음은 <strong>GoldenRatioStudios의 무료 에셋 팩</strong>(Arcade Cabinet UI의 WAV 효과음 24개 중 15개, Moss &amp; Ember – Cozy Game Foley 샘플러 12개)을 경량화해 사용했습니다. 화면의 경고·트로피·기록 아이콘도 같은 팩의 픽셀 아이콘입니다. 라이선스는 아래 접힌 줄에 적어 두었어요.</p>
 
       <h2 id="faq">자주 묻는 질문</h2>
@@ -580,7 +619,11 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         </details>
         <details>
           <summary>어떤 열차 이벤트가 나오나요?</summary>
-          <div class="faq__a"><p>출발 가속, 급정거, 급커브(왼쪽·오른쪽), 선로 이음새 덜컹, 환승역 인파 밀치기, 급정거와 커브가 겹치는 콤보가 나옵니다. 각 이벤트는 1초 안팎의 경고 배너와 소리로 미리 알려 줍니다.</p></div>
+          <div class="faq__a"><p>출발 가속, 급정거, 급커브(왼쪽·오른쪽), 선로 이음새 덜컹, 돌진 승객(뛰어드는 승객·백팩 회전·막차 질주), 급정거와 커브가 겹치는 콤보가 나오고, 스테이지마다 중간 환승역 정차가 한 번 있습니다. 각 이벤트는 1초 안팎의 경고 배너와 소리로 미리 알려 줍니다.</p></div>
+        </details>
+        <details>
+          <summary>아슬아슬 회피와 피버 타임이 뭔가요?</summary>
+          <div class="faq__a"><p>이벤트가 지나는 동안 커피가 거의 출렁이지 않으면 "아슬아슬 회피"가 쌓입니다. 회피할 때마다 화면 가운데 문구와 황금 스파크, 짧은 슬로모션이 나오고 아래쪽 피버 게이지가 참니다. 게이지가 100%가 되면 7초 피버 타임이 켜져 커피가 3% 보충되고, 그동안 쏟아도 손실이 절반이 됩니다. 피버 게이지와 콤보는 스테이지마다 새로 시작합니다.</p></div>
         </details>
         <details>
           <summary>배경음악과 효과음은 무엇인가요?</summary>
@@ -640,10 +683,17 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>Sudden brake!</strong> — the most common danger; tilt the cup <strong>down</strong> (back toward you).</li>
         <li><strong>Sharp curve — left / right</strong> — tilt the cup left or right and hold it for two or three seconds.</li>
         <li><strong>Clatter!</strong> — two quick bumps over a rail joint; keep the cup steady.</li>
-        <li><strong>Crowd! Pushed left / right</strong> — commuters shove you two or three times; tilt toward the push.</li>
+        <li><strong>⚡ Rushing passenger! / 💼 Backpack spin! / 🏃 Last-train sprint!</strong> — a commuter really runs down the aisle and shoulder-checks you two or three times; tilt toward the push.</li>
         <li><strong>Brake + curve!</strong> — a combo; drag diagonally down-left or down-right.</li>
       </ul>
       <p>Every event is announced about a second early by a warning banner and a sound. The banner title names the event and the second line tells you exactly which way to tilt. Between events the carriage calms down for a moment — let go and let the cup recentre before the next warning arrives.</p>
+      <h2>What is new in v2 — doors, walking commuters and the Han River</h2>
+      <ul>
+        <li><strong>Doors open and close</strong> — stages start at the platform with the doors open. New passengers walk in during the countdown; the sliding doors and platform screen doors close as the train departs. Every stage has one mid-ride transfer stop where the train brakes, the doors slide open, three riders walk out to the platform and three new ones walk in. At the last stop the doors open again as everyone pours out.</li>
+        <li><strong>Outside the windows</strong> — a dark tunnel with lights flashing past, then the bright Han River bridge with sunlight, water and cable-stayed towers, then the next tunnel and the platform as the train slows to a stop.</li>
+        <li><strong>Sudden-brake drama</strong> — the camera lunges forward and springs back, standing riders lunge together, speed lines and a flickering LED sign fire together.</li>
+        <li><strong>Near miss and Fever</strong> — clear an event without spilling a drop and a gold “NEAR MISS!” pops with a brief slow-motion, sparks and a flash. Chains of near misses fill the Fever gauge; at 100% Fever Time lasts 7 seconds, tops the cup up by 3% and halves every spill loss.</li>
+      </ul>
       <h2>50 stages, stars and records</h2>
       <p>There are 50 stages in five tiers: 1–10 Quiet first train, 11–20 Commute warm-up, 21–30 Transfer-station chaos, 31–40 Express train and 41–50 Monday hell train, with Stage 50 “Monday 8:17 AM” as a 15-event final boss. Tap the 1/50 chip at the top left to open the stage picker — every stage is unlocked from the start — or add ?stage=12 to the address.</p>
       <ul>
@@ -652,9 +702,9 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>★</strong> — arrive with 25–59%</li>
         <li><strong>Failed</strong> — arrive with under 25%, or run down to 0% mid-ride</li>
       </ul>
-      <p>Each spill costs more the further the coffee tips over the rim, so a big slosh can lose 10% or more in an instant. Finishing an event without spilling a drop counts as a <strong>perfect save</strong> and builds a combo. Results show coffee left, spill count, perfect saves and your best record for that stage; records stay in this browser (localStorage).</p>
+      <p>Each spill costs more the further the coffee tips over the rim, so a big slosh can lose 10% or more in an instant. Finishing an event without spilling a drop counts as a <strong>near miss</strong> and builds a combo — chain them to trigger Fever Time. Results show coffee left, spill count, near misses and your best record for that stage; records stay in this browser (localStorage).</p>
       <h2>Behind the build</h2>
-      <p>The coffee is simulated as a damped spring-pendulum driven by the train's lateral and longitudinal acceleration and by the tilt of the cup. Each stage builds a deterministic event timeline from a seeded random number, so a stage plays out identically every time. The carriage is low-poly Three.js: stainless poles and hanging straps that swing like pendulums, scrolling platforms and morning sky outside the windows, a live LED “next stop” sign and commuters who lean with the acceleration. The lo-fi house background track is synthesised on the spot with Web Audio, while UI, warning, spill and ambience sounds and the pixel icons come from GoldenRatioStudios' free asset packs (Arcade Cabinet UI; Moss &amp; Ember – Cozy Game Foley sampler), used under their licence for finished works.</p>
+      <p>The coffee is simulated as a damped spring-pendulum driven by the train's lateral and longitudinal acceleration and by the tilt of the cup. Each stage builds a deterministic event timeline from a seeded random number, so a stage plays out identically every time. The carriage is low-poly Three.js: stainless poles and hanging straps that swing like pendulums, a live LED “next stop” sign, and commuters built as jointed rigs who walk on and off the train with swinging arms and legs, carrying backpacks, umbrellas, phones and coffee cups. The car doors slide open to a screen-door platform with a corridor and stairs, while the view outside switches between tunnel, Han River bridge and station with matching lighting. The lo-fi house background track is synthesised on the spot with Web Audio, while UI, warning, spill and ambience sounds and the pixel icons come from GoldenRatioStudios' free asset packs (Arcade Cabinet UI; Moss &amp; Ember – Cozy Game Foley sampler), used under their licence for finished works.</p>
 
       <h2 id="faq-en">FAQ</h2>
       <div class="faq">
@@ -673,6 +723,10 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <details>
           <summary>How are the stars awarded?</summary>
           <div class="faq__a"><p>Arrive with 85% or more coffee for three stars, 60–84% for two, 25–59% for one. Under 25% on arrival, or hitting 0% mid-ride, fails the stage.</p></div>
+        </details>
+        <details>
+          <summary>What are near misses and Fever Time?</summary>
+          <div class="faq__a"><p>If the coffee barely sloshes while an event passes, it counts as a near miss: a gold caption, sparks and a short slow-motion play, and the Fever gauge at the bottom fills. At 100% Fever Time turns on for 7 seconds, tops the cup up by 3% and halves every spill. Both reset on each stage.</p></div>
         </details>
         <details>
           <summary>What is the background music?</summary>
@@ -822,8 +876,8 @@ const I18N = {
   evComboR: _d(['급정거 + 오른쪽 커브!', 'Brake + right curve!', '急停車＋右カーブ！', '急刹 + 右弯！', '急煞 + 右彎！', '¡Frenazo + curva a la derecha!', 'เบรก + โค้งขวา!']),
   hintComboR: _d(['아래 + 오른쪽으로 기울여요', 'Tilt down and right', '下と右へ傾けよう', '往右下倾斜', '往右下傾斜', 'Inclina abajo y derecha', 'เอียงลงขวา']),
   toastSpill: _d(['쏟았다! -{n}%', 'Spilled! -{n}%', 'こぼれた！-{n}%', '洒了！-{n}%', '灑了！-{n}%', '¡Se derramó! -{n}%', 'หก! -{n}%']),
-  comboToast: _d(['완벽 방어 x{n}!', 'Perfect save x{n}!', '完璧ガード x{n}！', '完美防守 x{n}！', '完美防守 x{n}！', '¡Defensa perfecta x{n}!', 'ป้องกันเพอร์เฟกต์ x{n}!']),
-  comboToast1: _d(['완벽 방어!', 'Perfect save!', '完璧ガード！', '完美防守！', '完美防守！', '¡Defensa perfecta!', 'ป้องกันเพอร์เฟกต์!']),
+  comboToast: _d(['아슬아슬 회피 x{n}!', 'Near miss x{n}!', 'ギリギリ回避 x{n}！', '惊险闪避 x{n}！', '驚險閃避 x{n}！', '¡Por los pelos x{n}!', 'เฉียดฉิว x{n}!']),
+  comboToast1: _d(['아슬아슬 회피!', 'Near miss!', 'ギリギリ回避！', '惊险闪避！', '驚險閃避！', '¡Por los pelos!', 'เฉียดฉิว!']),
   clearEyebrow: _d(['STAGE {n} CLEAR', 'STAGE {n} CLEAR', 'ステージ{n} クリア', '第 {n} 关 通关', '第 {n} 關 通關', 'FASE {n} SUPERADA', 'ด่าน {n} ผ่าน']),
   failEyebrow: _d(['STAGE {n} FAILED', 'STAGE {n} FAILED', 'ステージ{n} 失敗', '第 {n} 关 失败', '第 {n} 關 失敗', 'FASE {n} FALLIDA', 'ด่าน {n} ไม่ผ่าน']),
   clearTitle: _d(['도착! 커피를 지켜냈어요', 'Arrived! You saved the coffee', '到着！コーヒーを守りきった', '到站！守住了咖啡', '到站！守住了咖啡', '¡Llegaste! Salvaste el café', 'ถึงแล้ว! รักษากาแฟไว้ได้']),
@@ -833,7 +887,7 @@ const I18N = {
   failSub: _d(['{stage} · 이번 역에서 다시 도전!', '{stage} · Try again from this stop!', '{stage}・この駅から再挑戦！', '{stage} · 从这一站再来！', '{stage} · 從這一站再來！', '{stage} · ¡Inténtalo otra vez!', '{stage} · ลองใหม่อีกครั้ง!']),
   statRemain: _d(['남은 커피', 'Coffee left', '残り', '剩余', '剩餘', 'Café', 'เหลือ']),
   statSpills: _d(['쏟은 횟수', 'Spills', 'こぼした回数', '洒出次数', '灑出次數', 'Derrames', 'จำนวนครั้งที่หก']),
-  statCombo: _d(['완벽 방어', 'Perfect saves', '完璧ガード', '完美防守', '完美防守', 'Perfectas', 'ป้องกันเพอร์เฟกต์']),
+  statCombo: _d(['아슬아슬 회피', 'Near misses', 'ギリギリ回避', '惊险闪避', '驚險閃避', 'Por los pelos', 'เฉียดฉิว']),
   statBest: _d(['최고 기록', 'Best', '最高記録', '最高纪录', '最高紀錄', 'Récord', 'สถิติสูงสุด']),
   newBest: _d(['신기록!', 'New record!', '新記録！', '新纪录！', '新紀錄！', '¡Nuevo récord!', 'สถิติใหม่!']),
   firstClear: _d(['첫 클리어!', 'First clear!', '初クリア！', '首次通关！', '首次通關！', '¡Primera superación!', 'ผ่านครั้งแรก!']),
@@ -853,7 +907,19 @@ const I18N = {
   pausedSub: _d(['숨 고르고 다시 출발해요', 'Take a breath, then go again', '一息ついてまた出発', '喘口气再出发', '喘口氣再出發', 'Respira y sigue', 'หายใจลึกแล้วค่อยไปต่อ']),
   ariaGame: _d(['만원 지하철 커피 안 쏟기 3D 게임 화면', '3D game screen of Subway Coffee Balance', '満員電車コーヒーバランスの3Dゲーム画面', '满员地铁咖啡平衡 3D 游戏画面', '滿員地鐵咖啡平衡 3D 遊戲畫面', 'Pantalla 3D de Equilibrio de café en el metro', 'หน้าจอเกม 3D สมดุลกาแฟบนรถไฟ']),
   ariaStageMenu: _d(['스테이지 선택 창', 'Stage picker', 'ステージ選択ウィンドウ', '关卡选择窗口', '關卡選擇視窗', 'Selector de fase', 'หน้าต่างเลือกด่าน']),
-  hintFirst: _d(['화면을 누른 채 드래그하면 컵이 그쪽으로 기울어요', 'Press and drag — the cup tilts the way you drag', '画面を押したままドラッグすると、その方向へカップが傾く', '按住拖动，杯子就会朝那个方向倾斜', '按住拖曳，杯子就會朝那個方向傾斜', 'Mantén pulsado y arrastra: el vaso se inclina hacia donde arrastras', 'แตะค้างแล้วลาก แก้วจะเอียงตามทิศที่ลาก'])
+  hintFirst: _d(['화면을 누른 채 드래그하면 컵이 그쪽으로 기울어요', 'Press and drag — the cup tilts the way you drag', '画面を押したままドラッグすると、その方向へカップが傾く', '按住拖动，杯子就会朝那个方向倾斜', '按住拖曳，杯子就會朝那個方向傾斜', 'Mantén pulsado y arrastra: el vaso se inclina hacia donde arrastras', 'แตะค้างแล้วลาก แก้วจะเอียงตามทิศที่ลาก']),
+  nearMiss: _d(['아슬아슬 회피!', 'NEAR MISS!', 'ギリギリ回避！', '惊险闪避！', '驚險閃避！', '¡Por los pelos!', 'เฉียดฉิว!']),
+  fever: _d(['피버', 'Fever', 'フィーバー', '狂热', '狂熱', 'Fiebre', 'ฟีเวอร์']),
+  feverGo: _d(['🔥 피버 타임! 쏟아도 절반만 샌다', '🔥 Fever time! Spills hurt half as much', '🔥 フィーバータイム！こぼれは半分', '🔥 狂热时间！洒出只损失一半', '🔥 狂熱時間！灑出只損失一半', '🔥 ¡Tiempo de fiebre! Los derrames cuestan la mitad', '🔥 ฟีเวอร์ไทม์! กาแฟหกเสียหายครึ่งเดียว']),
+  evStation: _d(['{station}역 도착! 문 열림', '{station} — doors open!', '{station}駅に到着！ドア開く', '到达{station}站！车门打开', '到達{station}站！車門打開', '¡{station}! Puertas abiertas', 'ถึงสถานี {station}! ประตูเปิด']),
+  hintStation: _d(['내리는 사람·타는 사람을 조심!', 'Watch people getting off and on', '降りる人・乗る人に注意！', '小心下车和上车的人', '小心下車和上車的人', 'Cuidado con quien baja y sube', 'ระวังคนลงและคนขึ้น']),
+  evRush0: _d(['⚡ 뛰어드는 승객!', '⚡ Rushing passenger!', '⚡ 駆け込む乗客！', '⚡ 冲进来的乘客！', '⚡ 衝進來的乘客！', '⚡ ¡Pasajero a la carrera!', '⚡ ผู้โดยสารวิ่งเข้ามา!']),
+  evRush1: _d(['💼 백팩 회전!', '💼 Backpack spin!', '💼 リュック回転！', '💼 背包横扫！', '💼 背包橫掃！', '💼 ¡Mochila giratoria!', '💼 กระเป๋าเป้สะบัด!']),
+  evRush2: _d(['🏃 막차 질주!', '🏃 Last-train sprint!', '🏃 終電ダッシュ！', '🏃 末班车冲刺！', '🏃 末班車衝刺！', '🏃 ¡Sprint del último tren!', '🏃 วิ่งสุดชีวิตเที่ยวสุดท้าย!']),
+  evArrive: _d(['도착! 문이 열려요', 'Arrived — doors opening!', '到着！ドアが開く', '到站！车门打开', '到站！車門打開', '¡Llegada! Puertas abiertas', 'ถึงแล้ว! ประตูเปิด']),
+  hintArrive: _d(['오늘 아침도 무사히 지켜냈어요', 'You kept the cup safe this morning', '今朝も無事に守りきった', '今天早晨也平安守住了', '今天早晨也平安守住了', 'El vaso llegó sano y salvo', 'รักษาแก้วไว้รอดเช้านี้']),
+  ledDoorsOpen: _d(['문 열림', 'Doors open', 'ドア開', '车门开启', '車門開啟', 'Puertas abiertas', 'ประตูเปิด']),
+  ledAtStation: _d(['정차 중', 'Now stopping', '停車中', '停靠中', '停靠中', 'Detenido', 'จอดรับส่ง'])
 };
 function t(key, vars) {
   const e = I18N[key];
@@ -936,8 +1002,9 @@ const STATIONS = [
 function stationLabel(st, lang) { return (lang || currentLang) === 'ko' ? st.ko : st.en; }
 
 /* ==========================================================================
-   ☕ 만원 지하철 커피 안 쏟기 — 앱 로직
+   ☕ 만원 지하철 커피 안 쏟기 — 앱 로직 (v2 스펙터클 리메이크)
    3D(Three.js) 객차 · 커피 수면 진동 물리 · 50스테이지 이벤트 타임라인
+   v2: 문 개폐 · 승객 승하차 보행 · 돌진 승객 · 터널↔한강 창밖 · 아슬아슬 회피/피버
    ========================================================================== */
 import * as THREE from 'three';
 
@@ -974,6 +1041,10 @@ const BEST_KEY = 'koong_sc_best';
 const MUTE_KEY = 'koong_sc_mute';
 const MIN_CLEAR = 25;           // 도착 시 이 이상 남아야 클리어
 const STAR2 = 60, STAR3 = 85;
+// v2: 승강장 정차 시퀀스(초)
+const STOP_BRAKE = 1.0, STOP_DWELL = 3.75, STOP_ACCEL = 1.1;
+const STOP_SHIFT = STOP_BRAKE + STOP_DWELL + STOP_ACCEL;   // 5.85
+const ARRIVE_EXTRA = 1.35;
 
 /* ---------- 2) 스테이지 생성 (50개, 결정적) ---------- */
 function shapeUp(s, a, b) { return smooth(0, a, s) * (1 - smooth(1 - b, 1, s)); }
@@ -992,10 +1063,49 @@ function pickKind(rng, w) {
   return 'curve';
 }
 function crowdDur(np) { return 0.42 * np + 0.25 * (np - 1); }
+
+function addStationStop(n, events, dur, tier, d) {
+  // 1) 중간 환승역 정차: 이벤트 사이의 빈틈 중 30~64% 구간에서 46%에 가까운 곳을 고른다
+  const sorted = events.slice().sort((a, b) => a.t0 - b.t0);
+  let split = null, best = 1e9;
+  for (let i = 0; i < sorted.length; i++) {
+    const prevEnd = i === 0 ? 0.9 : sorted[i - 1].t0 + sorted[i - 1].dur;
+    const nextStart = sorted[i].t0;
+    const gap = nextStart - prevEnd;
+    if (gap < 0.7) continue;
+    const mid = (prevEnd + nextStart) / 2;
+    if (mid < dur * 0.30 || mid > dur * 0.64) continue;
+    const tSplit = Math.max(prevEnd + 0.45, nextStart - 0.55);
+    const score = Math.abs(mid / dur - 0.46) + (gap < 1.0 ? 0.35 : 0);
+    if (score < best) { best = score; split = tSplit; }
+  }
+  if (split == null) split = dur * 0.46;
+  const tB = split;
+  const tStop = tB + STOP_BRAKE;
+  const stop = {
+    tBrake: tB, tStop: tStop, tOpen: tStop + 0.14, tClose: tStop + 3.05, tShut: tStop + 3.6,
+    tGo: tStop + STOP_DWELL, tEnd: tB + STOP_SHIFT
+  };
+  const out = [];
+  for (const e of events) {
+    if (e.t0 >= tB - 0.001) out.push(Object.assign({}, e, { t0: e.t0 + STOP_SHIFT }));
+    else out.push(e);
+  }
+  out.push({ kind: 'brake', t0: tB, dur: STOP_BRAKE, amp: lerp(1.75, 2.15, d), lead: 1.3, stStop: true });
+  out.push({ kind: 'station', t0: tStop, dur: STOP_DWELL, amp: 0, lead: 0.12 });
+  out.push({ kind: 'accel', t0: stop.tGo, dur: STOP_ACCEL, amp: lerp(1.5, 1.95, d), lead: 0.8, stGo: true });
+  // 2) 도착 감속 + 문 열림 (원래 타임라인 끝 뒤에 이어 붙임)
+  const tArr = dur + STOP_SHIFT;
+  out.push({ kind: 'brake', t0: tArr - 0.85, dur: 1.15, amp: lerp(1.85, 2.2, d), lead: 1.25, arrEv: true });
+  out.sort((a, b) => a.t0 - b.t0);
+  const arrive = { tBrake: tArr - 0.85, tStop: tArr + 0.30, tOpen: tArr + 0.44 };
+  return { events: out, stop: stop, arrive: arrive, dur: tArr + ARRIVE_EXTRA };
+}
+
 function genStage(n) {
   const tier = Math.floor((n - 1) / 10), k = (n - 1) % 10, d = (n - 1) / 49;
   const rng = mulberry32((n * 9973 + 1237) >>> 0);
-  const dur = Math.round((21 + tier * 3.2 + k * 0.5 + (n === 50 ? 4.5 : 0)) * 10) / 10;
+  let dur = Math.round((21 + tier * 3.2 + k * 0.5 + (n === 50 ? 4.5 : 0)) * 10) / 10;
   const lead = tier >= 3 ? 1.05 : 1.25;
   const ev = [];
   let t = 1.15;
@@ -1022,7 +1132,7 @@ function genStage(n) {
     } else if (kind === 'crowd') {
       const np = 2 + (rng() < 0.45 ? 1 : 0);
       const de = crowdDur(np);
-      ev.push({ kind: 'crowd', t0: t, dur: de, amp: Math.min(3.3, lerp(1.5, 2.95, d) + rng() * 0.35), dir: rng() < 0.5 ? -1 : 1, pulses: np, lead: lead });
+      ev.push({ kind: 'crowd', t0: t, dur: de, amp: Math.min(3.3, lerp(1.5, 2.95, d) + rng() * 0.35), dir: rng() < 0.5 ? -1 : 1, pulses: np, lead: lead, variant: Math.floor(rng() * 3) });
       t += de;
     } else if (kind === 'clack') {
       ev.push({ kind: 'clack', t0: t, dur: 0.42, amp: lerp(0.55, 1.05, d) + rng() * 0.25, lead: lead * 0.62 });
@@ -1037,16 +1147,16 @@ function genStage(n) {
   }
   let events = ev.filter((e) => e.t0 + e.dur <= dur - 0.9);
   if (n === 50) {
-    let e50 = [
+    const e50 = [
       { kind: 'accel', t0: 1.1, dur: 1.6, amp: 2.2 },
       { kind: 'curve', t0: 4.3, dur: 2.6, amp: 2.9, dir: -1 },
       { kind: 'brake', t0: 8.0, dur: 1.3, amp: 3.4 },
-      { kind: 'crowd', t0: 10.6, dur: crowdDur(3), amp: 2.8, dir: 1, pulses: 3 },
+      { kind: 'crowd', t0: 10.6, dur: crowdDur(3), amp: 2.8, dir: 1, pulses: 3, variant: 2 },
       { kind: 'combo', t0: 13.8, dur: 1.5, amp: 2.35, amp2: 2.3, dir: -1 },
       { kind: 'clack', t0: 16.8, dur: 0.42, amp: 1.0 },
       { kind: 'accel', t0: 18.2, dur: 1.8, amp: 2.4 },
       { kind: 'combo', t0: 21.4, dur: 1.5, amp: 2.4, amp2: 2.3, dir: 1 },
-      { kind: 'crowd', t0: 24.6, dur: crowdDur(3), amp: 2.7, dir: -1, pulses: 3 },
+      { kind: 'crowd', t0: 24.6, dur: crowdDur(3), amp: 2.7, dir: -1, pulses: 3, variant: 0 },
       { kind: 'brake', t0: 27.6, dur: 1.4, amp: 3.5 },
       { kind: 'curve', t0: 30.0, dur: 2.6, amp: 3.0, dir: 1 },
       { kind: 'brake', t0: 33.4, dur: 1.2, amp: 3.3 },
@@ -1057,9 +1167,11 @@ function genStage(n) {
     e50.forEach((e) => { e.lead = 1.1; });
     events = e50;
   }
+  const fin = addStationStop(n, events, dur, tier, d);
   const from = STATIONS[(n * 5) % STATIONS.length];
+  const mid = STATIONS[(n * 5 + 3) % STATIONS.length];
   const to = STATIONS[(n * 5 + 1 + (tier > 2 ? 1 : 0)) % STATIONS.length];
-  return { n: n, tier: tier, k: k, d: d, dur: dur, events: events, from: from, to: to };
+  return { n: n, tier: tier, k: k, d: d, dur: fin.dur, events: fin.events, stop: fin.stop, arrive: fin.arrive, from: from, mid: mid, to: to };
 }
 const STAGE_CACHE = {};
 function getStage(n) { if (!STAGE_CACHE[n]) STAGE_CACHE[n] = genStage(n); return STAGE_CACHE[n]; }
@@ -1104,17 +1216,38 @@ function bannerFor(e) {
   if (e.kind === 'clack') return { titleKey: 'evClack', hintKey: 'hintClack' };
   return e.dir < 0 ? { titleKey: 'evComboL', hintKey: 'hintComboL' } : { titleKey: 'evComboR', hintKey: 'hintComboR' };
 }
+function bannerKey(ev) {
+  if (!ev) return null;
+  if (ev.kind === 'station') return 'evStation';
+  if (ev.kind === 'crowd') return 'evRush' + (ev.variant || 0);
+  if (ev.arrEv) return 'evArrive';
+  return bannerFor(ev).titleKey;
+}
+function bannerInfo(ev) {
+  if (ev.kind === 'station') {
+    const st = getStage(S.stage);
+    return { title: t('evStation', { station: stationLabel(st.mid, currentLang) }), hint: t('hintStation'), danger: false };
+  }
+  if (ev.kind === 'crowd') return { title: t('evRush' + (ev.variant || 0)), hint: ev.dir < 0 ? t('hintLeft') : t('hintRight'), danger: true };
+  if (ev.arrEv) return { title: t('evArrive'), hint: t('hintArrive'), danger: false };
+  const b = bannerFor(ev);
+  return { title: t(b.titleKey), hint: t(b.hintKey), danger: ev.kind !== 'accel' };
+}
 
 /* ---------- 3) 상태 ---------- */
 const S = {
   phase: 'loading', stage: 1, t: 0, count: 0, countShown: 9,
-  fill: 100, spills: 0, combo: 0, maxCombo: 0,
+  fill: 100, spills: 0, combo: 0, maxCombo: 0, nearMiss: 0,
   ux: 0, vx: 0, uz: 0, vz: 0, tiltX: 0, tiltY: 0, tgtX: 0, tgtY: 0,
   dragId: null, dragX0: 0, dragY0: 0, dragDX: 0, dragDY: 0,
   keys: { left: false, right: false, up: false, down: false },
   spilling: false, episode: 0, spillSfxT: 0, shake: 0,
   warnPtr: 0, bannerEv: null, peakU: 0, bot: null, visAx: 0, visAz: 0,
-  toastT: 0, comboHideT: 0, lastLedKey: '', paused: false, threeReady: false, timeScale: 1
+  toastT: 0, comboHideT: 0, lastLedKey: '', paused: false, threeReady: false, timeScale: 1,
+  // v2
+  sceneMode: '', door: 0, doorTargetPrev: 1, lunge: 0, lungeV: 0,
+  fever: 0, feverT: 0, slowT: 0, flashV: 0, hitV: 0, speedFx: 0,
+  ledFlicker: 0, flickerLabel: '', tunnelFlick: 0, bgR: 0.957, bgG: 0.898, bgB: 0.800
 };
 let muted = sget(MUTE_KEY) === '1';
 
@@ -1160,7 +1293,6 @@ function startAmbience() {
     ambEl.volume = 0.0;
     const p = ambEl.play();
     if (p && p.catch) p.catch(() => { ambPlaying = false; });
-    // 부드러운 페이드 인
     let v = 0; const iv = setInterval(() => { v += 0.02; if (v >= 0.18) { v = 0.18; clearInterval(iv); } if (ambPlaying) ambEl.volume = v; }, 60);
   } catch (e) { ambPlaying = false; }
 }
@@ -1176,175 +1308,135 @@ function playSfx(name, opts) {
   } catch (e) {}
 }
 
-/* ---------- 4b) 배경음악 — 웹 오디오 즉석 합성 (로파이 하우스, 86 BPM) ---------- */
+/* ---------- 4b) 로파이 하우스 BGM (Web Audio 합성) ---------- */
 const BGM_BPM = 86, BGM_BEAT = 60 / BGM_BPM, BGM_SIX = BGM_BEAT / 4, BGM_SWING = 0.10, BGM_VOL = 0.42;
 const BGM_CHORDS = [
-  { root: 36, notes: [48, 55, 59, 64] },   // Cmaj7
-  { root: 33, notes: [45, 52, 55, 60] },   // Am7
-  { root: 41, notes: [53, 57, 60, 64] },   // Fmaj7
-  { root: 31, notes: [43, 50, 53, 59] }    // G7
+  [53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59],
+  [53, 57, 60, 64], [55, 59, 62, 66], [50, 53, 57, 60], [48, 52, 55, 62]
 ];
 const BGM = { on: false, timer: 0, nextStep: 0, nextTime: 0, nodes: null };
 function bgmHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 function bgmBuild() {
-  const ctx = audioCtx; if (!ctx) return null;
-  const out = ctx.createGain(); out.gain.value = 0.0001;
-  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 2.5; comp.attack.value = 0.01; comp.release.value = 0.25;
-  const wow = ctx.createDelay(0.06); wow.delayTime.value = 0.018;
-  const wowLfo = ctx.createOscillator(); wowLfo.type = 'sine'; wowLfo.frequency.value = 0.27;
-  const wowAmt = ctx.createGain(); wowAmt.gain.value = 0.0016; wowLfo.connect(wowAmt); wowAmt.connect(wow.delayTime); wowLfo.start();
-  const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 7200; tone.Q.value = 0.4;
-  const ep = ctx.createGain(); ep.gain.value = 1;
-  const epLp = ctx.createBiquadFilter(); epLp.type = 'lowpass'; epLp.frequency.value = 1300; epLp.Q.value = 0.6;
-  const epLfo = ctx.createOscillator(); epLfo.type = 'sine'; epLfo.frequency.value = 0.19;
-  const epLfoAmt = ctx.createGain(); epLfoAmt.gain.value = 180; epLfo.connect(epLfoAmt); epLfoAmt.connect(epLp.frequency); epLfo.start();
-  ep.connect(epLp); epLp.connect(wow);
-  const bass = ctx.createGain(); bass.gain.value = 1;
-  const bassLp = ctx.createBiquadFilter(); bassLp.type = 'lowpass'; bassLp.frequency.value = 240; bassLp.Q.value = 0.6; bass.connect(bassLp); bassLp.connect(wow);
-  const drum = ctx.createGain(); drum.gain.value = 1; drum.connect(wow);
-  const vinyl = ctx.createGain(); vinyl.gain.value = 1; vinyl.connect(wow);
-  wow.connect(tone); tone.connect(out); out.connect(comp); comp.connect(ctx.destination);
-  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const nd = noise.getChannelData(0);
-  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-  BGM.nodes = { ep: ep, bass: bass, drum: drum, vinyl: vinyl, out: out, noise: noise };
-  // 바이닐 크래클
-  const len = Math.floor(ctx.sampleRate * 3.2); const buf = ctx.createBuffer(1, len, ctx.sampleRate); const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.014;
-  for (let p = 0; p < 90; p++) { const at = Math.floor(Math.random() * (len - 200)); const amp = (0.05 + Math.random() * Math.random() * 0.42) * (Math.random() < 0.5 ? -1 : 1); const w = 8 + Math.floor(Math.random() * 24); for (let k = 0; k < w; k++) d[at + k] += amp * Math.exp(-k / (w * 0.3)) * (1 - k / w); }
-  const cr = ctx.createBufferSource(); cr.buffer = buf; cr.loop = true;
-  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 950;
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200;
-  const cg = ctx.createGain(); cg.gain.value = 0.09;
-  cr.connect(hp); hp.connect(lp); lp.connect(cg); cg.connect(vinyl); cr.start();
-  return BGM.nodes;
+  if (!audioCtx) return;
+  const master = audioCtx.createGain(); master.gain.value = 0; master.connect(sfxGain);
+  const ep = audioCtx.createGain(); ep.gain.value = 0.35;
+  const epF = audioCtx.createBiquadFilter(); epF.type = 'lowpass'; epF.frequency.value = 1500;
+  ep.connect(epF); epF.connect(master);
+  const epDelay = audioCtx.createDelay(1.0); epDelay.delayTime.value = BGM_SIX * 3;
+  const fb = audioCtx.createGain(); fb.gain.value = 0.28;
+  epF.connect(epDelay); epDelay.connect(fb); fb.connect(epDelay); epDelay.connect(master);
+  const ch = audioCtx.createGain(); ch.gain.value = 0.2; ch.connect(master);
+  BGM.nodes = { master: master, ep: ep, ch: ch };
 }
 function bgmKick(t, vel) {
-  const ctx = audioCtx; const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
-  o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(46, t + 0.11);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55 * vel, t + 0.008);
-  g.gain.exponentialRampToValueAtTime(0.16 * vel, t + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-  o.connect(g); g.connect(BGM.nodes.drum); o.start(t); o.stop(t + 0.38);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+  g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.9 * vel, t + 0.008); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+  o.connect(g); g.connect(BGM.nodes.master); o.start(t); o.stop(t + 0.34);
 }
 function bgmSnare(t, vel, rim) {
-  const ctx = audioCtx; const dur = rim ? 0.1 : 0.22;
-  const src = ctx.createBufferSource(); src.buffer = BGM.nodes.noise;
-  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = rim ? 2400 : 1500; bp.Q.value = 0.9;
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = rim ? 5200 : 3400;
-  const g = ctx.createGain(); g.gain.setValueAtTime(0.26 * vel, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(BGM.nodes.drum); src.start(t, Math.random() * 0.5, dur + 0.02);
-  const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'triangle';
-  o.frequency.setValueAtTime(rim ? 320 : 180, t); o.frequency.exponentialRampToValueAtTime(rim ? 250 : 118, t + 0.06);
-  og.gain.setValueAtTime((rim ? 0.09 : 0.17) * vel, t); og.gain.exponentialRampToValueAtTime(0.0001, t + (rim ? 0.05 : 0.14));
-  o.connect(og); og.connect(BGM.nodes.drum); o.start(t); o.stop(t + 0.16);
+  const len = Math.floor(audioCtx.sampleRate * 0.14), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const f = audioCtx.createBiquadFilter(); f.type = rim ? 'bandpass' : 'highpass'; f.frequency.value = rim ? 1900 : 1400; f.Q.value = rim ? 4 : 0.7;
+  const g = audioCtx.createGain(); g.gain.value = (rim ? 0.25 : 0.32) * vel;
+  src.connect(f); f.connect(g); g.connect(BGM.nodes.master); src.start(t);
 }
 function bgmHat(t, vel, open) {
-  const ctx = audioCtx; const dur = open ? 0.15 : 0.042;
-  const src = ctx.createBufferSource(); src.buffer = BGM.nodes.noise;
-  const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6800;
-  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 8800; bp.Q.value = 1.4;
-  const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.10 * vel, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(BGM.nodes.drum); src.start(t, Math.random() * 0.5, dur + 0.02);
+  const len = Math.floor(audioCtx.sampleRate * (open ? 0.16 : 0.05)), buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, open ? 1.4 : 3.5);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7200;
+  const g = audioCtx.createGain(); g.gain.value = (open ? 0.10 : 0.07) * vel;
+  src.connect(f); f.connect(g); g.connect(BGM.nodes.master); src.start(t);
 }
 function bgmEp(midi, t, dur, vel) {
-  const ctx = audioCtx, f = bgmHz(midi);
-  const car = ctx.createOscillator(); car.type = 'sine'; car.frequency.value = f;
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.105 * vel, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.06 * vel, t + 0.3); g.gain.exponentialRampToValueAtTime(0.042 * vel, t + dur * 0.86); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  const mod = ctx.createOscillator(); mod.type = 'sine'; mod.frequency.value = f * 2;
-  const modG = ctx.createGain(); modG.gain.setValueAtTime(f * 1.0, t); modG.gain.exponentialRampToValueAtTime(1, t + 0.09);
-  mod.connect(modG); modG.connect(car.frequency);
-  const car2 = ctx.createOscillator(); car2.type = 'triangle'; car2.frequency.value = f; car2.detune.value = 4;
-  const g2 = ctx.createGain();
-  g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.045 * vel, t + 0.02); g2.gain.exponentialRampToValueAtTime(0.022 * vel, t + 0.3);
-  g2.gain.exponentialRampToValueAtTime(0.014 * vel, t + dur * 0.86); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  car.connect(g); car2.connect(g2); g.connect(BGM.nodes.ep); g2.connect(BGM.nodes.ep);
-  car.start(t); mod.start(t); car2.start(t); const end = t + dur + 0.05; car.stop(end); mod.stop(end); car2.stop(end);
+  const f0 = bgmHz(midi);
+  [1, 2].forEach((h, i) => {
+    const o = audioCtx.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f0 * (i ? 2.001 : 1);
+    const g = audioCtx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime((i ? 0.22 : 0.55) * vel, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(BGM.nodes.ep); o.start(t); o.stop(t + dur + 0.05);
+  });
 }
 function bgmBass(midi, t, dur, vel) {
-  const ctx = audioCtx, f = bgmHz(midi);
-  const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-  const g = ctx.createGain();
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32 * vel, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.26 * vel, t + 0.3); g.gain.exponentialRampToValueAtTime(0.21 * vel, t + dur * 0.86); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(BGM.nodes.bass);
-  const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2;
-  const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(0.055 * vel, t + 0.02);
-  g2.gain.exponentialRampToValueAtTime(0.04 * vel, t + dur * 0.86); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o2.connect(g2); g2.connect(BGM.nodes.bass); o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = bgmHz(midi);
+  const g = audioCtx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6 * vel, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(BGM.nodes.ch); o.start(t); o.stop(t + dur + 0.05);
 }
-const BGM_KICK = [0, 4, 8, 12, 14];
-const BGM_CHORD_HITS = [
-  [{ s: 0, dur: 2.3, vel: 1.0 }, { s: 6, dur: 1.0, vel: 0.55 }, { s: 10, dur: 1.5, vel: 0.7 }],
-  [{ s: 0, dur: 1.5, vel: 0.95 }, { s: 6, dur: 1.1, vel: 0.55 }, { s: 10, dur: 1.6, vel: 0.72 }],
-  [{ s: 0, dur: 2.2, vel: 1.0 }, { s: 6, dur: 1.0, vel: 0.5 }, { s: 10, dur: 1.5, vel: 0.7 }, { s: 14, dur: 0.6, vel: 0.55 }],
-  [{ s: 0, dur: 1.7, vel: 0.95 }, { s: 6, dur: 1.1, vel: 0.55 }, { s: 11, dur: 1.1, vel: 0.66 }, { s: 14, dur: 0.6, vel: 0.55 }]
-];
-const BGM_BASS = [
-  [{ s: 0, dur: 2.3, vel: 0.95 }, { s: 10, dur: 1.4, vel: 0.8 }],
-  [{ s: 0, dur: 1.5, vel: 0.95 }, { s: 8, dur: 1.0, vel: 0.78 }, { s: 14, dur: 0.5, vel: 0.66, oct: 12 }],
-  [{ s: 0, dur: 2.2, vel: 0.95 }, { s: 10, dur: 1.0, vel: 0.8 }, { s: 14, dur: 0.5, vel: 0.66, oct: 12 }],
-  [{ s: 0, dur: 1.7, vel: 0.95 }, { s: 8, dur: 1.0, vel: 0.78 }, { s: 14, dur: 0.55, vel: 0.66, oct: 12 }]
-];
+const BGM_KICK = [0, 6, 8, 14];
+const BGM_CHORD_HITS = [0, 6];
+const BGM_BASS = [[0, 7, 2.2], [6, 4, 0.9], [8, 9, 1.0], [11, 7, 0.8], [14, 12, 0.9]];
 function bgmSchedule(step, t) {
-  const bar = Math.floor(step / 16), s = step % 16, chord = BGM_CHORDS[bar], beat = BGM_BEAT;
-  if (BGM_KICK.indexOf(s) !== -1) bgmKick(t, s === 0 || s === 8 ? 1 : 0.72);
-  if (s === 4 || s === 12) bgmSnare(t, s === 12 ? 0.85 : 0.9, false);
-  if (s % 4 === 2) bgmHat(t, 0.9, s === 14);
-  else if (s % 2 === 0) bgmHat(t, 0.55, false);
-  else bgmHat(t, 0.3, false);
-  const hits = BGM_CHORD_HITS[bar];
-  for (let i = 0; i < hits.length; i++) if (hits[i].s === s) for (let k = 0; k < chord.notes.length; k++) bgmEp(chord.notes[k], t + k * 0.011, hits[i].dur * beat, hits[i].vel);
-  const bs = BGM_BASS[bar];
-  for (let i = 0; i < bs.length; i++) if (bs[i].s === s) bgmBass(chord.root + (bs[i].oct || 0), t, bs[i].dur * beat, bs[i].vel);
+  const bar = Math.floor(step / 16) % 8, s = step % 16, chord = BGM_CHORDS[bar];
+  if (BGM_KICK.indexOf(s) >= 0) bgmKick(t, s === 0 ? 1 : 0.8);
+  if (s === 4 || s === 12) bgmSnare(t, 0.9, false);
+  if (s === 7 || s === 15) bgmSnare(t, 0.5, true);
+  bgmHat(t, s % 2 === 0 ? 0.9 : 0.5, s % 8 === 6);
+  if (BGM_CHORD_HITS.indexOf(s) >= 0) chord.forEach((m, i) => { bgmEp(m, t + i * 0.012, 0.9, 0.5); bgmEp(m + 12, t + 0.02 + i * 0.01, 0.55, 0.16); });
+  for (const b of BGM_BASS) if (b[0] === s) bgmBass(chord[0] - 12 + b[1], t, BGM_BEAT * b[2], 0.75);
 }
 function bgmTick() {
-  if (!audioCtx || !BGM.on || muted || document.hidden) return;
-  const now = audioCtx.currentTime, ahead = now + 0.38; let guard = 0;
-  while (BGM.nextTime < ahead && guard++ < 12) {
-    let t = BGM.nextTime; if (t < now + 0.012) t = now + 0.02;
-    bgmSchedule(BGM.nextStep, t);
-    const odd = (BGM.nextStep % 2) === 1;
-    const dur = BGM_SIX * (odd ? (1 - BGM_SWING) : (1 + BGM_SWING));
-    BGM.nextTime = t + dur; BGM.nextStep = (BGM.nextStep + 1) % 64;
+  if (!BGM.on || !audioCtx || audioCtx.state !== 'running') return;
+  const now = audioCtx.currentTime;
+  while (BGM.nextTime < now + 0.25) {
+    const sw = (BGM.nextStep % 2) ? BGM_SWING * BGM_SIX : 0;
+    bgmSchedule(BGM.nextStep, BGM.nextTime + sw);
+    BGM.nextTime += BGM_SIX; BGM.nextStep++;
   }
 }
 function bgmStart() {
-  if (!audioCtx || muted || document.hidden || BGM.on || BGM.paused) return;
-  if (!BGM.nodes) bgmBuild(); if (!BGM.nodes) return;
-  BGM.on = true; const now = audioCtx.currentTime, g = BGM.nodes.out.gain;
-  try { g.cancelScheduledValues(now); g.setValueAtTime(0.0001, now); g.exponentialRampToValueAtTime(BGM_VOL, now + 1.4); } catch (e) {}
-  BGM.nextStep = 0; BGM.nextTime = now + 0.1; clearInterval(BGM.timer); BGM.timer = setInterval(bgmTick, 50); bgmTick();
+  if (muted || !audioCtx) return;
+  if (!BGM.nodes) bgmBuild();
+  if (!BGM.nodes) return;
+  if (!BGM.on) {
+    BGM.on = true; BGM.nextTime = audioCtx.currentTime + 0.08; BGM.nextStep = 0;
+    try { BGM.nodes.master.gain.cancelScheduledValues(audioCtx.currentTime); BGM.nodes.master.gain.setTargetAtTime(BGM_VOL, audioCtx.currentTime, 0.4); } catch (e) {}
+    bgmTick();
+    BGM.timer = setInterval(bgmTick, 60);
+  }
 }
 function bgmStop() {
-  if (!BGM.on) return; BGM.on = false; clearInterval(BGM.timer); BGM.timer = 0;
-  if (BGM.nodes && audioCtx) { const now = audioCtx.currentTime, g = BGM.nodes.out.gain; try { g.cancelScheduledValues(now); g.setValueAtTime(Math.max(0.0001, g.value), now); g.exponentialRampToValueAtTime(0.0001, now + 0.12); } catch (e) {} }
+  if (!BGM.on) return;
+  BGM.on = false; clearInterval(BGM.timer);
+  if (BGM.nodes && audioCtx) { try { BGM.nodes.master.gain.setTargetAtTime(0, audioCtx.currentTime, 0.15); } catch (e) {} }
 }
 function updateMuteButton() {
-  const b = $id('scMuteBtn'), img = $id('scMuteImg'); if (!b) return;
-  if (img) img.src = '../assets/img/subway-coffee/' + (muted ? 'sound-muted.png' : 'sound-on.png');
-  b.setAttribute('aria-pressed', muted ? 'true' : 'false');
-  b.setAttribute('title', t(muted ? 'unmute' : 'mute')); b.setAttribute('aria-label', t(muted ? 'unmute' : 'mute'));
+  if (el.scMuteBtn) el.scMuteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  if (el.scMuteImg) el.scMuteImg.src = '../assets/img/subway-coffee/' + (muted ? 'sound-muted.png' : 'sound-on.png');
+  if (el.scMuteBtn) { el.scMuteBtn.setAttribute('title', muted ? t('unmute') : t('mute')); el.scMuteBtn.setAttribute('aria-label', muted ? t('unmute') : t('mute')); }
 }
 function toggleMute() {
   muted = !muted; sset(MUTE_KEY, muted ? '1' : '0');
-  if (muted) { bgmStop(); stopAmbience(); } else { ensureAudio(); if (S.phase === 'play') { startAmbience(); bgmStart(); } }
   updateMuteButton();
+  if (muted) { stopAmbience(); bgmStop(); }
+  else if (S.phase === 'play') { ensureAudio(); startAmbience(); bgmStart(); }
 }
 
 /* ==========================================================================
-   5) Three.js 아트 — 아침 햇살이 드는 지하철 객차
+   5) Three.js 아트 — 아침 햇살이 드는 지하철 객차 (v2)
    ========================================================================== */
 const LOOK = new THREE.Vector3(0, 1.16, -3.4);
 const camBase = new THREE.Vector3(0.04, 1.50, 2.45);
-let renderer, scene, camera, car, cupRig, surfGroup, surfMesh, ledCanvas, ledCtx, ledTex, outsideTexR, outsideTexL;
-let dropGroup, drops = [], handles = [], passengers = [], cupBase = { x: 0.2, y: -0.16, z: -0.56 };
+let renderer, scene, camera, car, cupRig, surfGroup, surfMesh, ledCanvas, ledCtx, ledTex;
+let sunLight, fillLight, hemiLight, ambLight, stripMat;
+let outPlaneR, outPlaneL, outMatR, outMatL, tunTexR, tunTexL, rivTexR, rivTexL;
+let dropGroup, drops = [], sparkGroup, sparks = [], handles = [], cupBase = { x: 0.2, y: -0.16, z: -0.56 };
+let doorLeaves = [], psdLeaves = [], platforms = {}, seatedPax = [];
+let platWallTex = null, platSignTex = null;
 const ledState = { text: '', sub: '', color: '#FF9A3D' };
+const DOOR_Z = -3.9;
 
 function makeTex(w, h, draw, opts) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   if (opts && opts.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opts.repeat[0], opts.repeat[1]); }
+  return { tex: t, canvas: c, ctx: g };
+}
+function dynTex(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return { tex: t, canvas: c, ctx: g };
 }
 function rr(g, x, y, w, h, r) {
@@ -1358,15 +1450,22 @@ function drawSideWall(g, w, h) {
   g.fillStyle = '#F4EAD9'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#E8D9C0'; g.fillRect(0, yy(0.94), w, h - yy(0.94));
   g.fillStyle = '#D6C3A5'; g.fillRect(0, yy(0.94), w, 4);
-  // 패널 이음매
   for (let z = -6.5; z <= 6.5; z += 1.0) { g.fillStyle = 'rgba(160,130,95,.16)'; g.fillRect(zx(z), yy(0.94), 2, h - yy(0.94)); }
-  // 노선 안내 띠
   g.fillStyle = '#FFFDF7'; rr(g, zx(-6.6), yy(2.02), 13.2 / 14 * w, 0.19 / 2.3 * h, 10); g.fill();
   g.strokeStyle = '#3FA35B'; g.lineWidth = 6; g.beginPath(); g.moveTo(zx(-6.2), yy(1.925)); g.lineTo(zx(6.2), yy(1.925)); g.stroke();
   for (let i = 0; i < 11; i++) { const px = zx(-6.2 + i * 1.24); g.beginPath(); g.arc(px, yy(1.925), 6, 0, 7); g.fillStyle = i === 4 ? '#BF5520' : '#FFFFFF'; g.fill(); g.strokeStyle = '#3FA35B'; g.lineWidth = 3; g.stroke(); }
-  // 문 두 개
+  // 문 두 개 — 앞쪽 문(z=-3.9)은 실제 3D 슬라이딩 도어가 들어갈 구멍으로 뚫는다
   [-3.9, 1.5].forEach((zc) => {
     const x0 = zx(zc - 0.66), x1 = zx(zc + 0.66), y0 = yy(1.98), y1 = h;
+    if (zc === -3.9) {
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+      g.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, y1 - y0); g.restore();
+      g.strokeStyle = '#F3E8D4'; g.lineWidth = 16; g.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+      g.strokeStyle = '#8F7B62'; g.lineWidth = 6; g.strokeRect(x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6);
+      g.fillStyle = '#6F5C47'; g.fillRect(x0 - 10, y0 - 14, x1 - x0 + 20, 14);
+      g.fillStyle = '#E8B33B'; g.fillRect(x0 + 4, y1 - 8, (x1 - x0) * 0.48, 8);
+      return;
+    }
     g.fillStyle = '#EFE5D2'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
     g.strokeStyle = '#CBB89C'; g.lineWidth = 5; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
     g.fillStyle = '#C8B597'; g.fillRect((x0 + x1) / 2 - 2.5, y0, 5, y1 - y0);
@@ -1391,7 +1490,6 @@ function drawFrontWall(g, w, h) {
   g.fillStyle = '#F4EAD9'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#E8D9C0'; g.fillRect(0, h * 0.60, w, h * 0.40);
   g.fillStyle = '#D6C3A5'; g.fillRect(0, h * 0.60 - 3, w, 6);
-  // 가운데 문
   const dx = w * 0.36, dw = w * 0.28, dy = h * 0.14;
   g.fillStyle = '#EFE5D2'; g.fillRect(dx, dy, dw, h - dy);
   g.strokeStyle = '#CBB89C'; g.lineWidth = 6; g.strokeRect(dx, dy, dw, h - dy);
@@ -1401,7 +1499,6 @@ function drawFrontWall(g, w, h) {
     g.fillStyle = '#CCDDD6'; g.fillRect(wx, wy, ww, wh); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(wx + 8, wy + 8, ww * 0.32, wh * 0.5);
     g.strokeStyle = '#B7A488'; g.lineWidth = 4; g.strokeRect(wx, wy, ww, wh);
   }
-  // 좌우 안내 포스터
   g.fillStyle = '#FBF4E6'; rr(g, w * 0.05, h * 0.2, w * 0.22, h * 0.28, 8); g.fill(); g.strokeStyle = '#D9C6A8'; g.lineWidth = 3; g.stroke();
   g.fillStyle = '#3FA35B'; rr(g, w * 0.07, h * 0.23, w * 0.18, h * 0.06, 4); g.fill();
   g.fillStyle = 'rgba(120,95,65,.35)'; g.fillRect(w * 0.08, h * 0.32, w * 0.16, 5); g.fillRect(w * 0.08, h * 0.36, w * 0.12, 5); g.fillRect(w * 0.08, h * 0.40, w * 0.15, 5);
@@ -1416,21 +1513,96 @@ function drawFloorTex(g, w, h) {
   g.fillStyle = 'rgba(150,120,85,.22)'; for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 2);
   g.fillStyle = 'rgba(190,120,70,.30)'; g.fillRect(w * 0.08, 0, 6, h); g.fillRect(w * 0.92 - 6, 0, 6, h);
 }
-function drawOutside(g, w, h) {
-  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#FFF5E2'); sky.addColorStop(0.55, '#FFE8C3'); sky.addColorStop(1, '#F6D4A2'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
-  const rad = g.createRadialGradient(w * 0.3, h * 0.36, 4, w * 0.3, h * 0.36, 110); rad.addColorStop(0, 'rgba(255,246,220,.95)'); rad.addColorStop(1, 'rgba(255,246,220,0)'); g.fillStyle = rad; g.fillRect(0, 0, w, h);
-  const r = mulberry32(7); g.fillStyle = 'rgba(212,168,118,.55)'; let x = 0; while (x < w) { const bw = 26 + r() * 48, bh = 28 + r() * 44; g.fillRect(x, h - bh - 16, bw, bh); x += bw + 6 + r() * 16; }
-  for (let i = 0; i < 4; i++) { const px = 26 + i * 128; g.fillStyle = '#2E8B8B'; g.fillRect(px, 16, 16, h - 16); g.fillStyle = '#F7EBD6'; g.fillRect(px - 3, 48, 22, 20); }
-  g.fillStyle = '#2F6E5B'; g.fillRect(w * 0.56, 28, 116, 26); g.fillStyle = '#FFF7E8'; g.font = 'bold 16px sans-serif'; g.fillText('2  SUBWAY', w * 0.56 + 14, 46);
-  g.fillStyle = 'rgba(255,242,204,.92)'; for (let i = 0; i < 5; i++) g.fillRect(64 + i * 100, 8, 24, 6);
-  g.fillStyle = 'rgba(150,105,60,.22)'; g.fillRect(0, h - 16, w, 16);
+/* 창밖 ① 어두운 터널 — 조명이 줄줄이 번쩍 */
+function drawTunnel(g, w, h) {
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#17110C'); bg.addColorStop(0.5, '#241A12'); bg.addColorStop(1, '#0C0907'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  // 콘크리트 구조물 이음매
+  g.fillStyle = 'rgba(70,52,36,.5)'; for (let x = 32; x < w; x += 96) g.fillRect(x, 0, 8, h);
+  g.fillStyle = 'rgba(80,60,40,.35)'; g.fillRect(0, h * 0.62, w, 4); g.fillRect(0, h * 0.2, w, 3);
+  // 케이블
+  g.strokeStyle = 'rgba(96,78,60,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h * 0.3); g.bezierCurveTo(w * 0.25, h * 0.4, w * 0.5, h * 0.2, w, h * 0.32); g.stroke();
+  // 줄지어 지나가는 터널 조명
+  for (let i = 0; i < 4; i++) {
+    const x = 48 + i * 128;
+    const gl = g.createRadialGradient(x, h * 0.34, 2, x, h * 0.34, 70); gl.addColorStop(0, 'rgba(255,214,140,.95)'); gl.addColorStop(0.25, 'rgba(255,170,80,.55)'); gl.addColorStop(1, 'rgba(255,150,60,0)');
+    g.fillStyle = gl; g.fillRect(x - 70, 0, 140, h);
+    g.fillStyle = '#FFF1CC'; rr(g, x - 20, h * 0.3, 40, h * 0.09, 8); g.fill();
+  }
+  // 신호등(빨간 점)
+  for (let i = 0; i < 2; i++) { g.fillStyle = '#FF5A3C'; g.beginPath(); g.arc(160 + i * 256, h * 0.78, 5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,90,60,.3)'; g.beginPath(); g.arc(160 + i * 256, h * 0.78, 16, 0, 7); g.fill(); }
+  // 레일
+  g.fillStyle = 'rgba(120,100,80,.35)'; g.fillRect(0, h * 0.9, w, 3); g.fillRect(0, h * 0.96, w, 3);
+}
+/* 창밖 ② 눈부신 한강 다리 — 햇살·강물·사장교 케이블 */
+function drawRiver(g, w, h) {
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.6); sky.addColorStop(0, '#8FC8EE'); sky.addColorStop(0.7, '#FFE8C2'); sky.addColorStop(1, '#FFF3D9'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.62);
+  const sun = g.createRadialGradient(w * 0.3, h * 0.3, 4, w * 0.3, h * 0.3, 120); sun.addColorStop(0, 'rgba(255,252,235,1)'); sun.addColorStop(0.2, 'rgba(255,236,180,.85)'); sun.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = sun; g.fillRect(0, 0, w, h * 0.7);
+  // 강 건너 스카이라인
+  const r = mulberry32(23); g.fillStyle = 'rgba(150,170,186,.75)';
+  let x = 0; while (x < w) { const bw = 20 + r() * 34, bh = 14 + r() * 30; g.fillRect(x, h * 0.6 - bh, bw, bh); x += bw + 4 + r() * 10; }
+  // 강물
+  const wt = g.createLinearGradient(0, h * 0.6, 0, h); wt.addColorStop(0, '#8FCBEA'); wt.addColorStop(0.4, '#5BA7D6'); wt.addColorStop(1, '#3F86BC'); g.fillStyle = wt; g.fillRect(0, h * 0.6, w, h * 0.4);
+  for (let i = 0; i < 90; i++) { const sx = r() * w, sy = h * (0.62 + r() * 0.36); g.fillStyle = 'rgba(255,250,235,' + (0.25 + r() * 0.55) + ')'; g.fillRect(sx, sy, 6 + r() * 22, 1.6); }
+  // 햇살 반짝임 (태양 아래)
+  for (let i = 0; i < 26; i++) { const sx = w * 0.3 + (r() - 0.5) * 120, sy = h * (0.62 + r() * 0.34); g.fillStyle = 'rgba(255,246,200,' + (0.4 + r() * 0.5) + ')'; g.fillRect(sx, sy, 4 + r() * 16, 2); }
+  // 사장교 타워 + 케이블
+  for (let k = 0; k < 2; k++) {
+    const tx = w * (0.12 + k * 0.5);
+    g.strokeStyle = 'rgba(225,232,238,.95)'; g.lineWidth = 7; g.beginPath(); g.moveTo(tx, h * 0.62); g.lineTo(tx, 0); g.stroke();
+    g.lineWidth = 1.6; g.strokeStyle = 'rgba(232,238,244,.85)';
+    for (let i = 1; i <= 6; i++) { g.beginPath(); g.moveTo(tx, h * 0.12); g.lineTo(tx - i * 22, h * 0.36); g.stroke(); g.beginPath(); g.moveTo(tx, h * 0.12); g.lineTo(tx + i * 22, h * 0.36); g.stroke(); }
+  }
+  // 다리 난간 (아래쪽을 스르륵)
+  g.fillStyle = 'rgba(60,74,88,.85)'; g.fillRect(0, h * 0.86, w, 6); g.fillStyle = 'rgba(60,74,88,.55)';
+  for (let px = 0; px < w; px += 26) g.fillRect(px, h * 0.8, 4, h * 0.2);
+  g.fillStyle = 'rgba(60,74,88,.5)'; g.fillRect(0, h * 0.8, w, 4);
+}
+/* 도어 한 짝 */
+function drawDoorLeaf(g, w, h) {
+  g.fillStyle = '#EFE5D2'; g.fillRect(0, 0, w, h);
+  const grd = g.createLinearGradient(0, 0, 0, h); grd.addColorStop(0, 'rgba(255,255,255,.28)'); grd.addColorStop(1, 'rgba(160,130,90,.12)');
+  g.fillStyle = grd; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#C6B294'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+  g.fillStyle = '#CBB89C'; g.fillRect((w - 8) / 2, 0, 8, h);
+  const wx = w * 0.13, wy = h * 0.14, ww = w * 0.74, wh = h * 0.42;
+  g.save(); g.globalCompositeOperation = 'destination-out'; rr(g, wx, wy, ww, wh, 26); g.fillStyle = '#000'; g.fill(); g.restore();
+  g.strokeStyle = '#B7A488'; g.lineWidth = 8; rr(g, wx, wy, ww, wh, 26); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(wx + 12, wy + 10, ww * 0.3, 6);
+  g.fillStyle = '#D9C9AE'; g.fillRect(12, h * 0.72, w - 24, h * 0.2);
+}
+function drawPsdLeaf(g, w, h) {
+  g.clearRect(0, 0, w, h);
+  g.fillStyle = 'rgba(196,226,226,.22)'; g.fillRect(6, 6, w - 12, h - 12);
+  g.strokeStyle = '#9AA3A6'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.moveTo(w * 0.14, h); g.lineTo(w * 0.36, 0); g.lineTo(w * 0.48, 0); g.lineTo(w * 0.26, h); g.fill();
+  g.fillStyle = '#C9D2D4'; g.beginPath(); g.arc(w * 0.84, h * 0.52, 6, 0, 7); g.fill();
+}
+function drawStationEnd(g, w, h) {
+  // 승강장 끝 벽: 계단·에스컬레이터 출구 느낌
+  g.fillStyle = '#DDD5C5'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#CFC6B4'; g.fillRect(0, h * 0.78, w, h * 0.22);
+  g.fillStyle = '#3FA35B'; g.fillRect(0, h * 0.74, w, 8);
+  g.fillStyle = '#4A4038'; g.beginPath(); g.moveTo(w * 0.3, h * 0.74); g.lineTo(w * 0.48, h * 0.12); g.lineTo(w * 0.62, h * 0.12); g.lineTo(w * 0.7, h * 0.74); g.closePath(); g.fill();
+  g.strokeStyle = '#8C8172'; g.lineWidth = 4; for (let i = 1; i < 6; i++) { g.beginPath(); g.moveTo(w * 0.3, h * (0.74 - i * 0.1)); g.lineTo(w * 0.7, h * (0.74 - i * 0.1)); g.stroke(); }
+  g.fillStyle = '#1F5B45'; rr(g, w * 0.44, h * 0.16, w * 0.2, h * 0.14, 4); g.fill();
+  g.fillStyle = '#EAF3EC'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EXIT →', w * 0.54, h * 0.23);
+  g.fillStyle = '#FBF4E6'; rr(g, w * 0.06, h * 0.2, w * 0.16, h * 0.34, 6); g.fill(); g.fillStyle = '#6E8FA8'; g.fillRect(w * 0.075, h * 0.26, w * 0.13, h * 0.1);
+  g.fillStyle = '#FBF4E6'; rr(g, w * 0.78, h * 0.2, w * 0.16, h * 0.34, 6); g.fill(); g.fillStyle = '#D98A55'; g.fillRect(w * 0.795, h * 0.26, w * 0.13, h * 0.1);
+  g.textAlign = 'start'; g.textBaseline = 'alphabetic';
+}
+function drawPlatformFloor(g, w, h) {
+  g.fillStyle = '#D3D2CC'; g.fillRect(0, 0, w, h);
+  const r = mulberry32(41);
+  for (let i = 0; i < 700; i++) { g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,.10)' : 'rgba(90,90,86,.10)'; g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3); }
+  g.strokeStyle = 'rgba(120,118,110,.35)'; g.lineWidth = 2;
+  for (let y = 0; y <= h; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  for (let x = 0; x <= w; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
 }
 function drawCoffee(g, w, h) {
   const cx = w / 2, cy = h / 2;
   const gr = g.createRadialGradient(cx, cy, 4, cx, cy, w / 2);
   gr.addColorStop(0, '#3B1F0F'); gr.addColorStop(0.55, '#5A3118'); gr.addColorStop(0.82, '#8A5427'); gr.addColorStop(0.93, '#B9834A'); gr.addColorStop(1, '#C99A63');
   g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, w / 2, 0, 7); g.fill();
-  // 크레마 링
   g.strokeStyle = 'rgba(214,170,112,.75)'; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, w / 2 - 8, 0, 7); g.stroke();
   const r = mulberry32(3);
   for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = r() * w * 0.22; g.fillStyle = 'rgba(226,190,140,' + (0.25 + r() * 0.3) + ')'; g.beginPath(); g.arc(cx + Math.cos(a) * (w / 2 - 12) + Math.cos(a) * d * 0.2, cy + Math.sin(a) * (h / 2 - 12) + Math.sin(a) * d * 0.2, 1.5 + r() * 3, 0, 7); g.fill(); }
@@ -1441,7 +1613,6 @@ function drawSleeve(g, w, h) {
   const r = mulberry32(13);
   for (let i = 0; i < 260; i++) { g.fillStyle = r() > 0.5 ? 'rgba(255,235,205,.10)' : 'rgba(90,55,25,.10)'; g.fillRect(r() * w, r() * h, 6 + r() * 16, 1.4); }
   g.fillStyle = '#B57B47'; g.fillRect(0, 0, w, 7); g.fillRect(0, h - 7, w, 7);
-  // 로고 (네 방향)
   [0.125, 0.375, 0.625, 0.875].forEach((u) => {
     const cx = w * u, cy = h * 0.42;
     g.fillStyle = '#E6732F'; g.beginPath(); g.arc(cx, cy, 24, 0, 7); g.fill();
@@ -1469,31 +1640,140 @@ function setLed(text, sub, color) {
   if (ledState.text === text && ledState.sub === (sub || '') && ledState.color === (color || '#FF9A3D')) return;
   ledState.text = text; ledState.sub = sub || ''; ledState.color = color || '#FF9A3D'; drawLed();
 }
+function drawStationWall() {
+  if (!platWallTex) return;
+  const g = platWallTex.ctx, w = platWallTex.canvas.width, h = platWallTex.canvas.height;
+  g.fillStyle = '#E9E3D6'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#DAD1BF'; g.fillRect(0, h * 0.72, w, h * 0.28);
+  g.strokeStyle = 'rgba(150,138,118,.28)'; g.lineWidth = 2; for (let x = 0; x < w; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h * 0.72); g.stroke(); }
+  g.fillStyle = '#3FA35B'; g.fillRect(0, h * 0.66, w, 10);
+  g.fillStyle = '#FBF4E6'; rr(g, w * 0.055, h * 0.14, w * 0.11, h * 0.44, 6); g.fill(); g.fillStyle = '#D98A55'; g.fillRect(w * 0.068, h * 0.2, w * 0.084, h * 0.1); g.fillStyle = 'rgba(120,95,65,.4)'; g.fillRect(w * 0.068, h * 0.34, w * 0.08, 4); g.fillRect(w * 0.068, h * 0.4, w * 0.06, 4);
+  g.fillStyle = '#FBF4E6'; rr(g, w * 0.835, h * 0.14, w * 0.11, h * 0.44, 6); g.fill(); g.fillStyle = '#6E8FA8'; g.fillRect(w * 0.848, h * 0.2, w * 0.084, h * 0.1); g.fillStyle = 'rgba(120,95,65,.4)'; g.fillRect(w * 0.848, h * 0.34, w * 0.08, 4); g.fillRect(w * 0.848, h * 0.4, w * 0.06, 4);
+  // 역명판 — 벽을 따라 작게 여러 개
+  const boards = [0.07, 0.29, 0.51, 0.73];
+  boards.forEach((u) => {
+    const bx = w * u, bw = w * 0.13, by = h * 0.22, bh = h * 0.26;
+    g.fillStyle = '#FFFFFF'; rr(g, bx, by, bw, bh, 6); g.fill(); g.strokeStyle = '#3FA35B'; g.lineWidth = 4; rr(g, bx, by, bw, bh, 6); g.stroke();
+    g.fillStyle = '#2E5B45'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    let fs = 22; g.font = 'bold ' + fs + 'px "Gowun Batang", "Noto Sans KR", sans-serif';
+    const nm = (STC.stationName || '') + '역';
+    while (g.measureText(nm).width > bw - 10 && fs > 9) { fs -= 2; g.font = 'bold ' + fs + 'px "Gowun Batang", "Noto Sans KR", sans-serif'; }
+    g.fillText(nm, bx + bw / 2, by + bh * 0.52);
+  });
+  g.textAlign = 'start'; g.textBaseline = 'alphabetic';
+  platWallTex.tex.needsUpdate = true;
+}
+function drawPlatformSign() {
+  if (!platSignTex) return;
+  const g = platSignTex.ctx, w = platSignTex.canvas.width, h = platSignTex.canvas.height;
+  g.fillStyle = '#1F5B45'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#EAF3EC'; g.lineWidth = 4; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const nm = (STC.stationName || '') + '  ' + (STC.stationEn || '');
+  let fs = 44; g.font = 'bold ' + fs + 'px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+  while (g.measureText(nm).width > w - 90 && fs > 18) { fs -= 2; g.font = 'bold ' + fs + 'px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif'; }
+  g.fillText(nm, w / 2, h * 0.52);
+  g.textAlign = 'start'; g.textBaseline = 'alphabetic';
+  platSignTex.tex.needsUpdate = true;
+}
+function setPlatformStation(name, en) {
+  STC.stationName = name || ''; STC.stationEn = en || '';
+  drawStationWall(); drawPlatformSign();
+}
 
-function makePassenger(o) {
+/* ---------- 5a) 승객 리그(관절 보행) ---------- */
+const SKIN_TONES = ['#F2C9A4', '#EDBD93', '#D9A276', '#F4D3B4', '#C99368', '#E8B88E'];
+const HAIR_COLS = ['#241C17', '#2E241D', '#3B2C22', '#1B1614', '#4A3526', '#5B3A26'];
+const COAT_COLS = ['#C97B5A', '#6E8FA8', '#D9B25A', '#8A9A7B', '#B58AA5', '#5E6B7A', '#E0D2BE', '#A65E4E', '#7E9E87', '#C48F6A', '#4F5D75', '#B0533F', '#8F7BA6', '#5C8A8A', '#D68A8A', '#EFE3CF', '#3F4B5C', '#C2A06B', '#9A4E4E', '#516E7E'];
+const PANTS_COLS = ['#39404C', '#2E3440', '#4A4E57', '#5B5E6B', '#3A3F33', '#6B5B4B'];
+const SHOE_COLS = ['#2B2622', '#3D3630', '#5A4A3C', '#EDE6DA', '#1F1F22'];
+const BAG_COLS = ['#8A6A4A', '#5B4B3E', '#4C4A56', '#7A3B32', '#2F4A5C', '#C2A35B', '#E8E0D0', '#33553F'];
+const HAIR_STYLES = ['short', 'bob', 'short', 'ponytail', 'cap', 'bun', 'long', 'short', 'bob', 'ponytail', 'cap', 'short'];
+function pick(arr, rng) { return arr[Math.floor(rng() * arr.length) % arr.length]; }
+function passengerLook(rng) {
+  return {
+    skin: pick(SKIN_TONES, rng), hair: pick(HAIR_COLS, rng), coat: pick(COAT_COLS, rng), pants: pick(PANTS_COLS, rng), shoe: pick(SHOE_COLS, rng),
+    bag: pick(BAG_COLS, rng), hairStyle: pick(HAIR_STYLES, rng), fem: rng() < 0.48, scale: 0.92 + rng() * 0.14,
+    backpack: rng() < 0.36, shoulder: rng() < 0.28, tote: rng() < 0.2, umbrella: rng() < 0.2,
+    phone: rng() < 0.3, coffee: rng() < 0.13, briefcase: rng() < 0.13, skirt: rng() < 0.22
+  };
+}
+function makeHair(style, m, mCoat) {
   const g = new THREE.Group();
-  const coat = new THREE.MeshStandardMaterial({ color: o.coat, roughness: 0.92 });
-  const pants = new THREE.MeshStandardMaterial({ color: o.pants || '#39404C', roughness: 0.92 });
-  const skin = new THREE.MeshStandardMaterial({ color: o.skin || '#F0C6A2', roughness: 0.82 });
-  const hair = new THREE.MeshStandardMaterial({ color: o.hair || '#2A221D', roughness: 0.9 });
-  const leg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.058, 0.62, 8), pants); leg1.position.set(-0.075, 0.33, 0);
-  const leg2 = leg1.clone(); leg2.position.x = 0.075; g.add(leg1, leg2);
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.4, 4, 12), coat); body.position.y = 1.0; body.scale.set(1.02, 1, 0.82); g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.098, 14, 12), skin); head.position.y = 1.47; g.add(head);
-  const hairM = new THREE.Mesh(new THREE.SphereGeometry(0.104, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hair); hairM.position.y = 1.49; g.add(hairM);
-  if (o.phone) {
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.26, 4, 8), coat); arm.position.set(0.15, 1.12, 0.15); arm.rotation.x = 0.9; arm.rotation.z = 0.25; g.add(arm);
-    const ph = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.13, 0.012), new THREE.MeshBasicMaterial({ color: '#FFF3D8' })); ph.position.set(0.13, 1.19, 0.25); ph.rotation.x = -0.5; g.add(ph);
-  } else if (o.strap) {
-    const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.34, 4, 8), coat); arm.position.set(-0.18, 1.34, 0.02); arm.rotation.z = -0.2; g.add(arm);
-  } else {
-    const a1 = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.36, 4, 8), coat); a1.position.set(-0.20, 1.06, 0); g.add(a1);
-    const a2 = a1.clone(); a2.position.x = 0.20; g.add(a2);
-  }
-  if (o.bag) { const bag = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.32, 0.14), new THREE.MeshStandardMaterial({ color: o.bag, roughness: 0.9 })); bag.position.set(0, 1.02, -0.17); g.add(bag); }
-  if (o.bagFront) { const bag = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.2, 0.26), new THREE.MeshStandardMaterial({ color: o.bagFront, roughness: 0.9 })); bag.position.set(0.17, 0.86, 0.03); g.add(bag); }
-  g.userData.sway = o.sway || 1;
+  if (style === 'short') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.106, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.6), m); h.position.y = 1.552; g.add(h); }
+  else if (style === 'bob') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.76), m); h.position.y = 1.542; h.scale.set(1.05, 1.05, 1.0); g.add(h); }
+  else if (style === 'long') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.76), m); h.position.y = 1.542; g.add(h); const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.2, 3, 8), m); b.position.set(0, 1.36, -0.1); g.add(b); }
+  else if (style === 'ponytail') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.106, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.6), m); h.position.y = 1.552; g.add(h); const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.16, 3, 6), m); p.position.set(0, 1.45, -0.135); p.rotation.x = 0.45; g.add(p); }
+  else if (style === 'bun') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.106, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.6), m); h.position.y = 1.552; g.add(h); const p = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), m); p.position.set(0, 1.63, -0.06); g.add(p); }
+  else if (style === 'cap') { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.112, 0.075, 10), mCoat); c.position.y = 1.6; g.add(c); const br = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.12), mCoat); br.position.set(0, 1.572, -0.14); br.rotation.x = 0.1; g.add(br); }
   return g;
+}
+function makeRig(look) {
+  const g = new THREE.Group();
+  const mat = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.92 : r });
+  const mCoat = mat(look.coat), mPants = mat(look.pants), mSkin = mat(look.skin, 0.82), mHair = mat(look.hair, 0.9), mShoe = mat(look.shoe, 0.85), mBag = mat(look.bag, 0.9);
+  const body = new THREE.Group(); g.add(body);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(look.fem ? 0.142 : 0.158, 0.34, 3, 8), mCoat); torso.position.y = 1.07; torso.scale.set(look.fem ? 0.94 : 1.04, 1, 0.8); body.add(torso);
+  if (look.skirt) { const sk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.36, 8), mCoat); sk.position.y = 0.79; body.add(sk); }
+  else if (look.fem) { const hm = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.2, 0.26, 8), mCoat); hm.position.y = 0.83; body.add(hm); }
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.098, 10, 8), mSkin); head.position.y = 1.53; body.add(head);
+  const hair = makeHair(look.hairStyle, mHair, mat(pick(['#2E3440', '#7A3B32', '#2F4A5C', '#5A4A3C'], mulberry32(Math.floor(look.scale * 1000)))));
+  body.add(hair);
+  // 팔 (어깨 피벗)
+  const armGeo = new THREE.CapsuleGeometry(0.042, 0.36, 2, 6);
+  const armL = new THREE.Group(); armL.position.set(-0.192, 1.31, 0); const armLM = new THREE.Mesh(armGeo, mCoat); armLM.position.y = -0.23; armL.add(armLM); armL.rotation.z = -0.09; body.add(armL);
+  const armR = new THREE.Group(); armR.position.set(0.192, 1.31, 0); const armRM = new THREE.Mesh(armGeo, mCoat); armRM.position.y = -0.23; armR.add(armRM); armR.rotation.z = 0.09; body.add(armR);
+  // 다리 (엉덩이 피벗)
+  const legGeo = new THREE.CapsuleGeometry(0.056, 0.56, 2, 6);
+  const legL = new THREE.Group(); legL.position.set(-0.078, 0.80, 0); const legLM = new THREE.Mesh(legGeo, mPants); legLM.position.y = -0.35; legL.add(legLM); const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.07, 0.21), mShoe); shoeL.position.set(0, -0.765, 0.05); legL.add(shoeL); g.add(legL);
+  const legR = new THREE.Group(); legR.position.set(0.078, 0.80, 0); const legRM = new THREE.Mesh(legGeo, mPants); legRM.position.y = -0.35; legR.add(legRM); const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.07, 0.21), mShoe); shoeR.position.set(0, -0.765, 0.05); legR.add(shoeR); g.add(legR);
+  // 소품
+  if (look.backpack) { const bp = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.33, 0.15), mBag); bp.position.set(0, 1.12, -0.2); body.add(bp); const pk = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.06), mat('#000000', 1)); pk.material.color.offsetHSL(0, 0, -0.06); pk.position.set(0, 1.06, -0.29); body.add(pk); }
+  if (look.shoulder) { const bg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.24, 0.3), mBag); bg.position.set(-0.235, 0.9, 0.0); body.add(bg); const st = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.7, 0.02), mBag); st.position.set(0.01, 1.12, 0.14); st.rotation.z = 0.62; body.add(st); }
+  if (look.tote) { const tg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.28, 0.09), mBag); tg.position.set(0.23, 0.84, -0.02); tg.rotation.z = 0.08; body.add(tg); }
+  if (look.umbrella) { const um = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.8, 6), mat('#2F3B4C', 0.8)); um.position.set(-0.24, 0.5, 0.02); um.rotation.x = 0.08; body.add(um); const hd = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.011, 6, 10), mat('#6B4A33', 0.8)); hd.position.set(-0.24, 0.92, -0.03); body.add(hd); }
+  let phoneMesh = null, cupMesh = null, caseMesh = null;
+  if (look.phone) { phoneMesh = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.135, 0.014), new THREE.MeshBasicMaterial({ color: '#FFF3D8' })); phoneMesh.position.set(0, -0.47, 0.05); phoneMesh.rotation.x = -0.4; armR.add(phoneMesh); }
+  if (look.coffee) { cupMesh = new THREE.Group(); const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.028, 0.095, 8), mat('#FCF7EE', 0.7)); c1.position.y = 0.0; cupMesh.add(c1); const c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.033, 0.04, 8), mat('#C8915C', 0.9)); c2.position.y = -0.005; cupMesh.add(c2); cupMesh.position.set(0, -0.52, 0.04); armR.add(cupMesh); }
+  if (look.briefcase) { caseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.27, 0.38), mat('#4A3A2E', 0.8)); caseMesh.position.set(0, -0.58, 0.02); caseMesh.rotation.y = Math.PI / 2; armR.add(caseMesh); }
+  const rig = { grp: g, body: body, armL: armL, armR: armR, legL: legL, legR: legR, look: look, hasPhone: !!phoneMesh, hasCup: !!cupMesh, hasCase: !!caseMesh, armLFree: true, armRFree: !(phoneMesh || cupMesh || caseMesh), state: 'idle' };
+  g.scale.setScalar(look.scale);
+  g.visible = false;
+  return rig;
+}
+function resetRig(rig) {
+  rig.grp.visible = false;
+  rig.grp.position.set(0, -5, 0); rig.grp.rotation.set(0, 0, 0);
+  rig.body.position.y = 0; rig.body.rotation.set(0, 0, 0);
+  rig.legL.rotation.x = 0; rig.legR.rotation.x = 0;
+  rig.armL.rotation.set(0, 0, -0.09); rig.armR.rotation.set(0, 0, 0.09);
+  rig.armRFree = !(rig.hasPhone || rig.hasCup || rig.hasCase); rig.armLFree = true;
+  rig.state = 'idle';
+}
+function poseStand(rig, ry, hold) {
+  rig.state = 'stand';
+  rig.body.position.y = 0; rig.body.rotation.set(0, 0, 0);
+  rig.legL.rotation.x = 0; rig.legR.rotation.x = 0;
+  rig.armL.rotation.set(0, 0, -0.09);
+  rig.armR.rotation.set(0, 0, 0.09);
+  rig.armRFree = !(rig.hasPhone || rig.hasCup || rig.hasCase); rig.armLFree = true;
+  const h = hold || (rig.hasPhone ? 'phone' : (rig.hasCup ? 'cup' : (rig.hasCase ? 'case' : (rig.look.scale > 1.02 && rig.grp.id % 3 === 0 ? 'strap' : 'none'))));
+  if (h === 'phone') { rig.armR.rotation.set(1.02, 0, 0.05); rig.armRFree = false; }
+  else if (h === 'cup') { rig.armR.rotation.set(0.82, 0, 0.06); rig.armRFree = false; }
+  else if (h === 'case') { rig.armR.rotation.set(0.12, 0, 0.06); rig.armRFree = false; }
+  else if (h === 'strap') { rig.armR.rotation.set(2.52, 0, 0.16); rig.armRFree = false; }
+  rig.grp.rotation.set(0, ry, 0);
+  rig.ry = ry; rig.sway = 1;
+}
+function animateGait(r, ph, amp, lean) {
+  const s = Math.sin(ph), c = Math.cos(ph);
+  r.legL.rotation.x = s * amp; r.legR.rotation.x = -s * amp;
+  if (r.armLFree) r.armL.rotation.x = -s * amp * 0.75;
+  if (r.armRFree) r.armR.rotation.x = s * amp * 0.75;
+  r.armL.rotation.z = -0.09; if (r.armRFree) r.armR.rotation.z = 0.09;
+  r.body.position.y = Math.abs(c) * 0.024 * amp * 1.5;
+  r.body.rotation.x = -lean;
+  r.body.rotation.z = s * 0.035;
 }
 function makeSeatedPassenger(o) {
   const g = new THREE.Group();
@@ -1501,52 +1781,50 @@ function makeSeatedPassenger(o) {
   const skin = new THREE.MeshStandardMaterial({ color: o.skin || '#F0C6A2', roughness: 0.82 });
   const hair = new THREE.MeshStandardMaterial({ color: o.hair || '#2A221D', roughness: 0.9 });
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.3, 4, 10), coat); body.position.y = 0.86; body.rotation.x = -0.12; g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), skin); head.position.set(0, 1.27, 0.02); g.add(head);
-  const hairM = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), hair); hairM.position.set(0, 1.285, 0.02); g.add(hairM);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), skin); head.position.set(0, 1.27, 0.02); g.add(head);
+  const hairM = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62), hair); hairM.position.set(0, 1.285, 0.02); g.add(hairM);
   const lap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.4), new THREE.MeshStandardMaterial({ color: o.pants || '#39404C', roughness: 0.92 })); lap.position.set(0, 0.52, 0.22); g.add(lap);
+  if (o.phone) { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.26, 3, 6), coat); arm.position.set(0.14, 0.86, 0.2); arm.rotation.x = 1.0; g.add(arm); const ph = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.012), new THREE.MeshBasicMaterial({ color: '#FFF3D8' })); ph.position.set(0.1, 0.92, 0.36); ph.rotation.x = -0.5; g.add(ph); }
+  if (o.bag) { const bag = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.12), new THREE.MeshStandardMaterial({ color: o.bag, roughness: 0.9 })); bag.position.set(0, 0.7, 0.2); g.add(bag); }
   g.userData.sway = 0.35;
   return g;
 }
 
+/* ---------- 5b) 객차 · 문 · 승강장 짓기 ---------- */
 function buildCar() {
   car = new THREE.Group(); scene.add(car);
   const H = 2.30, W = 2.9, L = 14;
-  // 바닥
   const floorTex = makeTex(256, 512, drawFloorTex, { repeat: [1, 4] }).tex;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, L), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.82 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = 0; car.add(floor);
-  // 천장
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, L), new THREE.MeshStandardMaterial({ color: '#F8F1E4', roughness: 0.9 }));
   ceil.rotation.x = Math.PI / 2; ceil.position.y = H; car.add(ceil);
-  // 조명 스트립
-  const stripMat = new THREE.MeshBasicMaterial({ color: '#FFF6DA' });
+  stripMat = new THREE.MeshBasicMaterial({ color: '#FFF6DA' });
   [-0.52, 0.52].forEach((x) => { const st = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.02, 12.6), stripMat); st.position.set(x, H - 0.02, 0); car.add(st); });
-  // 옆 벽 (창문은 투명 구멍)
   const wallTex = makeTex(2048, 336, drawSideWall).tex;
   const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9, alphaTest: 0.5, side: THREE.DoubleSide });
   const wallR = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat); wallR.position.set(1.45, H / 2, 0); wallR.rotation.y = -Math.PI / 2; car.add(wallR);
   const wallL = new THREE.Mesh(new THREE.PlaneGeometry(L, H), wallMat); wallL.position.set(-1.45, H / 2, 0); wallL.rotation.y = Math.PI / 2; car.add(wallL);
-  // 앞 벽
   const frontTex = makeTex(512, 512, drawFrontWall).tex;
   const front = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.9 }));
   front.position.set(0, H / 2, -7); car.add(front);
-  // 뒷 벽 (카메라 뒤)
   const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ color: '#EFE4D0', roughness: 0.9 }));
   back.position.set(0, H / 2, 7); back.rotation.y = Math.PI; car.add(back);
-  // 창밖 풍경 (스크롤)
-  const outR = makeTex(512, 128, drawOutside, { repeat: [3, 1] }); outsideTexR = outR.tex;
-  const outL = makeTex(512, 128, drawOutside, { repeat: [3, 1] }); outsideTexL = outL.tex;
-  const outMatR = new THREE.MeshBasicMaterial({ map: outsideTexR, toneMapped: false });
-  const outMatL = new THREE.MeshBasicMaterial({ map: outsideTexL, toneMapped: false });
-  const outPlaneR = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatR); outPlaneR.position.set(2.7, 1.42, 0); outPlaneR.rotation.y = -Math.PI / 2; car.add(outPlaneR);
-  const outPlaneL = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatL); outPlaneL.position.set(-2.7, 1.42, 0); outPlaneL.rotation.y = Math.PI / 2; car.add(outPlaneL);
+  // 창밖 풍경 (터널 / 한강)
+  const tunR = makeTex(512, 128, drawTunnel, { repeat: [4, 1] }); tunTexR = tunR.tex;
+  const tunL = makeTex(512, 128, drawTunnel, { repeat: [4, 1] }); tunTexL = tunL.tex;
+  const rivR = makeTex(512, 128, drawRiver, { repeat: [2, 1] }); rivTexR = rivR.tex;
+  const rivL = makeTex(512, 128, drawRiver, { repeat: [2, 1] }); rivTexL = rivL.tex;
+  outMatR = new THREE.MeshBasicMaterial({ map: tunTexR, toneMapped: false });
+  outMatL = new THREE.MeshBasicMaterial({ map: tunTexL, toneMapped: false });
+  outPlaneR = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatR); outPlaneR.position.set(2.7, 1.42, 0); outPlaneR.rotation.y = -Math.PI / 2; car.add(outPlaneR);
+  outPlaneL = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatL); outPlaneL.position.set(-2.7, 1.42, 0); outPlaneL.rotation.y = Math.PI / 2; car.add(outPlaneL);
   // LED 전광판
   ledCanvas = document.createElement('canvas'); ledCanvas.width = 512; ledCanvas.height = 96; ledCtx = ledCanvas.getContext('2d');
   ledTex = new THREE.CanvasTexture(ledCanvas); ledTex.colorSpace = THREE.SRGBColorSpace;
   const led = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.28), new THREE.MeshBasicMaterial({ map: ledTex, toneMapped: false }));
   led.position.set(0, 2.02, -6.97); car.add(led);
   drawLed();
-
   // 좌석 벤치
   const seatMat = new THREE.MeshStandardMaterial({ color: '#D9A24A', roughness: 0.85 });
   const seatBase = new THREE.MeshStandardMaterial({ color: '#B7A48A', roughness: 0.9 });
@@ -1555,54 +1833,109 @@ function buildCar() {
     const base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.40, 12.6), seatBase); base.position.set(s * 1.17, 0.2, 0); car.add(base);
     const bak = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.5, 12.6), seatMat); bak.position.set(s * 1.41, 0.72, 0); car.add(bak);
   });
-  // 손잡이 봉 (세로 기둥 + 천장 가로 봉)
+  // 손잡이 봉
   const metal = new THREE.MeshStandardMaterial({ color: '#DAD5CA', metalness: 0.45, roughness: 0.28 });
-  [-4.6, -1.6, 1.6, 4.2].forEach((z) => { [-0.68, 0.68].forEach((x) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, H, 12), metal); p.position.set(x, H / 2, z); car.add(p); }); });
+  [-4.6, -1.6, 1.6, 4.2].forEach((z) => { [-0.68, 0.68].forEach((x) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, H, 10), metal); p.position.set(x, H / 2, z); car.add(p); }); });
   [-0.62, 0.62].forEach((x) => {
-    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 12.6, 10), metal); rail.rotation.x = Math.PI / 2; rail.position.set(x, 2.02, 0); car.add(rail);
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 12.6, 8), metal); rail.rotation.x = Math.PI / 2; rail.position.set(x, 2.02, 0); car.add(rail);
     for (let z = -5.6; z <= 5.61; z += 0.8) {
       const piv = new THREE.Group(); piv.position.set(x, 2.02, z);
       const strap = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.13, 0.008), new THREE.MeshStandardMaterial({ color: '#EFE5D2', roughness: 0.9 })); strap.position.y = -0.065; piv.add(strap);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 8, 20), new THREE.MeshStandardMaterial({ color: '#F8F3E8', roughness: 0.6 })); ring.position.y = -0.19; piv.add(ring);
-      car.add(piv); handles.push({ grp: piv, vx: 0, ax: 0, vz: 0, az: 0, ph: (z * 1.7 + x * 3.1) });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.011, 6, 14), new THREE.MeshStandardMaterial({ color: '#F8F3E8', roughness: 0.6 })); ring.position.y = -0.19; piv.add(ring);
+      car.add(piv);
+      handles.push({ grp: piv, vx: 0, ax: 0, vz: 0, az: 0, ph: (z * 1.7 + x * 3.1) });
     }
   });
-  // 승객들 (서 있는 사람)
-  const stand = [
-    { x: -0.88, z: -3.6, ry: 0.5, coat: '#C97B5A', phone: true },
-    { x: -0.55, z: -2.4, ry: 0.15, coat: '#6E8FA8', strap: true, bag: '#8A6A4A' },
-    { x: 0.86, z: -4.5, ry: -0.6, coat: '#D9B25A', phone: true },
-    { x: 0.80, z: -2.9, ry: -0.2, coat: '#8A9A7B', bagFront: '#4C4A56' },
-    { x: -0.90, z: -0.6, ry: 0.9, coat: '#B58AA5', phone: true },
-    { x: 0.88, z: -0.9, ry: -0.7, coat: '#5E6B7A', strap: true },
-    { x: -0.62, z: -5.9, ry: 0.2, coat: '#E0D2BE', phone: true },
-    { x: 0.55, z: -6.1, ry: -0.3, coat: '#A65E4E', bag: '#5B4B3E' },
-    { x: 0.82, z: 1.2, ry: -1.0, coat: '#7E9E87', phone: true },
-    { x: -0.84, z: 1.8, ry: 1.1, coat: '#C48F6A', phone: true }
-  ];
-  stand.forEach((o) => {
-    const p = makePassenger(o); p.position.set(o.x, 0, o.z); p.rotation.y = o.ry; car.add(p);
-    passengers.push({ grp: p, base: p.position.clone(), sway: p.userData.sway, ry: o.ry });
-  });
-  // 앉은 승객
+  // 앉은 승객 (문 시야를 가리지 않도록 문 옆 구간은 비워 둔다)
   const sit = [
-    { x: 1.08, z: -5.4, ry: -Math.PI / 2, coat: '#C97B5A', phone: true }, { x: 1.08, z: -3.0, ry: -Math.PI / 2, coat: '#6E8FA8' },
-    { x: 1.08, z: 0.2, ry: -Math.PI / 2, coat: '#D9B25A', phone: true }, { x: 1.08, z: 3.2, ry: -Math.PI / 2, coat: '#8A9A7B' },
-    { x: -1.08, z: -5.0, ry: Math.PI / 2, coat: '#B58AA5' }, { x: -1.08, z: -2.2, ry: Math.PI / 2, coat: '#E0D2BE', phone: true },
-    { x: -1.08, z: 1.0, ry: Math.PI / 2, coat: '#5E6B7A' }, { x: -1.08, z: 4.0, ry: Math.PI / 2, coat: '#A65E4E', phone: true }
+    { x: 1.08, z: -6.45, ry: -Math.PI / 2, coat: '#C97B5A', phone: true }, { x: 1.08, z: 0.35, ry: -Math.PI / 2, coat: '#6E8FA8', bag: '#8A6A4A' },
+    { x: 1.08, z: 2.15, ry: -Math.PI / 2, coat: '#D9B25A', phone: true }, { x: 1.08, z: 3.75, ry: -Math.PI / 2, coat: '#8A9A7B' },
+    { x: -1.08, z: -6.55, ry: Math.PI / 2, coat: '#B58AA5', bag: '#5B4B3E' }, { x: -1.08, z: 0.45, ry: Math.PI / 2, coat: '#E0D2BE', phone: true },
+    { x: -1.08, z: 1.95, ry: Math.PI / 2, coat: '#5E6B7A' }, { x: -1.08, z: 3.65, ry: Math.PI / 2, coat: '#A65E4E', phone: true }
   ];
-  sit.forEach((o) => { const p = makeSeatedPassenger(o); p.position.set(o.x, 0, o.z); p.rotation.y = o.ry; car.add(p); passengers.push({ grp: p, base: p.position.clone(), sway: 0.28, ry: o.ry }); });
-
-  // 햇살: 창으로 들어오는 따뜻한 빛
-  const sun = new THREE.DirectionalLight('#FFDDA8', 2.3); sun.position.set(4.5, 3.4, 1.6); car.add(sun); car.add(sun.target); sun.target.position.set(0, 1, 0);
-  const fill = new THREE.DirectionalLight('#FFF1DC', 0.55); fill.position.set(-3, 2.6, 4); car.add(fill);
-  car.add(new THREE.HemisphereLight('#FFF7E8', '#C6A882', 1.05));
-  car.add(new THREE.AmbientLight('#FFF2DE', 0.22));
+  sit.forEach((o) => { const p = makeSeatedPassenger(o); p.position.set(o.x, 0, o.z); p.rotation.y = o.ry; car.add(p); seatedPax.push({ grp: p, base: p.position.clone(), sway: 0.28, ry: o.ry }); });
+  // 조명
+  sunLight = new THREE.DirectionalLight('#FFDDA8', 2.3); sunLight.position.set(4.5, 3.4, 1.6); car.add(sunLight); car.add(sunLight.target); sunLight.target.position.set(0, 1, 0);
+  fillLight = new THREE.DirectionalLight('#FFF1DC', 0.55); fillLight.position.set(-3, 2.6, 4); car.add(fillLight);
+  hemiLight = new THREE.HemisphereLight('#FFF7E8', '#C6A882', 1.05); car.add(hemiLight);
+  ambLight = new THREE.AmbientLight('#FFF2DE', 0.22); car.add(ambLight);
   // 바닥 햇살 패치
   const patchMat = new THREE.MeshBasicMaterial({ color: '#FFE7B8', transparent: true, opacity: 0.22, depthWrite: false });
   [-4.4, -1.3, 1.9, 4.6].forEach((z) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 1.5), patchMat); p.rotation.x = -Math.PI / 2; p.rotation.z = 0.18; p.position.set(0.55, 0.012, z); car.add(p); });
 }
-
+function buildDoors() {
+  const doorTex = makeTex(256, 384, drawDoorLeaf).tex;
+  const leafMat = new THREE.MeshStandardMaterial({ map: doorTex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide, roughness: 0.82 });
+  const psdTex = makeTex(256, 384, drawPsdLeaf).tex;
+  const psdMat = new THREE.MeshStandardMaterial({ map: psdTex, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, roughness: 0.2 });
+  const geo = new THREE.PlaneGeometry(0.66, 1.98);
+  const pgeo = new THREE.PlaneGeometry(0.66, 1.92);
+  [1, -1].forEach((s) => {
+    // 객차 도어 리프 2장
+    for (const k of [-1, 1]) {
+      const m = new THREE.Mesh(geo, leafMat);
+      m.position.set(s * 1.432, 0.99, DOOR_Z + k * 0.33);
+      m.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+      m.renderOrder = 1; car.add(m);
+      doorLeaves.push({ mesh: m, z0: DOOR_Z + k * 0.325, dir: k });
+    }
+    // 승강장 스크린도어 리프 2장
+    for (const k of [-1, 1]) {
+      const m = new THREE.Mesh(pgeo, psdMat);
+      m.position.set(s * 1.93, 0.98, DOOR_Z + k * 0.33);
+      m.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+      car.add(m);
+      psdLeaves.push({ mesh: m, z0: DOOR_Z + k * 0.325, dir: k, side: s });
+    }
+  });
+}
+function buildPlatform(s) {
+  const grp = new THREE.Group(); grp.visible = false; car.add(grp);
+  const ZC = -1.5, ZLEN = 26, Z0 = ZC - ZLEN / 2, Z1 = ZC + ZLEN / 2;   // -14.5 .. 12.5
+  const floorTex = makeTex(256, 256, drawPlatformFloor, { repeat: [2, 11] }).tex;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(3.6, ZLEN), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.92 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(s * 3.3, 0.02, ZC); grp.add(floor);
+  const line = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.012, ZLEN), new THREE.MeshBasicMaterial({ color: '#E8B33B' }));
+  line.position.set(s * 1.68, 0.035, ZC); grp.add(line);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(3.6, ZLEN), new THREE.MeshStandardMaterial({ color: '#E9E2D4', roughness: 0.92 }));
+  ceil.rotation.x = Math.PI / 2; ceil.position.set(s * 3.3, 2.36, ZC); grp.add(ceil);
+  const lightMat = new THREE.MeshBasicMaterial({ color: '#FFF6D8' });
+  [-12.6, -9.9, -7.2, -4.5, -1.8, 0.9, 3.6, 6.3, 9.0, 11.6].forEach((z) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 1.7), lightMat); l.position.set(s * 2.8, 2.34, z); grp.add(l); });
+  // 역 뒷벽
+  if (!platWallTex) platWallTex = dynTex(1024, 128);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(ZLEN, 2.34), new THREE.MeshBasicMaterial({ map: platWallTex.tex }));
+  wall.position.set(s * 4.7, 1.17, ZC); wall.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; grp.add(wall);
+  // 승강장 끝 벽 (계단·출구) — 문 너머로 깊이감을 준다
+  const endTex = makeTex(256, 128, drawStationEnd).tex;
+  const endWall = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.36), new THREE.MeshBasicMaterial({ map: endTex }));
+  endWall.position.set(s * 3.3, 1.18, Z0 + 0.05); grp.add(endWall);
+  // 기둥
+  const colMat = new THREE.MeshStandardMaterial({ color: '#E7DDCB', roughness: 0.9 });
+  [-11.5, -6.8, -1.2, 2.6, 6.8, 10.4].forEach((z) => { const c = new THREE.Mesh(new THREE.BoxGeometry(0.3, 2.3, 0.3), colMat); c.position.set(s * 3.3, 1.15, z); grp.add(c); });
+  // 스크린도어 프레임 · 유리
+  const metal = new THREE.MeshStandardMaterial({ color: '#9AA3A8', metalness: 0.5, roughness: 0.35 });
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, ZLEN), metal); beam.position.set(s * 1.93, 2.06, ZC); grp.add(beam);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, ZLEN), metal); bot.position.set(s * 1.93, 0.04, ZC); grp.add(bot);
+  const glassMat = new THREE.MeshStandardMaterial({ color: '#CDEDEA', transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false, side: THREE.DoubleSide });
+  [[Z0 + 0.1, -4.62], [-3.18, Z1 - 0.1]].forEach((rg) => {
+    const len = rg[1] - rg[0];
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(len, 1.94), glassMat);
+    glass.position.set(s * 1.93, 1.02, (rg[0] + rg[1]) / 2); glass.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; grp.add(glass);
+  });
+  for (let z = -14.1; z <= 12.2; z += 1.65) {
+    if (Math.abs(z - DOOR_Z) < 0.95) continue;
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.96, 0.08), metal); p.position.set(s * 1.93, 1.0, z); grp.add(p);
+  }
+  const thBand = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.06, ZLEN), new THREE.MeshBasicMaterial({ color: '#3FA35B' }));
+  thBand.position.set(s * 1.98, 0.42, ZC); grp.add(thBand);
+  // 역명 행잉사인
+  if (!platSignTex) platSignTex = dynTex(512, 96);
+  const signMat = new THREE.MeshBasicMaterial({ map: platSignTex.tex });
+  const signDark = new THREE.MeshStandardMaterial({ color: '#1F5B45', roughness: 0.8 });
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.36, 1.7), [signMat, signMat, signDark, signDark, signDark, signDark]);
+  sign.position.set(s * 2.85, 1.92, DOOR_Z); grp.add(sign);
+  platforms[s] = grp;
+}
 function buildCup() {
   cupRig = new THREE.Group(); camera.add(cupRig);
   const H = 0.115, RT = 0.046, RB = 0.032;
@@ -1614,12 +1947,10 @@ function buildCup() {
   const sleeveTex = makeTex(512, 256, drawSleeve).tex;
   const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.0440, 0.0368, 0.066, 44, 1, true), new THREE.MeshStandardMaterial({ map: sleeveTex, roughness: 0.88 }));
   sleeve.position.y = -0.004; sleeve.rotation.y = Math.PI; cupRig.add(sleeve);
-  // 커피 수면
   surfGroup = new THREE.Group(); cupRig.add(surfGroup);
   const coffeeTex = makeTex(256, 256, drawCoffee).tex;
   surfMesh = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshStandardMaterial({ map: coffeeTex, roughness: 0.2, metalness: 0.0, emissive: '#3A1F0E', emissiveIntensity: 0.32 }));
   surfMesh.rotation.x = -Math.PI / 2; surfGroup.add(surfMesh);
-  // 손 · 소매 (로우폴리)
   const skin = new THREE.MeshStandardMaterial({ color: '#F1C29A', roughness: 0.75 });
   const coat = new THREE.MeshStandardMaterial({ color: '#C77B3E', roughness: 0.9 });
   const fingers = new THREE.Mesh(new THREE.CylinderGeometry(0.0452, 0.0362, 0.046, 24, 1, true, -2.45, 4.9), skin); fingers.position.y = -0.039; cupRig.add(fingers);
@@ -1630,9 +1961,14 @@ function buildCup() {
   // 튀는 커피 방울 풀
   dropGroup = new THREE.Group(); camera.add(dropGroup);
   const dropMat = new THREE.MeshBasicMaterial({ color: '#5B3319' });
-  for (let i = 0; i < 36; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.0036, 6, 5), dropMat); m.visible = false; dropGroup.add(m); drops.push({ mesh: m, vx: 0, vy: 0, vz: 0, life: 0 }); }
+  const dropGeo = new THREE.SphereGeometry(0.0038, 6, 5);
+  for (let i = 0; i < 56; i++) { const m = new THREE.Mesh(dropGeo, dropMat); m.visible = false; dropGroup.add(m); drops.push({ mesh: m, vx: 0, vy: 0, vz: 0, life: 0 }); }
+  // 황금 스파크 풀 (니어미스 · 피버)
+  sparkGroup = new THREE.Group(); camera.add(sparkGroup);
+  const sparkMat = new THREE.MeshBasicMaterial({ color: '#FFE08A' });
+  const sparkGeo = new THREE.SphereGeometry(0.0042, 5, 4);
+  for (let i = 0; i < 48; i++) { const m = new THREE.Mesh(sparkGeo, sparkMat); m.visible = false; sparkGroup.add(m); sparks.push({ mesh: m, vx: 0, vy: 0, vz: 0, life: 0, max: 1 }); }
 }
-
 function resize3D() {
   if (!renderer || !camera) return;
   const stageEl = $id('scStage'); const w = stageEl.clientWidth, h = stageEl.clientHeight;
@@ -1647,7 +1983,6 @@ function resize3D() {
   cupBase = { x: Math.min(0.20, halfW * (aspect < 0.8 ? 0.40 : 0.50)), y: -halfH * (aspect < 0.8 ? 0.50 : 0.64), z: -d };
   if (cupRig) { cupRig.position.set(cupBase.x, cupBase.y, cupBase.z); cupRig.scale.setScalar(aspect < 0.8 ? 0.92 : 1); }
 }
-
 function initThree() {
   const canvas = $id('scCanvas');
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -1658,44 +1993,327 @@ function initThree() {
   camera.position.copy(camBase); camera.lookAt(LOOK);
   scene.add(camera);
   buildCar();
+  buildDoors();
+  buildPlatform(1); buildPlatform(-1);
   buildCup();
+  buildRigs();
   resize3D();
+  resetStation(getStage(S.stage));
   window.addEventListener('resize', resize3D);
   if (window.ResizeObserver) { try { new ResizeObserver(resize3D).observe($id('scStage')); } catch (e) {} }
 }
+function buildRigs() {
+  const rng = mulberry32(20270102);
+  for (let i = 0; i < RIG_POOL_N; i++) { const rig = makeRig(passengerLook(rng)); car.add(rig.grp); rigPool.push(rig); freeRigs.push(rig); }
+}
 
-/* ---------- 5b) 커피 수면 위치 계산 ---------- */
+/* ---------- 5c) 승객 동선 · 역 정차 연출 ---------- */
+const RIG_POOL_N = 24;
+let rigPool = [], freeRigs = [], walkers = [], rushers = [];
+const SPOTS = [
+  { x: -0.74, z: -5.30 }, { x: 0.76, z: -5.30 },
+  { x: -0.60, z: -4.55 }, { x: 0.62, z: -4.55 },
+  { x: -0.80, z: -6.35 }, { x: 0.82, z: -6.35 },
+  { x: -0.86, z: 1.00 }, { x: 0.86, z: 1.05 },
+  { x: -0.46, z: -6.70 }, { x: 0.52, z: -6.55 }
+];
+const NEAR_SPOTS = [2, 3, 0, 1];          // 문 바로 앞 스팟(승하차 전용)
+const EDGE_SPOTS = [6, 7];                 // 카메라 양옆 프레임 스팟
+let spotRig = [null, null, null, null, null, null, null, null, null, null];
+const spotResv = [false, false, false, false, false, false, false, false, false, false];
+const STC = { key: '', tag: '', station: null, stationName: '', stationEn: '', attrT: 0, f: {}, at: false, target: 0, stationRef: null };
+
+function takeRig() {
+  const r = freeRigs.pop();
+  if (!r) return null;
+  resetRig(r);
+  return r;
+}
+function releaseRig(rig) { resetRig(rig); freeRigs.push(rig); }
+function occupySpot(idx, rig, ry) {
+  spotRig[idx] = rig;
+  const sp = SPOTS[idx];
+  rig.grp.visible = true; rig.grp.position.set(sp.x, 0, sp.z);
+  poseStand(rig, ry == null ? (sp.x < 0 ? 1 : -1) * (0.25 + (idx % 3) * 0.18) : ry);
+}
+function standRy(idx) { const sp = SPOTS[idx]; return (sp.x < 0 ? 1 : -1) * (0.22 + (idx % 4) * 0.16); }
+function freeSpotIdx(prefNear) {
+  const order = prefNear ? [6, 7, 2, 3, 0, 1, 4, 5, 8, 9] : [4, 5, 8, 9, 0, 1, 2, 3, 6, 7];
+  for (const i of order) if (!spotRig[i] && !spotResv[i]) return i;
+  return -1;
+}
+function startWalker(rig, waypoints, speed, kind, onDone) {
+  rig.state = kind || 'walk';
+  rig.wpath = waypoints; rig.wpi = 0; rig.wspeed = speed; rig.wkind = kind || 'walk'; rig.wdone = onDone; rig.wph = (rig.grp.id * 1.7) % 6.28;
+  rig.grp.visible = true;
+  rig.grp.rotation.set(0, rig.grp.rotation.y, 0);
+  rig.body.position.y = 0; rig.body.rotation.set(0, 0, 0);
+  walkers.push(rig);
+}
+function boardPath(spotIdx) {
+  const sp = SPOTS[spotIdx], s = sp.x < 0 ? -1 : 1;
+  const z0 = -4.3 - ((spotIdx * 7) % 3) * 0.35;
+  return [{ x: s * 2.0, z: DOOR_Z }, { x: s * 1.02, z: DOOR_Z }, { x: sp.x, z: sp.z }].map((p) => p);
+}
+function spawnBoarder(spotIdx, fromZ, onArrive) {
+  const rig = takeRig(); if (!rig) return null;
+  const sp = SPOTS[spotIdx], s = sp.x < 0 ? -1 : 1;
+  spotResv[spotIdx] = true;
+  rig.grp.position.set(s * 2.65, 0, fromZ == null ? -4.5 : fromZ);
+  rig.grp.rotation.y = 0;
+  if (rig.hasPhone) { rig.armR.rotation.set(1.02, 0, 0.05); rig.armRFree = false; }
+  else if (rig.hasCup) { rig.armR.rotation.set(0.82, 0, 0.06); rig.armRFree = false; }
+  else if (rig.hasCase) { rig.armR.rotation.set(0.12, 0, 0.06); rig.armRFree = false; }
+  const wp = boardPath(spotIdx);
+  startWalker(rig, wp, 1.6, 'walk', function (w) {
+    spotResv[spotIdx] = false;
+    if (spotRig[spotIdx]) { releaseRig(w); return; }
+    occupySpot(spotIdx, w, standRy(spotIdx));
+    if (onArrive) onArrive(spotIdx, w);
+  });
+  return rig;
+}
+function spawnAlight(spotIdx, onGone) {
+  const rig = spotRig[spotIdx]; if (!rig) return;
+  spotRig[spotIdx] = null;
+  const sp = SPOTS[spotIdx], s = sp.x < 0 ? -1 : 1;
+  const away = ((spotIdx * 13) % 5 - 2) * 0.6;
+  const wp = [{ x: s * 1.06, z: DOOR_Z }, { x: s * 2.25, z: DOOR_Z }, { x: s * 2.85, z: DOOR_Z + (away < 0 ? -2.6 : 2.6) + away }];
+  if (rig.hasPhone) { rig.armR.rotation.set(1.02, 0, 0.05); rig.armRFree = false; }
+  else if (rig.hasCup) { rig.armR.rotation.set(0.82, 0, 0.06); rig.armRFree = false; }
+  else if (rig.hasCase) { rig.armR.rotation.set(0.12, 0, 0.06); rig.armRFree = false; }
+  rig.grp.position.set(sp.x, 0, sp.z);
+  startWalker(rig, wp, 1.55, 'walk', function (w) { if (onGone) onGone(spotIdx); releaseRig(w); });
+}
+function keepAttractAlive(justIdx) {
+  // 인트로: 탄 사람이 자리 잡으면 오래 서 있던 사람 한 명이 내려 자리가 순환한다
+  if (S.phase !== 'intro') return;
+  const cand = [];
+  for (let i = 0; i < SPOTS.length; i++) if (i !== justIdx && spotRig[i]) cand.push(i);
+  if (cand.length < 4) return;
+  const pickI = cand[(Math.floor(clockT * 2.3) + justIdx) % Math.min(4, cand.length)];
+  setTimeout(() => { if (S.phase === 'intro' && spotRig[pickI]) spawnAlight(pickI); }, 260);
+}
+function resetStation(st) {
+  // 워커/러셔 정리
+  for (const w of walkers.slice()) releaseRig(w);
+  walkers.length = 0;
+  for (const r of rushers) releaseRig(r.rig);
+  rushers.length = 0;
+  for (let i = 0; i < SPOTS.length; i++) { if (spotRig[i]) { releaseRig(spotRig[i]); spotRig[i] = null; } spotResv[i] = false; }
+  STC.key = ''; STC.tag = ''; STC.f = {}; STC.attrT = 0.5; STC.at = true; STC.target = 1; STC.stationRef = st.from;
+  S.door = 1; S.doorTargetPrev = 1; STC.station = st.from; STC.stationName = st.from.ko; STC.stationEn = st.from.en;
+  S.sceneMode = 'station';
+  setPlatformStation(st.from.ko, st.from.en);
+  // 초기 승객 8명 (문 근처 2자리는 비워 둔다)
+  const init = [0, 1, 2, 3, 4, 5, 8, 9];
+  for (const i of init) { const rig = takeRig(); if (rig) occupySpot(i, rig, standRy(i)); }
+  onModeChange('', 'station');
+}
+function doorChime(opening) {
+  if (muted) return;
+  if (opening) { playSfx('confirm', { vol: 0.5, rate: 1.06 }); setTimeout(() => playSfx('ready', { vol: 0.45, rate: 0.96 }), 190); }
+  else { playSfx('confirm', { vol: 0.42, rate: 0.82 }); setTimeout(() => playSfx('confirm', { vol: 0.36, rate: 0.82 }), 150); }
+}
+function stationInfo(st) {
+  if (S.phase === 'intro' || S.phase === 'count' || S.phase === 'loading') return { key: 'start', at: true, station: st.from, target: 1, tag: 'open' };
+  if (S.phase === 'result') return { key: 'arr', at: true, station: st.to, target: 1, tag: 'open' };
+  const t = S.t, s = st.stop, a = st.arrive;
+  if (S.phase === 'play' || S.phase === 'pause') {
+    if (t < 0.12) return { key: 'start', at: true, station: st.from, target: 1, tag: 'open' };
+    if (t >= a.tStop - 0.6) { const open = t >= a.tOpen; return { key: 'arr', at: true, station: st.to, target: open ? 1 : 0, tag: open ? 'open' : 'approach' }; }
+    if (t >= s.tStop - 0.6 && t <= s.tGo + 0.5) {
+      if (t >= s.tOpen && t <= s.tClose) return { key: 'mid', at: true, station: st.mid, target: 1, tag: 'open' };
+      if (t > s.tClose) return { key: 'mid', at: true, station: st.mid, target: 0, tag: 'closing' };
+      return { key: 'mid', at: true, station: st.mid, target: 0, tag: 'approach' };
+    }
+  }
+  return { key: t < st.stop.tStop ? 'ride1' : 'ride2', at: false, station: null, target: 0, tag: 'ride' };
+}
+function sceneryAt(st, t) {
+  const s = st.stop, a = st.arrive;
+  if (t >= a.tStop - 0.6) return 'station';
+  if (t >= s.tGo + 0.55) {
+    const span = (a.tStop - 0.6) - (s.tGo + 0.55);
+    return (t - (s.tGo + 0.55) < span * 0.42) ? 'tunnel' : 'river';
+  }
+  if (t >= s.tStop - 0.6) return 'station';
+  return t >= s.tBrake * 0.38 ? 'river' : 'tunnel';
+}
+function onModeChange(prev, mode) {
+  if ((mode === 'tunnel' || mode === 'river') && outMatR && outMatL) {
+    outMatR.map = mode === 'tunnel' ? tunTexR : rivTexR;
+    outMatL.map = mode === 'tunnel' ? tunTexL : rivTexL;
+    outMatR.needsUpdate = true; outMatL.needsUpdate = true;
+  }
+  if (mode === 'river' && prev && prev !== 'river') { S.flashV = Math.max(S.flashV, 0.85); if (S.phase === 'play') playSfx('ready', { vol: 0.3, rate: 1.25 }); }
+  if (mode === 'tunnel' && prev && prev !== 'tunnel') { S.tunnelFlick = 0.9; if (S.phase === 'play') playSfx('clack', { vol: 0.28, rate: 0.45 }); }
+}
+function spawnMidStop(st) {
+  if (STC.f.midBoard) return; STC.f.midBoard = true;
+  const alight = NEAR_SPOTS.filter((i) => spotRig[i]).slice(0, 3);
+  for (const i of alight) spawnAlight(i);
+  let n = 0;
+  for (const i of NEAR_SPOTS) {
+    if (n >= 3) break;
+    if (!spotRig[i] && !spotResv[i]) { spawnBoarder(i, -4.2, null); n++; }
+  }
+}
+function spawnArrivalAlight() {
+  if (STC.f.arrDone) return; STC.f.arrDone = true;
+  const cand = NEAR_SPOTS.concat(EDGE_SPOTS).filter((i) => spotRig[i]).slice(0, 4);
+  for (const i of cand) spawnAlight(i);
+}
+function spawnStartBoarders() {
+  // 카운트다운 동안 문 앞에서 두 명이 타 들어온다
+  const free = [6, 7].filter((i) => !spotRig[i]);
+  for (const i of free) spawnBoarder(i, -3.95, null);
+}
+
+
+/* ---------- 5d) 커피 수면 위치 계산 · 파티클 ---------- */
 const CUP_H = 0.115;
-function fillHeight(fill) { return -0.044 + (clamp(fill, 0, 100) / 100) * 0.088; }          // 컵 중심 기준 로컬 y
+function fillHeight(fill) { return -0.044 + (clamp(fill, 0, 100) / 100) * 0.088; }
 function fillRadius(fill) { const b = fillHeight(fill) + CUP_H / 2; return 0.0305 + 0.014 * clamp(b / CUP_H, 0, 1); }
 const _v = new THREE.Vector3();
 function emitSpillDrops(count, dx, dz) {
   let spawned = 0;
   for (let i = 0; i < drops.length && spawned < count; i++) {
     const d = drops[i]; if (d.life > 0) continue;
-    // 림 위치(월드) → 카메라 로컬
     const ang = Math.atan2(dx, -dz);
     _v.set(Math.cos(ang) * 0.044, 0.05, -Math.sin(ang) * 0.044); cupRig.localToWorld(_v); camera.worldToLocal(_v);
     d.mesh.position.copy(_v);
     const mag = Math.hypot(dx, dz) || 1;
-    d.vx = (dx / mag) * (0.35 + Math.random() * 0.3) + (Math.random() - 0.5) * 0.12;
-    d.vz = -(dz / mag) * (0.35 + Math.random() * 0.3) + (Math.random() - 0.5) * 0.12;
-    d.vy = 0.32 + Math.random() * 0.3;
-    d.life = 0.55 + Math.random() * 0.25; d.mesh.visible = true; d.mesh.scale.setScalar(0.8 + Math.random() * 0.7);
+    d.vx = (dx / mag) * (0.4 + Math.random() * 0.42) + (Math.random() - 0.5) * 0.16;
+    d.vz = -(dz / mag) * (0.4 + Math.random() * 0.42) + (Math.random() - 0.5) * 0.16;
+    d.vy = 0.34 + Math.random() * 0.36;
+    d.life = 0.6 + Math.random() * 0.3; d.mesh.visible = true; d.mesh.scale.setScalar(0.8 + Math.random() * 0.8);
     spawned++;
   }
 }
 function updateDrops(dt) {
   for (let i = 0; i < drops.length; i++) {
     const d = drops[i]; if (d.life <= 0) continue;
-    d.life -= dt; d.vy -= 2.6 * dt;
+    d.life -= dt; d.vy -= 2.8 * dt;
     d.mesh.position.x += d.vx * dt; d.mesh.position.y += d.vy * dt; d.mesh.position.z += d.vz * dt;
-    if (d.life <= 0 || d.mesh.position.y < -0.62) { d.life = 0; d.mesh.visible = false; }
+    if (d.life <= 0 || d.mesh.position.y < -0.66) { d.life = 0; d.mesh.visible = false; }
+  }
+}
+function spawnSparks(count, dx) {
+  let spawned = 0;
+  for (let i = 0; i < sparks.length && spawned < count; i++) {
+    const s = sparks[i]; if (s.life > 0) continue;
+    _v.set((dx || 0) * 0.02 + (Math.random() - 0.5) * 0.05, 0.045, -0.03 + (Math.random() - 0.5) * 0.03); cupRig.localToWorld(_v); camera.worldToLocal(_v);
+    s.mesh.position.copy(_v);
+    const a = Math.random() * 6.283, sp = 0.12 + Math.random() * 0.4;
+    s.vx = Math.cos(a) * sp * 0.9 + (dx || 0) * 0.18; s.vz = Math.sin(a) * sp * 0.5;
+    s.vy = 0.22 + Math.random() * 0.5;
+    s.max = s.life = 0.45 + Math.random() * 0.4;
+    s.mesh.visible = true; s.mesh.scale.setScalar(0.7 + Math.random() * 1.1);
+    spawned++;
+  }
+}
+function updateSparks(dt) {
+  for (let i = 0; i < sparks.length; i++) {
+    const s = sparks[i]; if (s.life <= 0) continue;
+    s.life -= dt; s.vy -= 1.5 * dt;
+    s.mesh.position.x += s.vx * dt; s.mesh.position.y += s.vy * dt; s.mesh.position.z += s.vz * dt;
+    s.mesh.scale.setScalar(Math.max(0.2, (s.life / s.max) * 1.6));
+    if (s.life <= 0) { s.life = 0; s.mesh.visible = false; }
   }
 }
 
-/* ---------- 5c) 장면 업데이트 ---------- */
-let scrollOffR = 0, scrollOffL = 0;
+/* ---------- 5e) 걸음 · 돌진 승객 ---------- */
+function stepWalkers(dt) {
+  if (!(dt > 0)) return;
+  for (let i = walkers.length - 1; i >= 0; i--) {
+    const w = walkers[i];
+    const tgt = w.wpath[w.wpi];
+    if (!tgt) { walkers.splice(i, 1); continue; }
+    let dx = tgt.x - w.grp.position.x, dz = tgt.z - w.grp.position.z;
+    let d = Math.hypot(dx, dz);
+    if (d < 0.001) { dx = 0; dz = 0; }
+    const step = w.wspeed * dt;
+    if (d <= 0.07 || d <= step) {
+      w.grp.position.x = tgt.x; w.grp.position.z = tgt.z; w.wpi++;
+      if (w.wpi >= w.wpath.length) {
+        walkers.splice(i, 1);
+        const cb = w.wdone; w.wdone = null; if (cb) cb(w);
+        continue;
+      }
+    } else {
+      w.grp.position.x += dx / d * step; w.grp.position.z += dz / d * step;
+      const yaw = Math.atan2(dx, dz);
+      let dy = yaw - w.grp.rotation.y; while (dy > Math.PI) dy -= 6.28318; while (dy < -Math.PI) dy += 6.28318;
+      w.grp.rotation.y += dy * Math.min(1, dt * 10);
+    }
+    w.wph += dt * w.wspeed * 4.9;
+    animateGait(w, w.wph, 0.56, 0.05);
+  }
+}
+function spawnRusher(e) {
+  const rig = takeRig(); if (!rig) return;
+  const dir = e.dir, variant = e.variant || 0;
+  rig.grp.visible = true;
+  rig.grp.position.set(dir * 0.44, 0, -6.5);
+  rig.grp.rotation.set(0, -dir * 0.12, 0);
+  if (rig.hasPhone) { rig.armRFree = true; }   // 달리면서 손 흔들기
+  rushers.push({ rig: rig, dir: dir, lane: dir * 0.44, speed: 5.5 + variant * 0.35, ph: 0.5, fired: false, variant: variant });
+}
+function spawnCrowdRushers(e) {
+  if (!e._p) e._p = [];
+  for (let i = 0; i < e.pulses; i++) {
+    if (e._p[i]) continue;
+    const spawnT = e.t0 + i * 0.67 - 1.15;
+    if (S.t >= spawnT && S.t < spawnT + 1.7) { e._p[i] = true; spawnRusher(e); }
+  }
+}
+function stepRushers(dt) {
+  if (!(dt > 0)) return;
+  for (let i = rushers.length - 1; i >= 0; i--) {
+    const r = rushers[i], g = r.rig.grp;
+    g.position.z += r.speed * dt;
+    g.position.x = r.lane + Math.sin(g.position.z * 1.7) * 0.07;
+    r.ph += dt * (4 + r.speed * 2.0);
+    animateGait(r.rig, r.ph, 0.95, 0.26);
+    g.rotation.y = -r.dir * 0.12;
+    if (g.position.z > 0.55 && g.position.z < 2.7) {
+      if (!r.fired) { r.fired = true; S.shake = Math.max(S.shake, 0.85); }
+      r.rig.armR.rotation.x = 0.35; r.rig.armR.rotation.z = 1.22;
+      r.rig.armL.rotation.z = -1.0;
+      g.rotation.z = r.dir * 0.14;
+    }
+    if (g.position.z > 3.3) { rushers.splice(i, 1); releaseRig(r.rig); }
+  }
+}
+
+/* ---------- 5f) 장면 업데이트 ---------- */
+let scrollTun = 0, scrollRiv = 0;
+const LIGHT_PRESET = {
+  river: { sun: 2.5, fill: 0.55, hemi: 1.05, amb: 0.22, bg: [0.957, 0.898, 0.800] },
+  tunnel: { sun: 0.18, fill: 0.06, hemi: 0.30, amb: 0.07, bg: [0.070, 0.054, 0.045] },
+  station: { sun: 1.15, fill: 0.30, hemi: 0.74, amb: 0.16, bg: [0.855, 0.815, 0.755] }
+};
+const _bgcol = new THREE.Color();
+let lastFlashO = 0, lastHitO = 0, lastSpeedO = 0, sparkAcc = 0;
+
+function updateLedFx(dt) {
+  if (!ledCtx) return;
+  if (S.ledFlicker > 0) {
+    S.ledFlicker -= dt;
+    const on = Math.floor(S.ledFlicker * 16) % 2 === 0;
+    if (on) setLed('⚠ ' + (S.flickerLabel || '!'), '', '#FF5A3C'); else setLed(' ', '', '#FF5A3C');
+    if (S.ledFlicker <= 0) S.ledFlicker = 0;
+    return;
+  }
+  if (STC.at && STC.stationRef) {
+    const nm = stationLabel(STC.stationRef, currentLang);
+    setLed(nm, S.door > 0.5 ? t('ledDoorsOpen') : t('ledAtStation'), '#8FE8A0');
+  } else if (S.phase === 'count') { setLed('🚇 ' + stageName(S.stage, currentLang), '', '#FFC46B'); }
+  else if (S.phase === 'result') { setLed(t('arriving'), '', '#7FE08F'); }
+  else { const st = getStage(S.stage); setLed(t('nextStation') + '  ' + stationLabel(st.to, currentLang), '', '#FF9A3D'); }
+}
+
 function updateScene(dt) {
   if (!renderer) return;
   const st = getStage(S.stage);
@@ -1704,11 +2322,75 @@ function updateScene(dt) {
   S.visAx += (a.ax - S.visAx) * Math.min(1, dt * 9);
   S.visAz += (a.az - S.visAz) * Math.min(1, dt * 9);
   const t = clockT;
-  // 컵 기울기 · 손
+
+  /* ---- 역 · 문 ---- */
+  const cs = stationInfo(st);
+  const mode = cs.at ? 'station' : sceneryAt(st, S.t);
+  if (mode !== S.sceneMode) { onModeChange(S.sceneMode, mode); S.sceneMode = mode; }
+  STC.at = cs.at; STC.target = cs.target; STC.stationRef = cs.station;
+  if (cs.station && cs.station !== STC.station) {
+    STC.station = cs.station; setPlatformStation(cs.station.ko, cs.station.en);
+  }
+  if (cs.key !== STC.key || cs.tag !== STC.tag) {
+    const prevKey = STC.key, prevTag = STC.tag;
+    STC.key = cs.key; STC.tag = cs.tag;
+    if (cs.key === 'mid' && cs.tag === 'approach' && prevKey !== 'mid' && S.t >= st.stop.tOpen - 0.55) spawnMidStop(st);
+    if (cs.key === 'mid' && cs.tag === 'open' && !STC.f.midBoard) spawnMidStop(st);
+    if (cs.key === 'arr' && cs.tag === 'open' && !STC.f.arrDone) spawnArrivalAlight();
+  }
+  if (cs.key === 'mid' && cs.tag === 'approach' && !STC.f.midBoard && S.t >= st.stop.tOpen - 0.55) spawnMidStop(st);
+  // 인트로 관람 모드: 승객들이 계속 타고 내린다
+  if (S.phase === 'intro') {
+    STC.attrT -= dt;
+    if (STC.attrT <= 0) {
+      STC.attrT = 1.45;
+      const fi = freeSpotIdx(true);
+      if (fi >= 0) spawnBoarder(fi, -4.5 + (Math.random() - 0.5), keepAttractAlive);
+    }
+  }
+  // 문 목표 · 애니메이션
+  if (cs.target !== S.doorTargetPrev) { doorChime(cs.target === 1); S.doorTargetPrev = cs.target; }
+  S.door += (cs.target - S.door) * Math.min(1, dt * 8.5);
+  if (Math.abs(S.door - cs.target) < 0.003) S.door = cs.target;
+  const dOpen = S.door * 0.62;
+  for (let i = 0; i < doorLeaves.length; i++) { const d = doorLeaves[i]; d.mesh.position.z = d.z0 + d.dir * dOpen; }
+  for (let i = 0; i < psdLeaves.length; i++) { const d = psdLeaves[i]; d.mesh.position.z = d.z0 + d.dir * dOpen; }
+  const showPlat = cs.at || S.door > 0.02;
+  if (platforms[1]) { platforms[1].visible = showPlat; platforms[-1].visible = showPlat; }
+  if (outPlaneR) { outPlaneR.visible = !showPlat; outPlaneL.visible = !showPlat; }
+
+  /* ---- 조명 · 창밖 ---- */
+  const lp = LIGHT_PRESET[mode] || LIGHT_PRESET.river;
+  const lk = Math.min(1, dt * 2.6);
+  let flick = 1;
+  if (mode === 'tunnel' && S.tunnelFlick > 0) { S.tunnelFlick -= dt; flick = (Math.sin(t * 47) > 0.2) ? 1 : 0.45; }
+  if (sunLight) {
+    sunLight.intensity += (lp.sun * flick - sunLight.intensity) * lk;
+    fillLight.intensity += (lp.fill - fillLight.intensity) * lk;
+    hemiLight.intensity += (lp.hemi * (0.7 + 0.3 * flick) - hemiLight.intensity) * lk;
+    ambLight.intensity += (lp.amb - ambLight.intensity) * lk;
+    if (stripMat) stripMat.color.setRGB(1, mode === 'tunnel' ? 0.97 : 0.96, mode === 'tunnel' ? 0.88 : 0.85);
+  }
+  const bk = Math.min(1, dt * 2.4);
+  S.bgR += (lp.bg[0] - S.bgR) * bk; S.bgG += (lp.bg[1] - S.bgG) * bk; S.bgB += (lp.bg[2] - S.bgB) * bk;
+  renderer.setClearColor(_bgcol.setRGB(S.bgR, S.bgG, S.bgB), 1);
+
+  let speed = 0;
+  if (playing) speed = 8 + st.tier * 1.6 + Math.max(0, S.visAz * 0.6);
+  if (mode === 'tunnel') {
+    scrollTun = (scrollTun + dt * (playing ? (1.5 + st.tier * 0.2 + Math.max(0, S.visAz * 0.08)) : 0.28)) % 1;
+    tunTexR.offset.x = scrollTun; tunTexL.offset.x = -scrollTun * 0.94;
+  } else if (mode === 'river') {
+    scrollRiv = (scrollRiv + dt * (playing ? (0.16 + st.tier * 0.02 + Math.max(0, S.visAz * 0.008)) : 0.03)) % 1;
+    rivTexR.offset.x = scrollRiv; rivTexL.offset.x = -scrollRiv * 0.9;
+  }
+
+  /* ---- 컵 · 손 ---- */
   if (cupRig) {
     cupRig.rotation.z = -S.tiltX;
     cupRig.rotation.x = -S.tiltY + 0.18;
-    const breathe = Math.sin(t * 1.5) * 0.0028 + (playing ? Math.sin(S.t * 2.2) * 0.0014 : 0);
+    const feverShake = S.feverT > 0 ? Math.sin(t * 26) * 0.0016 : 0;
+    const breathe = Math.sin(t * 1.5) * 0.0028 + (playing ? Math.sin(S.t * 2.2) * 0.0014 : 0) + feverShake;
     cupRig.position.set(cupBase.x, cupBase.y + breathe, cupBase.z);
   }
   if (surfGroup) {
@@ -1719,19 +2401,22 @@ function updateScene(dt) {
     surfMesh.scale.set(r, r, 1);
     surfMesh.visible = S.fill > 1.5;
   }
-  // 객차 · 카메라 흔들림
+  /* ---- 급정거 카메라 셔틀(스프링) ---- */
+  const lungeT = clamp(-S.visAz, -1.4, 4.6) * 0.06;
+  S.lungeV += ((lungeT - S.lunge) * 110 - S.lungeV * 13) * dt; S.lunge += S.lungeV * dt;
+  S.lunge = clamp(S.lunge, -0.07, 0.32);
   S.shake *= Math.exp(-dt * 9);
   if (car) { car.rotation.z = clamp(-S.visAx * 0.007, -0.028, 0.028); car.position.x = clamp(-S.visAx * 0.006, -0.03, 0.03); }
   const camShake = S.shake;
   camera.position.set(
     camBase.x - S.visAx * 0.010 + Math.sin(t * 1.05) * 0.002 + Math.sin(t * 37) * 0.004 * camShake,
-    camBase.y + Math.sin(t * 1.6) * 0.002 + Math.sin(t * 51) * 0.006 * camShake,
-    camBase.z + clamp(S.visAz * 0.004, -0.02, 0.02)
+    camBase.y + Math.sin(t * 1.6) * 0.002 + Math.sin(t * 51) * 0.006 * camShake - S.lunge * 0.2,
+    camBase.z - S.lunge + clamp(S.visAz * 0.004, -0.02, 0.02)
   );
-  camera.lookAt(LOOK);
+  camera.lookAt(LOOK.x, LOOK.y - S.lunge * 0.5, LOOK.z);
   camera.rotateZ(clamp(S.visAx * 0.005, -0.018, 0.018) + Math.sin(t * 0.9) * 0.0016 + Math.sin(t * 43) * 0.003 * camShake);
-  camera.rotateX(clamp(-S.visAz * 0.003, -0.012, 0.012) + Math.sin(t * 47) * 0.004 * camShake);
-  // 손잡이 진자
+  camera.rotateX(-S.lunge * 0.04 + clamp(-S.visAz * 0.003, -0.012, 0.012) + Math.sin(t * 47) * 0.004 * camShake);
+  /* ---- 손잡이 진자 ---- */
   for (let i = 0; i < handles.length; i++) {
     const h = handles[i];
     const tx = clamp(-S.visAx * 0.055, -0.34, 0.34) + (playing ? 0 : Math.sin(t * 1.3 + h.ph) * 0.02);
@@ -1740,22 +2425,56 @@ function updateScene(dt) {
     h.vz += (-OM2 * 0.36 * (h.az - tz) - 2.6 * h.vz) * dt; h.az += h.vz * dt;
     h.grp.rotation.z = h.ax; h.grp.rotation.x = h.az;
   }
-  // 승객 기울기
-  for (let i = 0; i < passengers.length; i++) {
-    const p = passengers[i], sw = p.sway;
+  /* ---- 승객: 자리 서 있는 사람들 ---- */
+  for (let i = 0; i < SPOTS.length; i++) {
+    const rig = spotRig[i]; if (!rig) continue;
+    const sp = SPOTS[i], sw = 1;
+    rig.grp.position.x = sp.x + clamp(S.visAx * 0.02 * sw, -0.07, 0.07);
+    rig.grp.position.z = sp.z + clamp(S.visAz * 0.024 * sw, -0.12, 0.05);
+    rig.grp.rotation.z = clamp(-S.visAx * 0.03 * sw, -0.2, 0.2) + Math.sin(t * 1.1 + i) * 0.006;
+    rig.grp.rotation.x = clamp(S.visAz * 0.055 * sw, -0.34, 0.14);
+  }
+  /* ---- 승객: 앉은 사람들 ---- */
+  for (let i = 0; i < seatedPax.length; i++) {
+    const p = seatedPax[i], sw = p.sway;
     p.grp.rotation.z = clamp(-S.visAx * 0.02 * sw, -0.12, 0.12) + Math.sin(t * 1.1 + i) * 0.005 * sw;
-    p.grp.rotation.x = clamp(S.visAz * 0.014 * sw, -0.09, 0.09);
+    p.grp.rotation.x = clamp(S.visAz * 0.05 * sw, -0.12, 0.06);
     p.grp.position.x = p.base.x + clamp(S.visAx * 0.012 * sw, -0.05, 0.05);
   }
-  // 창밖 스크롤
-  let speed = 0;
-  if (playing) speed = 8 + st.tier * 1.6 + Math.max(0, S.visAz * 0.6);
-  if (outsideTexR && outsideTexL) {
-    scrollOffR = (scrollOffR + speed * dt / 8.0) % 1; scrollOffL = (scrollOffL + speed * dt / 8.6) % 1;
-    outsideTexR.offset.x = scrollOffR; outsideTexL.offset.x = -scrollOffL;
-  }
+  /* ---- 승객: 걷는 사람 · 돌진 ---- */
+  const wdt = S.phase === 'pause' ? 0 : dt;
+  stepWalkers(wdt);
+  stepRushers(wdt);
+  if (rushers.length) { const r = rushers[rushers.length - 1]; if (r.fired && r.rig.grp.position.z < 2.6) camera.rotateZ(r.dir * 0.02 * Math.sin(Math.min(1, (r.rig.grp.position.z - 0.55) / 1.2) * Math.PI)); }
+
+  /* ---- 파티클 · 피버 ---- */
   updateDrops(dt);
+  spawnSparksTick(dt);
+  updateSparks(dt);
+  if (S.feverT > 0) {
+    sparkAcc += dt * 22;
+    if (sparkAcc >= 1) { const n = Math.min(4, Math.floor(sparkAcc)); sparkAcc -= n; spawnSparks(n, 0); }
+  }
+
+  /* ---- 화면 FX ---- */
+  S.flashV = Math.max(0, S.flashV - dt * 2.7);
+  const fo = Math.min(1, S.flashV);
+  if (el.scFlash && (Math.abs(fo - lastFlashO) > 0.025 || (fo === 0 && lastFlashO !== 0))) { el.scFlash.style.opacity = fo.toFixed(2); lastFlashO = fo; }
+  const hitT = S.spilling ? 0.5 + 0.22 * Math.sin(t * 17) : 0;
+  S.hitV = Math.max(S.hitV - dt * 3.0, hitT);
+  const ho = Math.min(1, Math.max(0, S.hitV));
+  if (el.scHit && (Math.abs(ho - lastHitO) > 0.025 || (ho === 0 && lastHitO !== 0))) { el.scHit.style.opacity = ho.toFixed(2); lastHitO = ho; }
+  let sfT = clamp(-S.visAz / 3.0, 0, 1) * 0.8;
+  if (S.sceneMode === 'tunnel' && playing) sfT = Math.max(sfT, 0.16 + 0.05 * Math.sin(t * 9));
+  if (S.sceneMode === 'river' && playing) sfT *= 0.55;
+  S.speedFx += (sfT - S.speedFx) * Math.min(1, dt * 9);
+  if (el.scSpeed && Math.abs(S.speedFx - lastSpeedO) > 0.03) { el.scSpeed.style.opacity = S.speedFx.toFixed(2); el.scSpeed.style.transform = 'scale(' + (1 + S.speedFx * 0.3).toFixed(2) + ')'; lastSpeedO = S.speedFx; }
+
+  updateLedFx(dt);
   renderer.render(scene, camera);
+}
+function spawnSparksTick(dt) {
+  if (S.feverT > 0) return;
 }
 
 /* ==========================================================================
@@ -1767,7 +2486,8 @@ function cacheEls() {
   ['scShell', 'scStage', 'scCanvas', 'scStageBtn', 'scStageNo', 'scStageName', 'scCoffeeBox', 'scCoffeeVal', 'scCoffeeBar', 'scPauseBtn', 'scMuteBtn', 'scMuteImg', 'scRetryBtn',
     'scRoute', 'scFrom', 'scTo', 'scRouteDot', 'scBanner', 'scBannerTitle', 'scBannerHint', 'scToast', 'scCombo', 'scComboText', 'scCount',
     'scStageMenu', 'scStageMenuClose', 'scTierTabs', 'scTierName', 'scTierDesc', 'scStageList', 'scIntro', 'scPause', 'scResumeBtn', 'scResult', 'scResEyebrow', 'scResIcon', 'scResultTitle', 'scResultSub',
-    'scStars', 'scResRemain', 'scResSpills', 'scResCombo', 'scResBest', 'scResBestLine', 'scNextBtn', 'scReplayBtn', 'scShareBtn', 'scCloseResultBtn', 'scLoadError', 'scLoadErrRetry', 'scLoading', 'scStartBtn', 'scIntroPick'].forEach((id) => { el[id] = $id(id); });
+    'scStars', 'scResRemain', 'scResSpills', 'scResCombo', 'scResBest', 'scResBestLine', 'scNextBtn', 'scReplayBtn', 'scShareBtn', 'scCloseResultBtn', 'scLoadError', 'scLoadErrRetry', 'scLoading', 'scStartBtn', 'scIntroPick',
+    'scSpeed', 'scHit', 'scFlash', 'scNear', 'scNearText', 'scFever', 'scFeverBar', 'scFeverPct'].forEach((id) => { el[id] = $id(id); });
 }
 
 function loadBest() { try { const o = JSON.parse(sget(BEST_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
@@ -1777,13 +2497,18 @@ let toastTimer = 0, comboHideTimer = 0;
 function showToast(msg, spill) {
   if (!el.scToast) return;
   el.scToast.textContent = msg; el.scToast.classList.toggle('is-spill', !!spill); el.scToast.classList.add('is-on');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.scToast.classList.remove('is-on'), 1500);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.scToast.classList.remove('is-on'), 1600);
 }
 function showCombo() {
   if (!el.scCombo) return;
   el.scComboText.textContent = S.combo > 1 ? t('comboToast', { n: S.combo }) : t('comboToast1');
   el.scCombo.classList.add('is-on');
   clearTimeout(comboHideTimer); comboHideTimer = setTimeout(() => el.scCombo.classList.remove('is-on'), 1700);
+}
+function showNear() {
+  if (!el.scNear) return;
+  if (el.scNearText) el.scNearText.textContent = t('nearMiss') + (S.combo > 1 ? ' ×' + S.combo : '');
+  el.scNear.classList.remove('is-on'); void el.scNear.offsetWidth; el.scNear.classList.add('is-on');
 }
 function bumpCoffee() { if (!el.scCoffeeBox) return; el.scCoffeeBox.classList.remove('is-bump'); void el.scCoffeeBox.offsetWidth; el.scCoffeeBox.classList.add('is-bump'); }
 
@@ -1797,12 +2522,15 @@ function updateHud() {
   if (el.scStageNo) el.scStageNo.textContent = S.stage + '/50';
   if (el.scStageName) el.scStageName.textContent = stageName(S.stage, currentLang);
   if (el.scRouteDot) { const p = clamp(S.t / st.dur, 0, 1); el.scRouteDot.style.left = (p * 100) + '%'; el.scRouteDot.classList.toggle('is-arr', p > 0.985); }
-  // LED
-  let ledT, ledS = '', ledC = '#FF9A3D';
-  if (S.phase === 'count') { ledT = '🚇 ' + stageName(S.stage, currentLang); ledC = '#FFC46B'; }
-  else if (S.phase === 'result') { ledT = t('arriving'); ledC = '#7FE08F'; }
-  else { ledT = t('nextStation') + '  ' + stationLabel(st.to, currentLang); }
-  setLed(ledT, ledS, ledC);
+  // 피버 게이지
+  if (el.scFever) {
+    const on = S.feverT > 0 || S.fever > 0;
+    el.scFever.classList.toggle('is-on', on);
+    el.scFever.classList.toggle('is-hot', S.feverT > 0);
+    const pct = S.feverT > 0 ? clamp(S.feverT / 7, 0, 1) * 100 : S.fever;
+    if (el.scFeverBar) el.scFeverBar.style.width = Math.round(pct) + '%';
+    if (el.scFeverPct) el.scFeverPct.textContent = S.feverT > 0 ? Math.ceil(S.feverT) + 's' : Math.round(S.fever) + '%';
+  }
 }
 function updateRoute() {
   const st = getStage(S.stage);
@@ -1813,12 +2541,12 @@ function updateRoute() {
 
 function hideBanner() { if (el.scBanner) el.scBanner.classList.add('is-hide'); S.bannerEv = null; }
 function showBanner(ev) {
-  const b = bannerFor(ev);
-  if (el.scBannerTitle) el.scBannerTitle.textContent = t(b.titleKey);
-  if (el.scBannerHint) el.scBannerHint.textContent = t(b.hintKey);
-  if (el.scBanner) { el.scBanner.classList.remove('is-hide'); el.scBanner.classList.toggle('is-danger', ev.kind !== 'accel'); }
+  const b = bannerInfo(ev);
+  if (el.scBannerTitle) el.scBannerTitle.textContent = b.title;
+  if (el.scBannerHint) el.scBannerHint.textContent = b.hint;
+  if (el.scBanner) { el.scBanner.classList.remove('is-hide'); el.scBanner.classList.toggle('is-danger', !!b.danger); }
   S.bannerEv = ev;
-  playSfx('warn', { vol: 0.62 });
+  if (ev.kind !== 'station') playSfx('warn', { vol: 0.62 });
 }
 
 /* ---------- 6a) 스테이지 메뉴 ---------- */
@@ -1855,15 +2583,17 @@ function isEmptyIntroHidden() { if (el.scIntro) el.scIntro.hidden = true; if (el
 function loadStage(n, keepIntro) {
   S.stage = clamp(Math.round(n), 1, 50);
   const st = getStage(S.stage);
-  st.events.forEach((e) => { e._peak = 0; e._spilled = false; e._done = false; e._s0 = false; e._s1 = false; });
-  S.t = 0; S.fill = 100; S.spills = 0; S.combo = 0; S.maxCombo = 0; S.ux = 0; S.vx = 0; S.uz = 0; S.vz = 0;
+  st.events.forEach((e) => { e._peak = 0; e._spilled = false; e._done = false; e._s0 = false; e._s1 = false; e._fx = false; e._p = null; });
+  S.t = 0; S.fill = 100; S.spills = 0; S.combo = 0; S.maxCombo = 0; S.nearMiss = 0; S.ux = 0; S.vx = 0; S.uz = 0; S.vz = 0;
   S.tiltX = 0; S.tiltY = 0; S.tgtX = 0; S.tgtY = 0; S.dragId = null; S.dragDX = 0; S.dragDY = 0;
   S.spilling = false; S.episode = 0; S.warnPtr = 0; S.bannerEv = null; S.shake = 0; S.visAx = 0; S.visAz = 0;
+  S.fever = 0; S.feverT = 0; S.slowT = 0; S.flashV = 0; S.hitV = 0; S.speedFx = 0; S.ledFlicker = 0; S.lunge = 0; S.lungeV = 0;
   S.keys.left = S.keys.right = S.keys.up = S.keys.down = false;
-  hideBanner(); drops.forEach((d) => { d.life = 0; d.mesh.visible = false; });
+  hideBanner(); drops.forEach((d) => { d.life = 0; d.mesh.visible = false; }); sparks.forEach((s) => { s.life = 0; s.mesh.visible = false; });
+  if (car) resetStation(st);
   updateRoute(); updateHud();
   if (el.scStageName) el.scStageName.textContent = stageName(S.stage, currentLang);
-  if (!keepIntro) { /* nothing */ }
+  if (el.scFever) el.scFever.classList.remove('is-on', 'is-hot');
 }
 function beginCountdown() {
   closeMenu();
@@ -1872,6 +2602,7 @@ function beginCountdown() {
   if (el.scPause) el.scPause.hidden = true;
   S.phase = 'count'; S.count = 2.1; S.countShown = 9;
   playSfx('confirm', { vol: 0.7 });
+  if (car) spawnStartBoarders();
 }
 function startPlay() {
   S.phase = 'play'; S.t = 0; S.warnPtr = 0; S.bannerEv = null;
@@ -1913,7 +2644,7 @@ function finishRide(arrived) {
   best[key] = { s: Math.max(prev.s || 0, stars), b: Math.max(prev.b || 0, remain) };
   const prevLast = best.last; best.last = S.stage;
   saveBest(best);
-  lastResult = { n: S.stage, arrive: arrived, remain: remain, stars: stars, clear: clear, spills: S.spills, combo: S.maxCombo, best: best[key].b, isNew: isNew };
+  lastResult = { n: S.stage, arrive: arrived, remain: remain, stars: stars, clear: clear, spills: S.spills, combo: S.maxCombo, near: S.nearMiss, best: best[key].b, isNew: isNew };
   const allClear = clear && S.stage === 50;
   const name = stageName(S.stage, currentLang);
   if (el.scResEyebrow) el.scResEyebrow.textContent = clear ? t('clearEyebrow', { n: S.stage }) : t('failEyebrow', { n: S.stage });
@@ -1929,7 +2660,7 @@ function finishRide(arrived) {
   const canNext = clear && S.stage < 50;
   if (el.scNextBtn) { el.scNextBtn.hidden = !canNext; el.scNextBtn.className = 'sc-btn sc-btn--primary'; }
   if (el.scReplayBtn) { el.scReplayBtn.hidden = false; el.scReplayBtn.className = 'sc-btn ' + (canNext ? 'sc-btn--soft' : 'sc-btn--primary'); }
-  if (el.scResult) el.scResult.hidden = false;
+  if (el.scResult) { el.scResult.hidden = false; }
   updateHud();
   if (clear) { playSfx('quest', { vol: 0.75 }); playSfx('clear', { vol: 0.8 }); if (isNew || allClear) setTimeout(() => playSfx('record', { vol: 0.8 }), 420); }
   else playSfx('fail', { vol: 0.85 });
@@ -1946,7 +2677,22 @@ function fallbackCopy(txt, done) {
   try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (e) {}
 }
 
-/* ---------- 6d) 이벤트 처리 (경고·콤보·덜컹) ---------- */
+/* ---------- 6d) 이벤트 처리 (경고·니어미스·피버·덜컹) ---------- */
+function onNearMiss(e) {
+  S.nearMiss++;
+  S.slowT = 0.22;
+  S.flashV = Math.max(S.flashV, 0.95);
+  spawnSparks(16, e.dir || 0);
+  showCombo(); showNear();
+  playSfx('combo', { vol: 0.8 }); if (S.combo >= 2) playSfx('coin', { vol: 0.55 });
+  if (S.feverT <= 0) {
+    S.fever = Math.min(100, S.fever + 30 + Math.min(18, S.combo * 3));
+    if (S.fever >= 100) {
+      S.feverT = 7; S.fever = 100; S.fill = Math.min(100, S.fill + 3); S.flashV = 1.2;
+      spawnSparks(34, 0); showToast(t('feverGo'), false); playSfx('record', { vol: 0.6, rate: 1.1 });
+    }
+  }
+}
 function processEvents(st, dt) {
   const evs = st.events;
   while (S.warnPtr < evs.length && S.t >= evs[S.warnPtr].t0 - (evs[S.warnPtr].lead == null ? 1.2 : evs[S.warnPtr].lead)) {
@@ -1956,13 +2702,23 @@ function processEvents(st, dt) {
   const mag = Math.hypot(S.ux, S.uz);
   for (let i = 0; i < evs.length; i++) {
     const e = evs[i];
+    if (e.kind === 'station') continue;
+    if (e.kind === 'crowd') spawnCrowdRushers(e);
+    // 급정거 · 덜컹 순간 연출(전광판 깜빡임 · 셰이크 · 번쩍)
+    if (!e._fx && S.t >= e.t0 && (e.kind === 'brake' || e.kind === 'clack' || e.kind === 'combo')) {
+      e._fx = true;
+      S.ledFlicker = e.kind === 'clack' ? 0.5 : 0.75;
+      S.flickerLabel = e.kind === 'clack' ? t('evClack') : t('evBrake');
+      S.shake = Math.max(S.shake, e.kind === 'clack' ? 1 : 0.8);
+      S.flashV = Math.max(S.flashV, e.kind === 'clack' ? 0.32 : 0.22);
+    }
     if (S.t >= e.t0 && S.t <= e.t0 + e.dur + 0.04) {
       if (mag > (e._peak || 0)) e._peak = mag;
       if (S.spilling) e._spilled = true;
     } else if (!e._done && S.t > e.t0 + e.dur + 0.04) {
       e._done = true;
       if (e._spilled) S.combo = 0;
-      else if ((e._peak || 0) < 0.58) { S.combo++; if (S.combo > S.maxCombo) S.maxCombo = S.combo; showCombo(); playSfx('combo', { vol: 0.75 }); if (S.combo >= 2) playSfx('coin', { vol: 0.5 }); }
+      else if ((e._peak || 0) < 0.58) { S.combo++; if (S.combo > S.maxCombo) S.maxCombo = S.combo; onNearMiss(e); }
       else S.combo = 0;
     }
     if (e.kind === 'clack') {
@@ -1977,7 +2733,6 @@ let dropAcc = 0;
 function updatePlay(dt) {
   const st = getStage(S.stage);
   S.t += dt;
-  // 입력 목표값
   let tx = 0, ty = 0;
   if (S.bot) { const b = S.bot(st, S.t); tx = b[0]; ty = b[1]; }
   else {
@@ -1988,6 +2743,7 @@ function updatePlay(dt) {
   }
   const m = Math.hypot(tx, ty); if (m > 1) { tx /= m; ty /= m; }
   S.tgtX = tx; S.tgtY = ty;
+  if (S.feverT > 0) { S.feverT -= dt; if (S.feverT <= 0) { S.feverT = 0; S.fever = 0; } }
   intakeStep(st, dt);
   processEvents(st, dt);
   updateHud();
@@ -2013,15 +2769,15 @@ function intakeStep(st, dt) {
   const TH = TH0 + THK * (1 - S.fill / 100);
   if (mag > TH) {
     const over = mag - TH;
-    const loss = (over * 70 + 1.5) * dt;
+    const loss = (over * 70 + 1.5) * dt * (S.feverT > 0 ? 0.5 : 1);
     S.fill -= loss;
-    if (!S.spilling) { S.spilling = true; S.episode = 0; playSfx('cup', { vol: 0.5, rate: 1.1 }); }
+    if (!S.spilling) { S.spilling = true; S.episode = 0; S.hitV = 1; playSfx('cup', { vol: 0.5, rate: 1.1 }); }
     S.episode += loss; S.spillSfxT -= dt;
     if (S.spillSfxT <= 0) { S.spillSfxT = 0.62; playSfx('spill', { vol: 0.72, rate: 0.95 + Math.random() * 0.12 }); }
     const cm = TH + 0.3;
     if (mag > cm) { const s = cm / mag; S.ux *= s; S.uz *= s; S.vx *= 0.86; S.vz *= 0.86; }
-    dropAcc += dt * (over * 130 + 4);
-    const cnt = Math.min(4, Math.floor(dropAcc)); if (cnt > 0) { dropAcc -= cnt; emitSpillDrops(cnt, S.ux, S.uz); }
+    dropAcc += dt * (over * 180 + 5);
+    const cnt = Math.min(5, Math.floor(dropAcc)); if (cnt > 0) { dropAcc -= cnt; emitSpillDrops(cnt, S.ux, S.uz); }
   } else if (S.spilling && mag < TH * 0.94) {
     S.spilling = false; S.spills++;
     showToast(t('toastSpill', { n: Math.max(1, Math.round(S.episode)) }), true); bumpCoffee();
@@ -2035,7 +2791,10 @@ function frame(ts) {
   if (!lastTs) lastTs = ts;
   let dt = (ts - lastTs) / 1000; lastTs = ts;
   if (!(dt > 0)) dt = 0.016; if (dt > 0.05) dt = 0.05;
-  clockT += dt;
+  let slow = false;
+  if (S.slowT > 0) { S.slowT -= dt; if (S.slowT <= 0) S.slowT = 0; slow = true; }
+  const gm = dt * (slow ? 0.36 : 1);
+  clockT += gm;
   if (S.phase === 'count') {
     S.count -= dt;
     const num = Math.ceil(S.count / 0.65);
@@ -2046,9 +2805,9 @@ function frame(ts) {
     }
     if (S.count <= 0) startPlay();
   } else if (S.phase === 'play') {
-    updatePlay(dt * S.timeScale);
+    updatePlay(gm * S.timeScale);
   }
-  updateScene(dt);
+  updateScene(gm);
   refreshBtnLabels();
   requestAnimationFrame(frame);
 }
@@ -2067,8 +2826,9 @@ function refreshTexts() {
   if (S.phase !== 'loading') updateHud();
   updateRoute();
   if (menuOpen) renderTier(menuTier);
-  if (S.bannerEv) { const b = bannerFor(S.bannerEv); if (el.scBannerTitle) el.scBannerTitle.textContent = t(b.titleKey); if (el.scBannerHint) el.scBannerHint.textContent = t(b.hintKey); }
+  if (S.bannerEv) { const b = bannerInfo(S.bannerEv); if (el.scBannerTitle) el.scBannerTitle.textContent = b.title; if (el.scBannerHint) el.scBannerHint.textContent = b.hint; }
   if (S.phase === 'result' && lastResult) showResultTexts();
+  if (STC.stationRef) setPlatformStation(STC.stationRef.ko, STC.stationRef.en);
 }
 function showResultTexts() {
   const r = lastResult; if (!r) return;
@@ -2139,7 +2899,6 @@ function bindInput() {
     else if (!muted && (S.phase === 'play')) { bgmStart(); startAmbience(); }
   });
 
-  // 버튼
   el.scStartBtn.addEventListener('click', () => { ensureAudio(); playSfx('uiSelect', { vol: 0.8 }); loadStage(S.stage); beginCountdown(); });
   el.scIntroPick.addEventListener('click', () => { ensureAudio(); playSfx('uiSelect', { vol: 0.8 }); openMenu(true); });
   el.scStageBtn.addEventListener('click', () => { ensureAudio(); playSfx('uiMove', { vol: 0.7 }); openMenu(!menuOpen); });
@@ -2155,7 +2914,7 @@ function bindInput() {
   el.scShareBtn.addEventListener('click', () => { playSfx('uiSelect', { vol: 0.8 }); copyShare(); });
   el.scCloseResultBtn.addEventListener('click', () => { playSfx('uiBack', { vol: 0.7 }); backToIntro(); });
   el.scLoadErrRetry.addEventListener('click', () => { location.reload(); });
-  el.scStage.addEventListener('pointerdown', () => { ensureAudio(); if (S.phase === 'intro') { /* keep intro until button */ } }, true);
+  el.scStage.addEventListener('pointerdown', () => { ensureAudio(); }, true);
 }
 
 /* ---------- 6j) 오프라인 난이도 시뮬레이터 (검증용) ---------- */
@@ -2223,7 +2982,7 @@ function boot() {
   }
   window.SC = {
     get ready() { return S.threeReady; },
-    get state() { return { phase: S.phase, stage: S.stage, t: S.t, dur: getStage(S.stage).dur, fill: S.fill, ux: S.ux, uz: S.uz, tiltX: S.tiltX, tiltY: S.tiltY, tgtX: S.tgtX, tgtY: S.tgtY, spills: S.spills, combo: S.combo, maxCombo: S.maxCombo, dragId: S.dragId, dragDX: S.dragDX, dragDY: S.dragDY, muted: muted, banner: S.bannerEv ? bannerFor(S.bannerEv).titleKey : null, bot: !!S.bot }; },
+    get state() { return { phase: S.phase, stage: S.stage, t: S.t, dur: getStage(S.stage).dur, fill: S.fill, ux: S.ux, uz: S.uz, tiltX: S.tiltX, tiltY: S.tiltY, tgtX: S.tgtX, tgtY: S.tgtY, spills: S.spills, combo: S.combo, maxCombo: S.maxCombo, dragId: S.dragId, dragDX: S.dragDX, dragDY: S.dragDY, muted: muted, banner: bannerKey(S.bannerEv), bot: !!S.bot, fever: S.fever, feverT: S.feverT, near: S.nearMiss, door: S.door, mode: S.sceneMode }; },
     genStage: genStage, getStage: getStage, evalAccel: evalAccel,
     loadStage: function (n) { loadStage(n); },
     start: function (n) { ensureAudio(); if (n) loadStage(n); beginCountdown(); },
@@ -2236,7 +2995,20 @@ function boot() {
     skipCountdown: function () { if (S.phase === 'count') { S.count = 0.001; } },
     simulate: simulateStage,
     setSpeed: function (k) { S.timeScale = Math.max(0.25, Math.min(8, +k || 1)); },
-    probe: function () { const p = new THREE.Vector3(); surfMesh.getWorldPosition(p); return { sy: surfGroup.position.y, sv: surfMesh.visible, ss: surfMesh.scale.x, rx: surfGroup.rotation.x, rz: surfGroup.rotation.z, wp: p.toArray(), mat: surfMesh.material.type, side: surfMesh.material.side, geoR: surfMesh.geometry.parameters.radius }; }
+    probe: function () { const p = new THREE.Vector3(); surfMesh.getWorldPosition(p); return { sy: surfGroup.position.y, sv: surfMesh.visible, ss: surfMesh.scale.x, rx: surfGroup.rotation.x, rz: surfGroup.rotation.z, wp: p.toArray(), mat: surfMesh.material.type, side: surfMesh.material.side, geoR: surfMesh.geometry.parameters.radius }; },
+    debug: function () {
+      return {
+        mode: S.sceneMode, door: S.door, doorTarget: STC.target, tag: STC.tag, stationKey: STC.key, station: STC.stationName,
+        spotFilled: spotRig.filter(Boolean).length, walkers: walkers.length, rushers: rushers.length, walkerInfo: walkers.map((w) => ({ x: Math.round(w.grp.position.x * 100) / 100, z: Math.round(w.grp.position.z * 100) / 100, pi: w.wpi, ph: Math.round((w.wph % 6.283) * 100) / 100 })),
+        rusherInfo: rushers.map((r) => ({ z: Math.round(r.rig.grp.position.z * 100) / 100, x: Math.round(r.rig.grp.position.x * 100) / 100, fired: r.fired })),
+        platform: !!(platforms[1] && platforms[1].visible), sun: sunLight ? Math.round(sunLight.intensity * 100) / 100 : 0, hemi: hemiLight ? Math.round(hemiLight.intensity * 100) / 100 : 0,
+        bg: Math.round(S.bgR * 100) / 100, lunge: Math.round(S.lunge * 1000) / 1000, led: ledState.text, ledSub: ledState.sub, fever: S.fever, feverT: S.feverT, near: S.nearMiss, slowT: S.slowT,
+        fanout: freeRigs.length, standCount: spotRig.filter(Boolean).length,
+        dz: doorLeaves.map((d) => Math.round(d.mesh.position.z * 100) / 100), pdz: psdLeaves.map((d) => Math.round(d.mesh.position.z * 100) / 100),
+        camZ: Math.round(camera.position.z * 100) / 100, wgc: renderer.info ? renderer.info.render.calls : 0
+      };
+    },
+    setTime: function (t) { S.t = t; }
   };
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
