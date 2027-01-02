@@ -14,6 +14,40 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'hill-village-bus',
+    cat: 'game',
+    emoji: '🚌',
+    title: {
+      ko: '🚌 달동네 급경사 마을버스 — 급경사 골목 3D 마을버스 게임',
+      en: '🚌 Hill Village Bus: Steep Alley Drive — a 3D hillside bus driving game',
+      ja: '🚌 タルトンネ急坂マウルバス — 急坂路地の3D村バスゲーム',
+      'zh-CN': '🚌 月亮村陡坡社区巴士 — 陡坡小巷 3D 巴士驾驶游戏',
+      'zh-TW': '🚌 月亮村陡坡社區巴士 — 陡坡小巷 3D 巴士駕駛遊戲',
+      es: '🚌 Bus del barrio de la colina: callejones empinados — juego 3D de conducir un autobús',
+      th: '🚌 รถเมล์ทางชันหมู่บ้านเนินเขา — เกมขับรถเมล์ 3D ในตรอกชัน'
+    },
+    desc: {
+      ko: '아기자기한 달동네 급경사 골목을 초록 마을버스로 오르내리는 무료 3D 드라이빙 게임. 내륜차 회전 물리와 언덕 밀림, 회전 핸들·액셀·브레이크 페달로 정류장에 정차해 승객을 태우고 맞은편 차량과 이중주차 차량을 피하세요. 3/4 추격·탑뷰 전환, 5개 구간 50개 스테이지(50번 태풍의 정상 종점 보스), ★1~★3 별점, 웹 오디오 어쿠스틱 로파이 BGM, 7개 언어 지원.',
+      en: 'A free 3D driving game: take a little green village bus up and down the steep alleys of a Korean hillside neighborhood. Real inner-wheel turning geometry, hill rollback, a turning steering wheel plus accelerator and brake pedals, bus stops to pick up passengers, oncoming cars and double-parked vehicles to dodge, a 3/4 chase and top view, 50 stages across five tiers (stage 50 is a typhoon-night summit boss), 1–3 stars, a Web Audio acoustic lo-fi soundtrack and 7 languages.',
+      ja: '韓国の丘の上の集落「タルトンネ」の急な路地を、緑の村バスで上り下りする無料3Dドライビングゲーム。内輪差のある実際の旋回物理、坂での後退（転がり落ち）、回転ハンドルとアクセル・ブレーキペダル、停留所に停まって乗客を乗せ、対向車や二重駐車の車をよけます。3/4追走・真上視点、5段階50ステージ（50番は台風の頂上終点ボス）、星1〜3、Web Audioのアコースティック・ローファイBGM、7言語対応。',
+      'zh-CN': '在韩国山坡老社区“月亮村”的陡坡小巷里驾驶绿色社区巴士上下穿行的免费 3D 驾驶游戏。真实的内轮差转向物理、坡道溜车、旋转方向盘与油门刹车踏板，在站台停靠接送乘客，躲避对向车辆与双排停放的车辆。3/4 追随与俯视视角、5 个区间 50 个关卡（第 50 关是台风夜山顶终点 Boss）、★1~★3 评分、Web Audio 原声低保真 BGM、支持 7 种语言。',
+      'zh-TW': '在韓國山坡老社區「月亮村」的陡坡小巷裡駕駛綠色社區巴士上下穿行的免費 3D 駕駛遊戲。真實的內輪差轉向物理、坡道溜車、旋轉方向盤與油門煞車踏板，在站台停靠接送乘客，躲避對向車輛與雙排停放的車輛。3/4 追隨與俯視視角、5 個區間 50 個關卡（第 50 關是颱風夜山頂終點 Boss）、★1~★3 評分、Web Audio 原聲低保真 BGM、支援 7 種語言。',
+      es: 'Juego 3D gratis de conducción: sube y baja en un pequeño autobús verde por los callejones empinados de un barrio coreano en la colina. Física real de giro con diferencia de ruedas, retroceso en cuesta, volante giratorio y pedales de acelerador y freno, paradas para recoger pasajeros, coches de frente y mal aparcados que esquivar, vista 3/4 y cenital, 50 fases en cinco tramos (la 50 es un jefe final en la cima con tifón), 1–3 estrellas, música lo-fi acústica con Web Audio y 7 idiomas.',
+      th: 'เกมขับรถ 3D ฟรี ขับรถเมล์สีเขียวขึ้นลงตรอกชันสุดโหดในหมู่บ้านเนินเขาสไตล์เกาหลี ฟิสิกส์การเลี้ยวแบบล้อในต่างวง ระยะไหลถอยบนทางชัน พวงมาลัยหมุนได้พร้อมแป้นคันเร่งและเบรก จอดรับผู้โดยสารตามป้าย หลบรถสวนทางและรถจอดซ้อนคัน สลับมุมมองตามหลัง 3/4 และมุมบน 50 ด่านใน 5 ช่วง (ด่าน 50 คือบอสยอดเขาคืนพายุไต้ฝุ่น) คะแนนดาว 1–3 เพลง BGM อะคูสติกโลไฟล์จาก Web Audio และ 7 ภาษา'
+    },
+    href: 'games/hill-village-bus.html',
+    tag: { ko: '무료 3D 마을버스', en: 'Free 3D Village Bus', ja: '無料3D村バス運転', 'zh-CN': '免费 3D 社区巴士', 'zh-TW': '免費 3D 社區巴士', es: 'Autobús de barrio 3D gratis', th: 'เกมรถเมล์ 3D ฟรี' },
+    meta: [
+      { ko: '회전 핸들·액셀·브레이크 페달', en: 'Steering wheel & pedals' },
+      { ko: '내륜차 회전·경사 밀림 물리', en: 'Inner-wheel & hill rollback physics' },
+      { ko: '정류장 정차·승객 태우기', en: 'Stop at bus stops and pick up passengers' },
+      { ko: '5개 구간 50스테이지', en: '50 stages in 5 tiers' }
+    ],
+    date: '2027-01-02',
+    new: true,
+    featured: true
+  },
+  {
     id: 'subway-coffee',
     cat: 'game',
     emoji: '☕',
@@ -45,7 +79,7 @@ window.KOONG_CATALOG = [
     ],
     date: '2027-01-02',
     new: true,
-    featured: true
+    featured: false
   },
   {
     id: 'double-parking',
