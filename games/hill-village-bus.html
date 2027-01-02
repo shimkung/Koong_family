@@ -133,8 +133,8 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 
 /* ---------- HUD ---------- */
 .hb-hud,.hb-route{transition:opacity .25s ease}
-.hb-stage.is-intro .hb-hud,.hb-stage.is-intro .hb-route,.hb-stage.is-intro .hb-pedals,.hb-stage.is-intro .hb-wheels,.hb-stage.is-intro .hb-camtag{opacity:0;pointer-events:none}
-.hb-stage.is-intro .hb-pedals,.hb-stage.is-intro .hb-wheels{pointer-events:none}
+.hb-stage.is-intro .hb-hud,.hb-stage.is-intro .hb-route,.hb-stage.is-intro .hb-pedals,.hb-stage.is-intro .hb-wheels,.hb-stage.is-intro .hb-camtag,.hb-stage.is-intro .hb-rev{opacity:0;pointer-events:none}
+.hb-stage.is-intro .hb-pedals,.hb-stage.is-intro .hb-wheels,.hb-stage.is-intro .hb-rev,.hb-stage.is-intro .hb-revbtn{pointer-events:none}
 .hb-hud{position:absolute;top:8px;left:8px;right:8px;z-index:6;display:flex;align-items:flex-start;justify-content:space-between;gap:5px;pointer-events:none}
 .hb-hud__left,.hb-hud__stats,.hb-hud__right{display:flex;align-items:center;gap:4px;pointer-events:auto;min-width:0}
 .hb-hud__right{margin-left:auto}
@@ -321,6 +321,20 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 .hb-pedal--accel{width:86px;height:118px;border-radius:16px 16px 20px 20px;background:linear-gradient(180deg,#3DA86B 0%,#258350 100%);border:1px solid #1E7144}
 .hb-pedal.is-down{transform:translateY(3px) scale(.97);filter:brightness(.9) saturate(1.1)}
 .hb-pedal:focus-visible,.hb-wheel:focus-visible,.hb-ibtn:focus-visible,.hb-chip:focus-visible{outline:3px solid #F0A63C;outline-offset:2px}
+/* ---------- 후진(R) 버튼 · 후진 중 R 표시 ---------- */
+.hb-rev{position:absolute;right:107px;bottom:110px;z-index:9;pointer-events:none;transition:opacity .25s}
+.hb-revbtn{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border:1px solid #2C4C73;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;width:70px;height:44px;border-radius:13px;font-family:var(--font-body);font-weight:900;color:#F4FAFF;background:linear-gradient(180deg,#4E86C6 0%,#2F639F 100%);box-shadow:0 10px 18px -10px rgba(15,40,60,.6),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .06s,filter .1s,background .15s,box-shadow .15s}
+.hb-revbtn em{font-style:normal;font-family:var(--font-latin);font-weight:900;font-size:.92rem;line-height:1;background:rgba(255,255,255,.2);border-radius:6px;padding:3px 5px}
+.hb-revbtn span{font-size:.64rem;letter-spacing:.02em;line-height:1;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.hb-revbtn.is-down{transform:translateY(3px) scale(.97);filter:brightness(.9)}
+.hb-revbtn.is-active{background:linear-gradient(180deg,#FFC75A 0%,#F09A1C 100%);border-color:#C97A0F;color:#3A2600;box-shadow:0 0 0 3px rgba(255,196,80,.5),0 10px 18px -10px rgba(60,40,10,.6);animation:hbRevPulse .6s ease-in-out infinite alternate}
+.hb-revbtn.is-active em{background:rgba(58,38,0,.16)}
+@keyframes hbRevPulse{from{box-shadow:0 0 0 2px rgba(255,196,80,.4),0 10px 18px -10px rgba(60,40,10,.6)}to{box-shadow:0 0 0 6px rgba(255,196,80,.55),0 10px 18px -10px rgba(60,40,10,.6)}}
+.hb-revbtn:focus-visible{outline:3px solid #F0A63C;outline-offset:2px}
+.hb-revtag{position:absolute;left:50%;bottom:44px;transform:translateX(-50%) translateY(6px);z-index:5;pointer-events:none;display:flex;align-items:center;gap:4px;background:rgba(28,42,58,.88);color:#F2F8FF;border:1px solid rgba(180,215,255,.55);border-radius:999px;padding:2px 10px 2px 4px;font-weight:900;font-size:.66rem;line-height:1.2;opacity:0;transition:opacity .15s ease,transform .15s ease;box-shadow:0 6px 14px -8px rgba(10,20,30,.6)}
+.hb-revtag b{font-family:var(--font-latin);font-weight:900;font-size:.7rem;line-height:1.15;background:#FFC24D;color:#3A2600;border-radius:999px;padding:2px 5px}
+.hb-revtag.is-on{opacity:1;transform:translateX(-50%) translateY(0);animation:hbRevTag .5s ease-in-out infinite alternate}
+@keyframes hbRevTag{from{opacity:.72}to{opacity:1}}
 .hb-camtag{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:.62rem;font-weight:800;color:#3A5046;background:rgba(252,255,248,.72);border-radius:999px;padding:2px 10px;opacity:.9;transition:opacity .25s}
 
 /* 게임 아래 안내 글 */
@@ -377,6 +391,9 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
   .hb-pedals{right:8px;bottom:12px;gap:7px}
   .hb-pedal--brake{width:64px;height:82px}
   .hb-pedal--accel{width:78px;height:108px}
+  .hb-rev{right:93px;bottom:103px}
+  .hb-revbtn{width:62px;height:42px}
+  .hb-revtag{bottom:100px}
   .hb-camtag{display:none}
   .hb-minimap{left:calc(50% - 2px);right:auto;top:auto;bottom:14px;transform:translateX(-50%);width:78px;height:78px;border-radius:13px;background:rgba(255,253,248,.8)}
   .hb-route{gap:5px}
@@ -400,10 +417,13 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
   .hb-wheel{width:104px;height:104px}
   .hb-pedal--brake{width:58px;height:76px}
   .hb-pedal--accel{width:70px;height:98px}
+  .hb-rev{right:85px;bottom:97px}
+  .hb-revbtn{width:58px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){
   .hb-banner,.hb-toast,.hb-card,.hb-stars span,.hb-count,.hb-loading__bus{animation:none !important;transition:none !important}
   .hb-speed.is-on{animation:none !important}
+  .hb-revbtn.is-active,.hb-revtag.is-on{animation:none !important}
 }
 </style>
 </head>
@@ -501,6 +521,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       <div class="hb-toast" id="hbToast" role="status" aria-live="polite"></div>
       <div class="hb-count" id="hbCount" aria-hidden="true">3</div>
       <div class="hb-camtag" id="hbCamTag">3/4 추격</div>
+      <div class="hb-revtag" id="hbRevTag" aria-hidden="true"><b>R</b><span data-hb-i18n="reverse">후진</span></div>
       <div class="hb-minimap" id="hbMinimapBox" aria-hidden="true"><canvas id="hbMinimap" width="132" height="132"></canvas></div>
 
       <div class="hb-stage-menu" id="hbStageMenu" role="dialog" data-hb-aria="ariaStageMenu" hidden>
@@ -536,6 +557,10 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <button class="hb-pedal hb-pedal--accel" id="hbAccelBtn" type="button" data-hb-aria="accelAria"><em>▲</em><span data-hb-i18n="accel">액셀</span></button>
       </div>
 
+      <div class="hb-rev" id="hbRevWrap">
+        <button class="hb-revbtn" id="hbRevBtn" type="button" data-hb-aria="reverseAria"><em>R</em><span data-hb-i18n="reverse">후진</span></button>
+      </div>
+
       <div class="hb-intro" id="hbIntro">
         <div class="hb-intro__hero">
           <span class="hb-intro__eyebrow" data-hb-i18n="introEyebrow">달동네 08:24 · 마을버스 04번</span>
@@ -545,8 +570,8 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         </div>
         <div class="hb-intro__foot">
           <div class="hb-intro__hint">
-            <span>🛞 <span id="hbIntroHow" data-hb-i18n="introDrag">왼쪽 핸들로 조향, 오른쪽 페달로 액셀·브레이크!</span></span>
-            <small data-hb-i18n="introKeys">PC: ← → 조향 · ↑ 액셀 · ↓ 브레이크 · C 카메라 · R 재시작</small>
+            <span>🛞 <span id="hbIntroHow" data-hb-i18n="introDrag">왼쪽 핸들로 조향, 오른쪽 페달로 액셀·브레이크, R 버튼으로 후진!</span></span>
+            <small data-hb-i18n="introKeys">PC: ← → 조향 · ↑ 액셀 · ↓ 브레이크(멈춘 뒤 계속 누르면 후진) · R 후진 · C 카메라 · P 일시정지</small>
           </div>
           <div class="hb-intro__btns">
             <button class="hb-btn hb-btn--primary" id="hbStartBtn" type="button">▶ <span data-hb-i18n="start">출발하기</span></button>
@@ -658,8 +683,8 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       <p>숲을 빠져나오면 도로 한쪽이 탁 트이면서 <strong>반짝이는 바다</strong>가 펼쳐집니다. 물결 셰이더로 잔물결이 일고 해·달 빛이 윤슬처럼 반짝이는 수면 위로 <strong>어선·요트·화물선</strong>이 둥둥 떠다니며 천천히 오갑니다. 밤에는 배마다 항해등과 선실 불빛이 켜지고, 멀리 <strong>빨간 줄무늬 등대</strong>가 불빛을 회전시키며, <strong>방파제</strong> 끝에서는 빨간 유도등이 깜빡이고 부표들이 파도에 둥실둥실 흔들립니다. 해안 산복도로 코스는 이 바다가 출발점부터 바로 옆에 있고, 해상 교량 코스는 다리 양쪽으로 바다가 펼쳐집니다.</p>
 
       <h2>조작법 — 회전 핸들과 액셀·브레이크 페달</h2>
-      <p>모바일에서는 <strong>왼쪽 아래 스티어링 휠</strong>을 손가락으로 누르고 좌우로 밀어 조향합니다. 오른쪽으로 밀면 휠이 시계 방향으로 돌아가고 버스는 화면 오른쪽으로 꺾이며, 왼쪽으로 밀면 반대입니다. 손을 떼면 핸들이 스스로 가운데로 돌아옵니다. <strong>오른쪽 아래 페달</strong>은 누르고 있는 동안 작동합니다. 큰 초록색 <strong>액셀</strong>을 누르면 앞으로 나아가고, 빨간 <strong>브레이크</strong>를 누르면 속도가 줄어들다가 멈춘 뒤에는 경사에서도 버스를 그 자리에 붙잡아 둡니다. 핸들은 왼손 엄지, 페달은 오른손 엄지로 동시에 조작할 수 있도록 화면 아래 양쪽에 배치했습니다. 게임 화면 안에서는 스크롤과 확대가 막혀 있어요.</p>
-      <p>PC에서는 키보드로 조작합니다. <strong>← →</strong> 또는 <strong>A·D</strong>로 조향(누르고 있으면 핸들이 부드럽게 꺾입니다), <strong>↑</strong> 또는 <strong>W</strong>로 액셀, <strong>↓</strong> 또는 <strong>S</strong>·<strong>Space</strong>로 브레이크입니다. 화면을 마우스로 직접 눌러 핸들과 페달을 조작해도 똑같이 동작합니다. 오른쪽 위 카메라 버튼이나 <strong>C</strong> 키로 <strong>3/4 추격 시점</strong>과 위에서 내려다보는 <strong>탑뷰</strong>를 오갈 수 있습니다. 탑뷰는 좁은 골목의 양옆 담벼락과 내륜차 궤적을 확인하기 좋고, 3/4 추격 시점은 경사와 정류장 표지판, 달동네 풍경을 보기 좋습니다.</p>
+      <p>모바일에서는 <strong>왼쪽 아래 스티어링 휠</strong>을 손가락으로 누르고 좌우로 밀어 조향합니다. 오른쪽으로 밀면 휠이 시계 방향으로 돌아가고 버스는 화면 오른쪽으로 꺾이며, 왼쪽으로 밀면 반대입니다. 손을 떼면 핸들이 스스로 가운데로 돌아옵니다. <strong>오른쪽 아래 페달</strong>은 누르고 있는 동안 작동합니다. 큰 초록색 <strong>액셀</strong>을 누르면 앞으로 나아가고, 빨간 <strong>브레이크</strong>를 누르면 속도가 줄어들다가 멈춘 뒤에는 경사에서도 버스를 그 자리에 붙잡아 둡니다. 브레이크 바로 위의 파란 <strong>R 후진</strong> 버튼을 누르고 있으면 버스가 뒤로 물러나고(흰색 후진등이 켜지고 "삐~ 삐~" 후진 경고음이 납니다), 브레이크로 멈춘 뒤 0.25초 이상 계속 누르고 있어도 부드럽게 후진으로 이어집니다. 다만 정류장 정차 구간에서는 브레이크가 버스를 그대로 붙잡아 줍니다. 핸들은 왼손 엄지, 페달은 오른손 엄지로 동시에 조작할 수 있도록 화면 아래 양쪽에 배치했습니다. 게임 화면 안에서는 스크롤과 확대가 막혀 있어요.</p>
+      <p>PC에서는 키보드로 조작합니다. <strong>← →</strong> 또는 <strong>A·D</strong>로 조향(누르고 있으면 핸들이 부드럽게 꺾입니다), <strong>↑</strong> 또는 <strong>W</strong>로 액셀, <strong>↓</strong> 또는 <strong>S</strong>·<strong>Space</strong>로 브레이크입니다. 정지한 뒤에도 브레이크를 계속 누르고 있으면 후진으로 넘어가고, <strong>R</strong> 키를 누르고 있어도 곧바로 후진합니다(후진 중에는 핸들이 실제 버스처럼 반대로 꺾여 뒤를 빼기 좋습니다). 화면을 마우스로 직접 눌러 핸들과 페달을 조작해도 똑같이 동작합니다. 오른쪽 위 카메라 버튼이나 <strong>C</strong> 키로 <strong>3/4 추격 시점</strong>과 위에서 내려다보는 <strong>탑뷰</strong>를 오갈 수 있습니다. 탑뷰는 좁은 골목의 양옆 담벼락과 내륜차 궤적을 확인하기 좋고, 3/4 추격 시점은 경사와 정류장 표지판, 달동네 풍경을 보기 좋습니다.</p>
       <div class="table-wrap">
         <table>
           <caption class="sr-only">모바일과 PC 조작법</caption>
@@ -670,10 +695,11 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
             <tr><td>왼쪽·오른쪽으로 조향</td><td>왼쪽 아래 <b>핸들을 좌우로 밀기</b> (떼면 중앙 복귀)</td><td><b>← →</b> 또는 <b>A D</b></td></tr>
             <tr><td>앞으로 나가기(액셀)</td><td>오른쪽 아래 초록 <b>액셀</b>을 누르고 있기</td><td><b>↑</b> 또는 <b>W</b></td></tr>
             <tr><td>감속·정차·경사 홀드(브레이크)</td><td>오른쪽 아래 빨간 <b>브레이크</b>를 누르고 있기</td><td><b>↓</b> 또는 <b>S</b>, <b>Space</b></td></tr>
+            <tr><td>뒤로 가기(후진)</td><td>브레이크 위 파란 <b>R 후진</b> 버튼을 누르고 있기 (브레이크로 멈춘 뒤 계속 누르고 있어도 후진)</td><td><b>R</b>을 누르고 있기, 또는 <b>↓</b>·<b>S</b>를 정지 후 계속 누르기</td></tr>
             <tr><td>3/4 추격 ↔ 탑뷰 전환</td><td>오른쪽 위 <b>3/4 / TOP</b> 버튼</td><td><b>C</b> 또는 <b>V</b></td></tr>
             <tr><td>시간대 바꾸기(자동↔낮↔노을↔밤)</td><td>오른쪽 위 <b>☀ 자동</b> 버튼을 눌러 순환</td><td>오른쪽 위 <b>☀ 자동</b> 버튼을 눌러 순환</td></tr>
             <tr><td>스테이지 고르기</td><td>왼쪽 위 <b>1/50</b> 칩 — 5개 구간 탭과 50칸 그리드</td><td>왼쪽 위 <b>1/50</b> 칩 클릭</td></tr>
-            <tr><td>이번 스테이지 다시 시작</td><td>오른쪽 위 <b>⟲</b> 버튼</td><td>오른쪽 위 <b>⟲</b> 또는 <b>R</b></td></tr>
+            <tr><td>이번 스테이지 다시 시작</td><td>오른쪽 위 <b>⟲</b> 버튼</td><td>오른쪽 위 <b>⟲</b> 버튼 (일시정지·결과 화면에서는 <b>R</b>)</td></tr>
             <tr><td>잠시 멈추기·계속하기</td><td>오른쪽 위 <b>⏸</b> 버튼</td><td><b>P</b> 또는 <b>Esc</b></td></tr>
             <tr><td>배경음악·효과음 켜기·끄기</td><td>오른쪽 위 <b>소리</b> 버튼</td><td>오른쪽 위 <b>소리</b> 버튼</td></tr>
           </tbody>
@@ -739,7 +765,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         </details>
         <details>
           <summary>어떻게 조작하나요?</summary>
-          <div class="faq__a"><p>모바일에서는 왼쪽 아래 회전 핸들을 좌우로 밀어 조향하고, 오른쪽 아래 액셀·브레이크 페달을 손가락으로 누르고 있습니다. PC에서는 ← → 또는 A·D로 조향, ↑·W로 액셀, ↓·S 또는 Space로 브레이크, C로 카메라(3/4 추격↔탑뷰) 전환, R로 재시작, P·Esc로 일시정지입니다.</p></div>
+          <div class="faq__a"><p>모바일에서는 왼쪽 아래 회전 핸들을 좌우로 밀어 조향하고, 오른쪽 아래 액셀·브레이크 페달을 손가락으로 누르고 있습니다. 페달 위의 파란 R 후진 버튼을 누르고 있으면 버스가 뒤로 물러납니다. PC에서는 ← → 또는 A·D로 조향, ↑·W로 액셀, ↓·S 또는 Space로 브레이크(정지 후 계속 누르면 후진), R을 누르고 있으면 후진, C로 카메라(3/4 추격↔탑뷰) 전환, P·Esc로 일시정지입니다.</p></div>
         </details>
         <details>
           <summary>언덕에서 버스가 뒤로 밀리면 어떻게 하나요?</summary>
@@ -831,7 +857,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       <p>On the road you will find glow-chevron <strong>boost pads</strong> (2–4 per stage: a 1.8-second burst of speed with speed lines and a wider field of view), <strong>red/white racing curbs</strong> and <strong>yellow chevron signs (&gt;&gt;&gt;)</strong> at sharp corners, and a compact <strong>minimap</strong> (top right on desktop, bottom centre on mobile) that draws the real track outline, stops, finish and your bus. Tunnels darken and switch the headlights on automatically with rows of sodium ceiling lamps; the coastal bridge has pylons, cables, piers, sea lamps and boats on both sides.</p>
       <p>It drives like a real bus. The front wheels steer while the rear axle follows, so the inner rear wheel traces a much tighter circle than the outer front wheel — the <strong>inner-wheel difference</strong> is actually simulated. That is why you must swing wide before a narrow S-bend or your tail will scrape the wall. On a slope, gravity pulls the bus backward the moment you release the brake; brake decel is strong and holding it keeps you parked, while 0.55 s stopped inside a stop zone boards the passengers. Each stop is scored by how accurately you stop (within ±4.5 m of the marker).</p>
       <h2>Controls</h2>
-      <p>On mobile, slide the <strong>steering wheel</strong> at the bottom left left or right to steer (it springs back to centre); hold the green <strong>accelerator</strong> and red <strong>brake</strong> pedals at the bottom right. On a computer use <strong>← → / A D</strong> to steer, <strong>↑ / W</strong> to accelerate, <strong>↓ / S / Space</strong> to brake, <strong>C</strong> to switch between 3/4 chase and top view, <strong>R</strong> to restart and <strong>P / Esc</strong> to pause. The time-of-day button at the top right cycles auto → day → sunset → night.</p>
+      <p>On mobile, slide the <strong>steering wheel</strong> at the bottom left left or right to steer (it springs back to centre); hold the green <strong>accelerator</strong> and red <strong>brake</strong> pedals at the bottom right. Hold the blue <strong>R</strong> button just above the pedals to reverse — the white reverse lamps light up, a soft "beep-beep" sounds, and holding the brake after stopping also eases into reverse (inside a stop zone the brake keeps holding the bus). On a computer use <strong>← → / A D</strong> to steer, <strong>↑ / W</strong> to accelerate, <strong>↓ / S / Space</strong> to brake (keep holding once stopped to back up), hold <strong>R</strong> to reverse, <strong>C</strong> to switch between 3/4 chase and top view and <strong>P / Esc</strong> to pause. The time-of-day button at the top right cycles auto → day → sunset → night.</p>
       <h2>50 stages in five tiers</h2>
       <ul>
         <li><strong>1–10 Entry uphill</strong> — about 240 m each; gentle bends, two mid stops, and you pass the town store, the forest and the coast in one run.</li>
@@ -859,7 +885,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         </details>
         <details>
           <summary>How do I control the bus?</summary>
-          <div class="faq__a"><p>On mobile slide the steering wheel at the bottom left to steer and hold the accelerator or brake pedals at the bottom right. On a computer use the arrow keys or A/D, W and S/Space, C for camera, R to restart and P or Esc to pause.</p></div>
+          <div class="faq__a"><p>On mobile slide the steering wheel at the bottom left to steer, hold the accelerator or brake pedals at the bottom right, and hold the blue R reverse button above them to back up. On a computer use the arrow keys or A/D, ↑/W to accelerate, ↓/S/Space to brake (keep holding once stopped to reverse), hold R to reverse, C for camera and P or Esc to pause.</p></div>
         </details>
         <details>
           <summary>What happens on steep hills?</summary>
@@ -1009,8 +1035,8 @@ const I18N = {
   camChase: _d(['3/4 추격', '3/4 chase', '3/4追走', '3/4 追随', '3/4 追隨', 'Persecución 3/4', 'ตามหลัง 3/4']),
   camTop: _d(['탑뷰', 'Top view', '真上視点', '俯视图', '俯視圖', 'Vista superior', 'มุมมองด้านบน']),
   introSub: _d(['좁은 골목 정류장에 정차하고, 급경사에서도 승객을 안전하게 태워 종점까지!', 'Stop at tiny alley bus stops and carry every passenger safely uphill to the terminus!', '狭い路地の停留所に停まり、急坂でも乗客を安全に乗せて終点まで！', '在狭窄小巷的站台停靠，再陡的坡也要把乘客安全送到终点！', '在狹窄小巷的站台停靠，再陡的坡也要把乘客安全送到終點！', '¡Para en las pequeñas paradas del callejón y lleva a todos a salvo hasta el terminal!', 'จอดรับผู้โดยสารตามป้ายในตรอกแคบ แล้วพาทุกคนขึ้นเขาอย่างปลอดภัยถึงปลายทาง!']),
-  introDrag: _d(['왼쪽 핸들로 조향, 오른쪽 페달로 액셀·브레이크!', 'Steer with the wheel on the left, accelerate and brake with the pedals on the right!', '左のハンドルで操舵、右のペダルでアクセル・ブレーキ！', '左手方向盘转向，右脚油门·刹车！', '左手方向盤轉向，右腳油門·煞車！', '¡Gira con el volante a la izquierda y usa los pedales de la derecha!', 'หมุนพวงมาลัยซ้ายเพื่อเลี้ยว เหยียบแป้นขวาเพื่อเร่งและเบรก!']),
-  introKeys: _d(['PC: ← → 조향 · ↑ 액셀 · ↓ 브레이크 · C 카메라 · R 재시작', 'PC: ← → steer · ↑ accel · ↓ brake · C camera · R restart', 'PC：← → 操舵・↑ アクセル・↓ ブレーキ・C カメラ・R やり直し', '电脑：← → 转向 · ↑ 油门 · ↓ 刹车 · C 镜头 · R 重开', '電腦：← → 轉向 · ↑ 油門 · ↓ 煞車 · C 鏡頭 · R 重開', 'PC: ← → giro · ↑ acelerar · ↓ freno · C cámara · R reiniciar', 'PC: ← → เลี้ยว · ↑ เร่ง · ↓ เบรก · C กล้อง · R เริ่มใหม่']),
+  introDrag: _d(['왼쪽 핸들로 조향, 오른쪽 페달로 액셀·브레이크, R 버튼으로 후진!', 'Steer with the wheel on the left, accelerate and brake with the pedals on the right, and hold R to reverse!', '左のハンドルで操舵、右のペダルでアクセル・ブレーキ、Rボタンで後退！', '左手方向盘转向，右脚油门·刹车，R 按钮倒车！', '左手方向盤轉向，右腳油門·煞車，R 按鈕倒車！', '¡Gira con el volante a la izquierda, usa los pedales de la derecha y mantén R para retroceder!', 'หมุนพวงมาลัยซ้ายเพื่อเลี้ยว เหยียบแป้นขวาเพื่อเร่งและเบรก กด R ค้างเพื่อถอยหลัง!']),
+  introKeys: _d(['PC: ← → 조향 · ↑ 액셀 · ↓ 브레이크(멈춘 뒤 계속 누르면 후진) · R 후진 · C 카메라 · P 일시정지', 'PC: ← → steer · ↑ accel · ↓ brake (hold to reverse) · R reverse · C camera · P pause', 'PC：← → 操舵・↑ アクセル・↓ ブレーキ（停止後押し続けで後退）・R 後退・C カメラ・P 一時停止', '电脑：← → 转向 · ↑ 油门 · ↓ 刹车(停稳后继续按住倒车) · R 倒车 · C 镜头 · P 暂停', '電腦：← → 轉向 · ↑ 油門 · ↓ 煞車(停穩後繼續按住倒車) · R 倒車 · C 鏡頭 · P 暫停', 'PC: ← → giro · ↑ acelerar · ↓ freno (mantén para retroceder) · R retroceder · C cámara · P pausa', 'PC: ← → เลี้ยว · ↑ เร่ง · ↓ เบรก (กดค้างหลังหยุดเพื่อถอย) · R ถอยหลัง · C กล้อง · P หยุดพัก']),
   start: _d(['출발하기', 'Start driving', '出発する', '出发', '出發', 'Arrancar', 'ออกรถ']),
   introPick: _d(['스테이지 고르기', 'Pick a stage', 'ステージを選ぶ', '选择关卡', '選擇關卡', 'Elegir fase', 'เลือกด่าน']),
   introEyebrow: _d(['달동네 08:24 · 마을버스 04번', 'HILL VILLAGE 08:24 · BUS 04', 'タルトンネ 08:24・村バス04番', '月亮村 08:24 · 社区巴士 04 路', '月亮村 08:24 · 社區巴士 04 路', 'BARRIO DE LA COLINA 08:24 · BUS 04', 'หมู่บ้านเนินเขา 08:24 · รถเมล์สาย 04']),
@@ -1025,6 +1051,8 @@ const I18N = {
   brakeAria: _d(['브레이크 페달 — 누르고 있으면 경사에서 버스를 고정합니다', 'Brake pedal — hold to keep the bus still on a slope', 'ブレーキペダル — 押している間は坂で止まったまま', '刹车踏板 — 按住可在坡道上停稳', '煞車踏板 — 按住可在坡道上停穩', 'Pedal de freno — mantenlo pulsado para no rodar en la cuesta', 'แป้นเบรก — กดค้างเพื่อหยุดรถบนทางชัน']),
   accel: _d(['액셀', 'ACCEL', 'アクセル', '油门', '油門', 'ACELERAR', 'คันเร่ง']),
   accelAria: _d(['액셀 페달 — 누르면 앞으로 나아갑니다', 'Accelerator pedal — press to drive forward', 'アクセルペダル — 押すと前に進む', '油门踏板 — 按住向前行驶', '油門踏板 — 按住向前行駛', 'Pedal de acelerador — pulsa para avanzar', 'แป้นคันเร่ง — กดเพื่อขับไปข้างหน้า']),
+  reverse: _d(['후진', 'REV', '後退', '倒车', '倒車', 'RETRO', 'ถอย']),
+  reverseAria: _d(['후진 버튼 — 누르고 있는 동안 버스가 뒤로 갑니다 (뒤로 빼고 다시 꺾어 나올 때)', 'Reverse button — hold to back the bus up', '後退ボタン — 押している間バックします', '倒车按钮 — 按住向后行驶', '倒車按鈕 — 按住向後行駛', 'Botón de marcha atrás — mantenlo pulsado para retroceder', 'ปุ่มถอยหลัง — กดค้างเพื่อถอยรถ']),
   paused: _d(['잠시 멈췄어요', 'Paused', '一時停止中', '已暂停', '已暫停', 'En pausa', 'หยุดชั่วคราว']),
   pausedSub: _d(['브레이크를 잡고 숨 고르고 다시 출발해요', 'Hold the brake, take a breath, and drive on', 'ブレーキを踏んで一息ついてから再発進', '踩住刹车喘口气再出发', '踩住煞車喘口氣再出發', 'Sujeta el freno, respira y continúa', 'เหยียบเบรกไว้ หายใจลึก ๆ แล้วค่อยไปต่อ']),
   bannerStop: _d(['정류장 앞!', 'Bus stop ahead!', '停留所が近い！', '前方站台！', '前方站台！', '¡Parada adelante!', 'ป้ายข้างหน้า!']),
@@ -1229,6 +1257,13 @@ function trafficS(tr, busS) { const d = tr.meet - busS; if (d < -TRAFFIC_LEAD) r
 const BOOST_TIME = 1.8;         // 부스터 지속(초)
 const BOOST_THRUST = 6.5;       // 부스터 추가 가속(m/s²)
 const BOOST_VMAX = 15.5;        // 부스터 최고 속도
+/* 후진(R) 물리 */
+const REV_ENGAGE_V = 0.35;      // 이 속도 이하에서만 후진 기어가 물림(전진 중엔 브레이크처럼 감속)
+const REV_VMAX = 4.2;           // 후진 기어 최고 속도(m/s)
+const REV_MAX = 4.5;            // 후진 속도 절대 상한(내리막 관성 포함)
+const REV_ACC = 3.3;            // 후진 가속도(m/s²)
+const REV_MIN_THRUST = 0.32;    // 후진 토크 최소치
+const REV_HOLD_TIME = 0.25;     // 브레이크를 멈춘 뒤 계속 누르고 있으면 후진으로 이어지는 정지 유지 시간(초)
 
 /* 구간 설정 — 5개 구간 × 10스테이지 (난이도: 경사·곡률·정류장·차량·편의점) */
 const TIER_CFG = [
@@ -1884,7 +1919,7 @@ function newBus(st) {
   const cx = r.x + r.rx * 0.55, cz = r.z + r.rz * 0.55;
   return {
     t: 0, v: 0, steer: 0, th: th, x: cx - Math.sin(th) * WB / 2, z: cz + Math.cos(th) * WB / 2,
-    s: 3.0, lat: 0.55, scratches: 0, rollbacks: 0, rollbackDist: 0, rollingBack: false,
+    s: 3.0, lat: 0.55, scratches: 0, rollbacks: 0, rollbackDist: 0, rollingBack: false, reverse: false,
     scratchCd: 0, stopState: st.stops.map(function () { return { served: false, acc: 0, timer: 0, missed: false }; }),
     events: [], done: false, bumpCd: 0, boostT: 0, padCd: 0, boostsUsed: 0, boostPeak: 0
   };
@@ -1929,28 +1964,38 @@ function stepBus(st, B, inp, dt) {
   if (B.steer < tgt) B.steer = Math.min(tgt, B.steer + rate);
   else B.steer = Math.max(tgt, B.steer - rate);
 
-  /* 종방향: 엔진 · 부스터 · 경사 중력 · 주행저항 · 브레이크(경사 홀드) */
+  /* 종방향: 엔진 · 후진 기어 · 부스터 · 경사 중력 · 주행저항 · 브레이크(경사 홀드) */
   let v = B.v;
   const vf = Math.max(0, v);
   const thr = clamp(inp.throttle || 0, 0, 1), brk = clamp(inp.brake || 0, 0, 1);
+  const revIn = clamp(inp.reverse || 0, 0, 1);
+  const rev = thr > 0.02 ? 0 : revIn;                       // 액셀을 밟으면 전진이 우선(후진 해제)
+  const revEngage = rev > 0.02 && B.v <= REV_ENGAGE_V;      // 정지 근처에서만 후진 기어가 물림
   const eng = thr * Math.max(0.55, 5.6 * (1 - vf / 12.5));
   const sinSlope = r0.grade / Math.sqrt(1 + r0.grade * r0.grade);
   const aGrav = -G * sinSlope * Math.cos(B.th - r0.th);
   let a = eng + aGrav;
   if (B.boostT > 0) a += BOOST_THRUST * Math.max(0, 1 - vf / BOOST_VMAX);
+  if (revEngage) a -= rev * Math.max(REV_MIN_THRUST, REV_ACC * (1 + v / REV_VMAX)); // 후진 토크(최고 후진속도 근처에서 줄어듦)
   a -= 0.055 * v + 0.012 * v * Math.abs(v);
   if (Math.abs(v) > 0.03) a -= 0.22 * Math.sign(v);
   v += a * dt;
   const stoppedBefore = Math.abs(B.v) < 0.06;
+  if (rev > 0.02 && B.v > REV_ENGAGE_V) {
+    // 전진 중 후진(R): 곧바로 뒤로 꺾이지 않고 브레이크처럼 감속한 뒤 정지 근처에서 후진으로 넘어간다
+    v = Math.min(v, Math.max(0, B.v - 7.2 * rev * dt));
+  }
   if (brk > 0) {
     if (stoppedBefore && v > -0.02) v = 0;
     else if (v > 0) v = Math.max(0, v - 8.2 * brk * dt);
     else if (v < 0) v = Math.min(0, v + 8.2 * brk * dt);
   }
-  if (v < -4.5) v = -4.5;
+  if (v < -REV_MAX) v = -REV_MAX;
   if (v > 16) v = 16;
-  if (Math.abs(v) < 0.012 && thr <= 0.02) v = 0;
+  if (Math.abs(v) < 0.012 && thr <= 0.02 && rev <= 0.02) v = 0;
   B.v = v;
+  const reversing = revEngage && v <= REV_ENGAGE_V;
+  B.reverse = reversing;
   if (v > B.boostPeak) B.boostPeak = v;
 
   /* 뒷바퀴 축 기준 적분 (앞바퀴 조향 → 내륜차 궤적 차이 발생) */
@@ -2039,7 +2084,7 @@ function stepBus(st, B, inp, dt) {
     if (ss.served) continue;
     const dStop = B.s - sp.s;
     if (Math.abs(dStop) <= STOP_ZONE) {
-      if (Math.abs(B.v) <= STOP_SPEED) {
+      if (!reversing && B.v >= -0.05 && Math.abs(B.v) <= STOP_SPEED) { // 후진 중에는 승하차 판정을 하지 않는다
         ss.timer += dt;
         if (ss.timer >= BOARD_TIME) {
           ss.served = true;
@@ -2054,11 +2099,11 @@ function stepBus(st, B, inp, dt) {
     }
   }
 
-  /* 경사 밀림(롤백) 추적 */
-  if (B.v < -0.12) {
+  /* 경사 밀림(롤백) 추적 — 의도적으로 후진(R)하는 동안은 밀림으로 세지 않는다 */
+  if (!reversing && B.v < -0.12) {
     B.rollbackDist += -B.v * dt;
     if (B.rollbackDist > 0.45 && !B.rollingBack) { B.rollingBack = true; B.rollbacks++; B.events.push({ type: 'rollback' }); }
-  } else if (B.v >= 0) { B.rollbackDist = 0; B.rollingBack = false; }
+  } else if (B.v >= 0 || reversing) { B.rollbackDist = 0; B.rollingBack = false; }
 }
 
 /* ---------- 5) 점수·별점 ---------- */
@@ -2212,6 +2257,7 @@ function simulateAll(opts) {
 let renderer, scene, camera, world = null;
 let busGroup, busBody, frontL, frontR, wheelSpins = [], busShadow, busSpot, headGlowL, headGlowR, tailGlowL, tailGlowR, tailGlowMat;
 let busBeamL, busBeamR, busBeamMat, busPool, busPoolMat, busBrakePool, busBrakePoolMat;
+let revLamps = [], revGlowL, revGlowR, revGlowMat, busRevPool, busRevPoolMat;
 let skyRig, skyMesh, skyMat, starPts, starMat, sunSprite, sunSpriteMat, moonGroup, moonSprite, moonMat, hemiLight, sunLight;
 let backdropGroup, backdropMats = [], cloudGroup, cloudMat;
 let roadMat, roadTexDay, roadTexNight, zoneTex, glowTex, moteTex, markerTexA, markerTexB, markerFinA, markerFinB, checkTex = null;
@@ -2451,6 +2497,7 @@ function buildShared() {
   MATS.headOn = new THREE.MeshBasicMaterial({ color: '#FFF2BE' });
   MATS.tailOn = new THREE.MeshBasicMaterial({ color: '#E0372B' });
   MATS.tailDim = new THREE.MeshBasicMaterial({ color: '#8C2A24' });
+  MATS.revLamp = new THREE.MeshBasicMaterial({ color: '#D6D9D1' }); // 후진등(흰색) — 후진 중에만 점등
 
   // 텍스처
   roadTexDay = canvasTex(256, 512, drawRoadTex(false));
@@ -2912,6 +2959,10 @@ function buildBus() {
   addPart(busGroup, GEO.box, MATS.busGreenDark, 2.14, 0.26, 0.24, 0, 0.72, 2.96);
   addPart(busGroup, GEO.box, MATS.tailOn, 0.24, 0.32, 0.06, -0.82, 1.08, 2.93);
   addPart(busGroup, GEO.box, MATS.tailOn, 0.24, 0.32, 0.06, 0.82, 1.08, 2.93);
+  // 후진등(좌·우 흰색) — 후진 기어가 들어오면 점등
+  revLamps = [];
+  revLamps.push(addPart(busGroup, GEO.box, MATS.revLamp, 0.18, 0.2, 0.06, -0.5, 1.08, 2.935));
+  revLamps.push(addPart(busGroup, GEO.box, MATS.revLamp, 0.18, 0.2, 0.06, 0.5, 1.08, 2.935));
   addPart(busGroup, GEO.box, MATS.bumper, 0.06, 0.34, 0.06, -1.24, 2.12, -2.74);
   addPart(busGroup, GEO.box, MATS.bumper, 0.06, 0.34, 0.06, 1.24, 2.12, -2.74);
   addPart(busGroup, GEO.box, MATS.bumper, 0.1, 0.26, 0.18, -1.3, 2.1, -2.76);
@@ -2963,6 +3014,14 @@ function buildBus() {
   busBrakePoolMat = new THREE.MeshBasicMaterial({ map: glowTex, color: 0xFF4A34, transparent: true, opacity: 0.0, depthWrite: false, blending: THREE.AdditiveBlending });
   busBrakePool = addPart(busGroup, GEO.plane, busBrakePoolMat, 2.8, 2.6, 1, 0, 0.1, 3.7, -Math.PI / 2, 0, 0);
   busBrakePool.visible = false; busBrakePool.renderOrder = 2;
+  // 후진등 글로우(밤·터널에서 은은한 흰빛) + 뒤쪽 바닥 빛 웅덩이
+  revGlowMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xFFFFFF, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  revGlowL = new THREE.Sprite(revGlowMat); revGlowL.scale.set(1.05, 1.05, 1); revGlowL.position.set(-0.5, 1.08, 3.05);
+  revGlowR = new THREE.Sprite(revGlowMat); revGlowR.scale.set(1.05, 1.05, 1); revGlowR.position.set(0.5, 1.08, 3.05);
+  revGlowL.visible = revGlowR.visible = false; busGroup.add(revGlowL, revGlowR);
+  busRevPoolMat = new THREE.MeshBasicMaterial({ map: glowTex, color: 0xEAF4FF, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  busRevPool = addPart(busGroup, GEO.plane, busRevPoolMat, 2.6, 3.0, 1, 0, 0.1, 3.8, -Math.PI / 2, 0, 0);
+  busRevPool.visible = false; busRevPool.renderOrder = 2;
   scene.add(busGroup);
 }
 
@@ -4350,6 +4409,15 @@ function updateWorld(dt, st, t) {
       busBrakePool.visible = braking && (hi || tk > 0.05);
       if (busBrakePool.visible) busBrakePoolMat.opacity = 0.34 * hf;
     }
+    // 후진등: 후진 중이면 좌·우 흰색 램프 점등 + 밤·터널에서는 은은한 글로우
+    const revOn = !!B.reverse && S.phase === 'play';
+    MATS.revLamp.color.set(revOn ? '#FFFFFF' : '#D6D9D1');
+    if (revGlowMat) {
+      revGlowMat.opacity = revOn ? (0.5 + 0.45 * Math.min(1, hf)) : 0;
+      revGlowL.visible = revGlowR.visible = revOn;
+      busRevPool.visible = revOn;
+      if (revOn) busRevPoolMat.opacity = 0.14 + 0.3 * Math.min(1, hf);
+    }
     updateCamera(dt, st, c, B, rr);
   }
   // 하늘·별·해·달·배경 산이 카메라를 따라간다 (긴 코스에서도 하늘과 먼 산이 항상 보이게)
@@ -4557,9 +4625,9 @@ function initThree() {
 const S = {
   phase: 'loading', stage: 1, camMode: 0, timeScale: 1, B: null,
   count: 0, countShown: 9, botOn: false, manual: null,
-  keys: { left: false, right: false, up: false, down: false },
+  keys: { left: false, right: false, up: false, down: false, rev: false },
   steerKey: 0, wheelAngle: 0, wheelPtr: null, wheelStartX: 0, wheelStartA: 0,
-  accelHeld: false, brakeHeld: false,
+  accelHeld: false, brakeHeld: false, revHeld: false, autoRev: false, autoRevT: 0,
   shake: 0, flash: 0, bannerKey: '', bannerUntil: 0, bannerSfxCd: 0,
   lastResult: null, lastBest: null, lastIsNew: false, lastFirst: false,
   threeReady: false, toastTimer: 0, todOverride: 'auto', braking: false,
@@ -4803,8 +4871,47 @@ function updateMuteButton() {
 }
 function toggleMute() {
   muted = !muted; sset(MUTE_KEY, muted ? '1' : '0');
-  if (muted) { bgmStop(); stopAmbience(); } else { ensureAudio(); if (S.phase === 'play') { startAmbience(); bgmStart(); } }
+  if (muted) { bgmStop(); stopAmbience(); revBeepSilence(); } else { ensureAudio(); if (S.phase === 'play') { startAmbience(); bgmStart(); } }
   updateMuteButton();
+}
+
+/* ---------- 후진 경고음 — 부드러운 "삐~ 삐~" (Web Audio 합성, 음소거 버튼 연동) ---------- */
+const REV_BEEP = { next: 0, count: 0, gain: null };
+const REV_BEEP_GAP = 0.74, REV_BEEP_DUR = 0.19, REV_BEEP_FREQ = 880;
+function revBeepSilence() {
+  if (REV_BEEP.gain && audioCtx) { try { const n = audioCtx.currentTime; REV_BEEP.gain.gain.cancelScheduledValues(n); REV_BEEP.gain.gain.setTargetAtTime(0, n, 0.012); } catch (e) {} }
+  REV_BEEP.next = 0;
+}
+function revBeepOnce(t) {
+  if (!audioCtx || !sfxGain) return;
+  try {
+    if (!REV_BEEP.gain) { REV_BEEP.gain = audioCtx.createGain(); REV_BEEP.gain.gain.value = 0; REV_BEEP.gain.connect(sfxGain); }
+    REV_BEEP.gain.gain.cancelScheduledValues(t);
+    REV_BEEP.gain.gain.setTargetAtTime(1, t, 0.01);
+    const o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = REV_BEEP_FREQ;
+    const o2 = audioCtx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = REV_BEEP_FREQ * 2;
+    const g = audioCtx.createGain(); const g2 = audioCtx.createGain(); g2.gain.value = 0.16;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(REV_BEEP.gain);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+    g.gain.setValueAtTime(0.06, t + REV_BEEP_DUR - 0.07);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + REV_BEEP_DUR);
+    o.start(t); o2.start(t); o.stop(t + REV_BEEP_DUR + 0.02); o2.stop(t + REV_BEEP_DUR + 0.02);
+    REV_BEEP.count++;
+  } catch (e) {}
+}
+function updateRevBeep(on) {
+  if (!on || muted || !audioCtx || audioCtx.state !== 'running' || S.phase !== 'play') { revBeepSilence(); return; }
+  const now = audioCtx.currentTime;
+  if (!REV_BEEP.next || REV_BEEP.next < now - 0.3) REV_BEEP.next = now;
+  if (now >= REV_BEEP.next) { revBeepOnce(now); REV_BEEP.next = now + REV_BEEP_GAP; }
+}
+function updateReverseUi() {
+  const B = S.B;
+  const on = !!(S.phase === 'play' && B && B.reverse);
+  if (el.hbRevBtn) el.hbRevBtn.classList.toggle('is-active', on);
+  if (el.hbRevTag) el.hbRevTag.classList.toggle('is-on', on);
+  updateRevBeep(on);
 }
 
 /* ---------- DOM 캐시 · 기록 ---------- */
@@ -4814,7 +4921,7 @@ function cacheEls() {
     'hbBanner', 'hbBannerTitle', 'hbBannerHint', 'hbToast', 'hbCount', 'hbStageMenu', 'hbStageMenuClose', 'hbTierTabs', 'hbTierName', 'hbTierDesc', 'hbStageList',
     'hbIntro', 'hbPause', 'hbResumeBtn', 'hbResult', 'hbResEyebrow', 'hbResIcon', 'hbResultTitle', 'hbResultSub', 'hbStars', 'hbResScratch', 'hbResAcc', 'hbResPass', 'hbResScore',
     'hbResBestLine', 'hbNextBtn', 'hbReplayBtn', 'hbShareBtn', 'hbCloseResultBtn', 'hbLoadError', 'hbLoadErrRetry', 'hbLoading', 'hbStartBtn', 'hbIntroPick',
-    'hbWheel', 'hbWheelRotor', 'hbBrakeBtn', 'hbAccelBtn', 'hbTodBtn', 'hbTodIco', 'hbTodLab', 'hbIntroTod'].forEach((id) => { el[id] = $id(id); });
+    'hbWheel', 'hbWheelRotor', 'hbBrakeBtn', 'hbAccelBtn', 'hbTodBtn', 'hbTodIco', 'hbTodLab', 'hbIntroTod', 'hbRevBtn', 'hbRevWrap', 'hbRevTag'].forEach((id) => { el[id] = $id(id); });
 }
 function loadBest() { try { const o = JSON.parse(sget(BEST_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
 function saveBest(o) { sset(BEST_KEY, JSON.stringify(o)); }
@@ -4993,10 +5100,12 @@ function closeMenu() { if (menuOpen) { openMenu(false); playSfx('ui-back', { vol
 
 /* ---------- 스테이지 로드 · 카운트다운 ---------- */
 function resetInputState() {
-  S.keys.left = S.keys.right = S.keys.up = S.keys.down = false;
-  S.steerKey = 0; S.wheelAngle = 0; S.wheelPtr = null; S.accelHeld = false; S.brakeHeld = false;
+  S.keys.left = S.keys.right = S.keys.up = S.keys.down = S.keys.rev = false;
+  S.steerKey = 0; S.wheelAngle = 0; S.wheelPtr = null; S.accelHeld = false; S.brakeHeld = false; S.revHeld = false; S.autoRev = false; S.autoRevT = 0;
   if (el.hbBrakeBtn) el.hbBrakeBtn.classList.remove('is-down');
   if (el.hbAccelBtn) el.hbAccelBtn.classList.remove('is-down');
+  if (el.hbRevBtn) el.hbRevBtn.classList.remove('is-down', 'is-active');
+  if (el.hbRevTag) el.hbRevTag.classList.remove('is-on');
 }
 function loadStage(n, keepIntro) {
   S.stage = clamp(Math.round(n), 1, 50);
@@ -5072,9 +5181,12 @@ function startPlay() {
 function pauseGame() {
   if (S.phase !== 'play') return;
   S.phase = 'pause'; if (el.hbPause) el.hbPause.hidden = false; playSfx('pause', { vol: 0.7 });
-  S.keys.left = S.keys.right = S.keys.up = S.keys.down = false; S.accelHeld = false; S.brakeHeld = false; S.wheelPtr = null;
+  S.keys.left = S.keys.right = S.keys.up = S.keys.down = S.keys.rev = false; S.accelHeld = false; S.brakeHeld = false; S.revHeld = false; S.autoRev = false; S.autoRevT = 0; S.wheelPtr = null;
   if (el.hbBrakeBtn) el.hbBrakeBtn.classList.remove('is-down');
   if (el.hbAccelBtn) el.hbAccelBtn.classList.remove('is-down');
+  if (el.hbRevBtn) el.hbRevBtn.classList.remove('is-down', 'is-active');
+  if (el.hbRevTag) el.hbRevTag.classList.remove('is-on');
+  updateRevBeep(false);
   bgmStop(); stopAmbience();
 }
 function resumeGame() {
@@ -5185,6 +5297,25 @@ function processEvents(st, B) {
 
 /* ---------- 플레이 루프 ---------- */
 function steerValue() { return S.wheelPtr !== null ? clamp(S.wheelAngle / 150, -1, 1) : clamp(S.steerKey, -1, 1); }
+/* 브레이크를 멈춘 뒤 계속 누르면 후진으로 이어가도 되는지 — 정류장 승하차 구간에서는 브레이크가 버스를 붙잡는다 */
+function canAutoReverse(st, B) {
+  for (let i = 0; i < st.stops.length; i++) if (Math.abs(B.s - st.stops[i].s) <= STOP_ZONE + 1.0) return false;
+  return true;
+}
+function playerInput(st, B, h) {
+  const thrOn = !!(S.keys.up || S.accelHeld);
+  const brkOn = !!(S.keys.down || S.brakeHeld);
+  let rev = (S.keys.rev || S.revHeld) ? 1 : 0;
+  let brk = brkOn ? 1 : 0;
+  if (thrOn || !brkOn) { S.autoRev = false; S.autoRevT = 0; }
+  else if (!S.autoRev) {
+    if (Math.abs(B.v) <= REV_ENGAGE_V) S.autoRevT += h; else S.autoRevT = 0;
+    if (S.autoRevT >= REV_HOLD_TIME && canAutoReverse(st, B)) S.autoRev = true;
+  }
+  if (thrOn) rev = 0;
+  if (S.autoRev && !thrOn) { rev = 1; brk = 0; }
+  return { steer: steerValue(), throttle: thrOn ? 1 : 0, brake: brk, reverse: rev };
+}
 function updatePlay(dtIn) {
   if (!S.B) return;
   const st = actStage(), B = S.B;
@@ -5194,7 +5325,7 @@ function updatePlay(dtIn) {
     let inp;
     if (S.botOn) inp = botInput(st, B);
     else if (S.manual) inp = S.manual;
-    else inp = { steer: steerValue(), throttle: (S.keys.up || S.accelHeld) ? 1 : 0, brake: (S.keys.down || S.brakeHeld) ? 1 : 0 };
+    else inp = playerInput(st, B, h);
     B.events.length = 0;
     stepBus(st, B, inp, h);
     processEvents(st, B);
@@ -5232,6 +5363,7 @@ function frame(ts) {
     S.braking = !!(S.keys.down || S.brakeHeld);
     updatePlay(dt * S.timeScale);
   } else S.braking = false;
+  updateReverseUi();
   S.shake *= Math.exp(-dt * 9);
   if (S.threeReady) updateWorld(dt, actStage(), clockT);
   if (el.hbSpeed) el.hbSpeed.classList.toggle('is-on', (S.boostFx || 0) > 0.12);
@@ -5284,7 +5416,10 @@ function bindInput() {
     else if (k === 'ArrowUp' || k === 'w' || k === 'W') { S.keys.up = true; if (S.phase === 'play' || S.phase === 'count') e.preventDefault(); }
     else if (k === 'ArrowDown' || k === 's' || k === 'S' || k === ' ') { S.keys.down = true; if (S.phase === 'play' || S.phase === 'count') e.preventDefault(); }
     else if (k === 'c' || k === 'C' || k === 'v' || k === 'V') { if (!e.repeat) { ensureAudio(); setCam(S.camMode ? 0 : 1); playSfx('ui-move', { vol: 0.6 }); } }
-    else if (k === 'r' || k === 'R') { if (S.phase === 'play' || S.phase === 'pause' || S.phase === 'result') { ensureAudio(); playSfx('ui-select', { vol: 0.8 }); loadStage(S.stage); beginCountdown(); } }
+    else if (k === 'r' || k === 'R') {
+      if (S.phase === 'play' || S.phase === 'count') { S.keys.rev = true; e.preventDefault(); }
+      else if (S.phase === 'pause' || S.phase === 'result') { ensureAudio(); playSfx('ui-select', { vol: 0.8 }); loadStage(S.stage); beginCountdown(); }
+    }
     else if (k === 'p' || k === 'P' || k === 'Escape') { if (S.phase === 'play') pauseGame(); else if (S.phase === 'pause') resumeGame(); else if (menuOpen) closeMenu(); }
     else if (k === 'Enter') {
       if (S.phase === 'intro') { ensureAudio(); playSfx('ui-select', { vol: 0.8 }); loadStage(S.stage); beginCountdown(); }
@@ -5297,6 +5432,7 @@ function bindInput() {
     else if (k === 'ArrowRight' || k === 'd' || k === 'D') S.keys.right = false;
     else if (k === 'ArrowUp' || k === 'w' || k === 'W') S.keys.up = false;
     else if (k === 'ArrowDown' || k === 's' || k === 'S' || k === ' ') S.keys.down = false;
+    else if (k === 'r' || k === 'R') S.keys.rev = false;
   });
   window.addEventListener('blur', () => { resetInputState(); });
   document.addEventListener('visibilitychange', () => {
@@ -5342,6 +5478,7 @@ function bindInput() {
   };
   bindHold(el.hbBrakeBtn, 'brakeHeld');
   bindHold(el.hbAccelBtn, 'accelHeld');
+  bindHold(el.hbRevBtn, 'revHeld');
 
   // 버튼
   el.hbStartBtn.addEventListener('click', () => { ensureAudio(); playSfx('ui-select', { vol: 0.8 }); loadStage(S.stage); beginCountdown(); });
@@ -5415,11 +5552,14 @@ function boot() {
         result: S.lastResult, pax: S.lastResult ? S.lastResult.pax : null,
         tunnelK: Math.round((S.tunnelK || 0) * 100) / 100, boostFx: Math.round((S.boostFx || 0) * 100) / 100,
         boostT: Math.round(B.boostT * 100) / 100, boostsUsed: B.boostsUsed, boostPeak: Math.round(B.boostPeak * 100) / 100,
+        reverse: B.reverse ? 1 : 0, reversing: !!(B.reverse && S.phase === 'play'),
+        revInput: (S.keys.rev || S.revHeld || S.autoRev) ? 1 : 0, autoRev: !!S.autoRev, revBeeps: REV_BEEP.count,
+        revBtnOn: !!(el.hbRevBtn && el.hbRevBtn.classList.contains('is-active')), revTagOn: !!(el.hbRevTag && el.hbRevTag.classList.contains('is-on')),
         fov: Math.round(camera.fov * 10) / 10, y: Math.round(roadAt(st, B.s).y * 100) / 100, w: Math.round(roadAt(st, B.s).w * 100) / 100
       };
     },
     get arch() { const st = actStage(); return { id: st.arch, label: archLabel(st.arch), icon: archEmoji(st.arch) }; },
-    get fx() { return { tunnelK: Math.round((S.tunnelK || 0) * 100) / 100, boostFx: Math.round((S.boostFx || 0) * 100) / 100, fov: Math.round(camera.fov * 10) / 10, camY: Math.round(camera.position.y * 100) / 100, hemi: Math.round(hemiLight.intensity * 100) / 100, spot: Math.round(busSpot.intensity * 10) / 10, boostOn: el.hbSpeed ? el.hbSpeed.classList.contains('is-on') : false }; },
+    get fx() { return { tunnelK: Math.round((S.tunnelK || 0) * 100) / 100, boostFx: Math.round((S.boostFx || 0) * 100) / 100, fov: Math.round(camera.fov * 10) / 10, camY: Math.round(camera.position.y * 100) / 100, hemi: Math.round(hemiLight.intensity * 100) / 100, spot: Math.round(busSpot.intensity * 10) / 10, boostOn: el.hbSpeed ? el.hbSpeed.classList.contains('is-on') : false, revLampOn: MATS.revLamp ? MATS.revLamp.color.getHexString() === 'ffffff' : false, revLampHex: MATS.revLamp ? MATS.revLamp.color.getHexString() : null, revGlow: revGlowMat ? Math.round(revGlowMat.opacity * 100) / 100 : 0, revGlowVisible: !!(revGlowL && revGlowL.visible && revGlowR && revGlowR.visible), revPool: !!(busRevPool && busRevPool.visible), revBeeps: REV_BEEP.count }; },
     genStage: genStage, getStage: getStage, roadAt: roadAt, simulate: simulateStage, simulateAll: simulateAll,
     setBot: function (fn) { S.botOn = !!fn; },
     setManual: function (o) { S.manual = o || null; },
