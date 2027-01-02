@@ -14,6 +14,40 @@
    ========================================================================== */
 window.KOONG_CATALOG = [
   {
+    id: 'subway-coffee',
+    cat: 'game',
+    emoji: '☕',
+    title: {
+      ko: '☕ 만원 지하철 커피 안 쏟기 — 출근길 3D 커피 밸런스 게임',
+      en: "☕ Subway Coffee Balance: Don't Spill — a 3D commute coffee-tilting game",
+      ja: '☕ 満員電車コーヒーバランス — 通勤3Dコーヒー傾けゲーム',
+      'zh-CN': '☕ 满员地铁咖啡别洒 — 通勤路 3D 咖啡平衡游戏',
+      'zh-TW': '☕ 滿員地鐵咖啡別灑 — 通勤路 3D 咖啡平衡遊戲',
+      es: '☕ Equilibrio de café en el metro — juego 3D de inclinar el vaso',
+      th: '☕ สมดุลกาแฟบนรถไฟแน่น — เกมเอียงแก้วกาแฟ 3D'
+    },
+    desc: {
+      ko: '아침 햇살이 드는 만원 지하철에서 테이크아웃 커피 한 잔을 도착역까지 지켜내는 무료 3D 밸런스 게임. 급정거·급커브·덜컹·환승 인파가 커피 수면을 흔들면 화면을 드래그해 컵을 그쪽으로 기울여 수면을 잡아요. 한가한 첫차부터 월요일 지옥철까지 5개 구간 50개 스테이지, 남은 커피 %로 매기는 ★1~★3 별점, 웹 오디오 로파이 BGM, 7개 언어 지원.',
+      en: 'A free 3D balance game: keep one takeaway coffee safe through a packed, sunlit subway car. Sudden brakes, sharp curves, rail clatters and transfer crowds rock the coffee surface — drag anywhere to tilt the cup the right way and settle it back. 50 stages across five tiers from a quiet first train to the Monday hell train, a one-to-three-star rating based on coffee left, a lo-fi Web Audio soundtrack and 7 languages.',
+      ja: '朝の日差しが差す満員電車で、テイクアウトのコーヒーを終点まで守りきる無料3Dバランスゲーム。急停車・急カーブ・ガタンという揺れ・乗換客の押し合いがコーヒーの水面を揺らすので、画面をドラッグしてカップを傾け水面を整えます。静かな始発から月曜の地獄電車まで5段階50ステージ、残りのコーヒー％で決まる星1〜3、Web AudioのローファイBGM、7言語対応。',
+      'zh-CN': '在晨光洒进的车厢里普连胜客地铁上，守护好一杯外带咖啡直到终点站的免费 3D 平衡游戏。急刹车、急弯、轨道哐当声和换乘人潮会让咖啡液面晃动——拖动屏幕把杯子朝那个方向倾斜，让液面恢复水平。从清闲的首班车到周一地狱列车，5 个区间 50 个关卡，按剩余咖啡 % 评 ★1~★3，Web Audio 低保真 BGM，7 种语言。',
+      'zh-TW': '在晨光灑進的車廂裡擠滿乘客的地鐵上，守護好一杯外帶咖啡直到終點站的免費 3D 平衡遊戲。急煞車、急彎、鐵軌哐噹聲和轉乘人潮會讓咖啡液面晃動——拖曳螢幕把杯子朝那個方向傾斜，讓液面恢復水平。從清閒的頭班車到週一地獄列車，5 個區間 50 個關卡，按剩餘咖啡 % 評 ★1~★3，Web Audio 低保真 BGM，7 種語言。',
+      es: 'Juego 3D gratis de equilibrio: protege un café para llevar en un metro abarrotado al amanecer. Frenazos, curvas cerradas, traqueteos y multitudes del transbordo agitan la superficie del café; arrastra la pantalla para inclinar el vaso hacia el lado correcto. 50 fases en cinco tramos, de la calma del primer tren al infierno del lunes, valoración de 1 a 3 estrellas según el café restante, música lo-fi con Web Audio y 7 idiomas.',
+      th: 'เกมสมดุล 3D ฟรี รักษากาแฟหนึ่งแก้วบนรถไฟแน่นขนัดยามเช้าให้รอดถึงปลายทาง เบรกกระทันหัน โค้งหักศอก กระเทือนราง และฝูงคนต่อรถจะเขย่าผิวกาแฟ แตะแล้วลากหน้าจอเพื่อเอียงแก้วไปทางนั้น 50 ด่านใน 5 ช่วง ตั้งแต่รถเที่ยวแรกสุดสบาย ๆ ถึงรถไฟนรกวันจันทร์ คะแนนดาว 1–3 ตามกาแฟที่เหลือ เพลง BGM โลไฟล์จาก Web Audio และ 7 ภาษา'
+    },
+    href: 'games/subway-coffee.html',
+    tag: { ko: '무료 3D 커피 밸런스', en: 'Free 3D Coffee Balance', ja: '無料3Dコーヒーバランス', 'zh-CN': '免费 3D 咖啡平衡', 'zh-TW': '免費 3D 咖啡平衡', es: 'Equilibrio de café 3D gratis', th: 'เกมสมดุลกาแฟ 3D ฟรี' },
+    meta: [
+      { ko: '화면 드래그로 컵 기울이기', en: 'Drag to tilt the cup' },
+      { ko: '급정거·급커브·환승 인파', en: 'Brakes, curves & crowds' },
+      { ko: '5개 구간 50스테이지', en: '50 stages in 5 tiers' },
+      { ko: '남은 커피 % 별점', en: 'Star rating by coffee left' }
+    ],
+    date: '2027-01-02',
+    new: true,
+    featured: true
+  },
+  {
     id: 'double-parking',
     cat: 'game',
     emoji: '🚗',
@@ -45,7 +79,7 @@ window.KOONG_CATALOG = [
     ],
     date: '2026-12-30',
     new: true,
-    featured: true
+    featured: false
   },
   {
     id: 'sofa-elevator',
