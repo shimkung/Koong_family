@@ -167,6 +167,35 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
 .sc-route__dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#BF5520;border:2px solid #FFF8EE;box-shadow:0 2px 5px rgba(120,60,20,.45);transition:left .1s linear}
 .sc-route__dot.is-arr{background:#3F8F5B;box-shadow:0 0 0 4px rgba(63,143,91,.22)}
 
+/* ---------- v3 구간 배지 · 기울기 게이지 · 무드 오버레이 ---------- */
+.sc-mood{z-index:2;mix-blend-mode:soft-light;opacity:0}
+.sc-mood[data-zone="sunset"]{background:radial-gradient(120% 100% at 50% 28%,rgba(255,150,60,.60) 0%,rgba(255,120,40,.26) 55%,rgba(255,90,30,.08) 100%)}
+.sc-mood[data-zone="night"]{background:radial-gradient(120% 100% at 50% 28%,rgba(70,100,235,.58) 0%,rgba(35,55,170,.28) 60%,rgba(10,20,90,.12) 100%)}
+.sc-mood[data-zone="city"]{background:radial-gradient(120% 100% at 50% 28%,rgba(160,215,255,.34) 0%,rgba(120,190,255,.10) 60%,rgba(0,0,0,0) 100%)}
+.sc-mood[data-zone="tunnel"]{background:radial-gradient(120% 100% at 50% 40%,rgba(255,170,80,.16) 0%,rgba(20,10,0,.36) 100%)}
+.sc-zone{position:absolute;left:10px;bottom:12px;z-index:6;pointer-events:none;
+  background:rgba(32,24,16,.62);color:#FFF6E4;border:1px solid rgba(255,226,180,.30);border-radius:999px;
+  padding:4px 11px;font-size:.70rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 18px -12px rgba(30,18,6,.7);
+  opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
+.sc-zone.is-on{opacity:1;transform:none}
+.sc-zone.is-swap{animation:scZone .95s ease}
+@keyframes scZone{0%{transform:translateY(5px) scale(.94);background:rgba(191,85,32,.86)}22%{transform:none;background:rgba(191,85,32,.86)}100%{background:rgba(32,24,16,.62)}}
+.sc-stage.is-intro .sc-zone{opacity:0 !important}
+.sc-tilt{position:absolute;right:9px;top:50%;transform:translateY(-50%);z-index:6;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:rgba(32,24,16,.46);border:1px solid rgba(255,232,196,.24);border-radius:14px;padding:5px 4px 3px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .25s ease,box-shadow .2s ease,border-color .2s ease}
+.sc-stage.is-intro .sc-tilt{opacity:0}
+.sc-tilt__dial{position:relative;display:block;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,240,214,.55);background:radial-gradient(circle at 50% 50%,rgba(255,246,230,.14) 0 40%,rgba(0,0,0,0) 70%)}
+.sc-tilt__dial::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:1.5px;margin-top:-.75px;background:rgba(255,240,214,.5);border-radius:2px}
+.sc-tilt__dial::after{content:"";position:absolute;left:50%;top:3px;width:7px;height:4px;margin-left:-3.5px;border-radius:2px;background:#FFD9A0;box-shadow:0 0 6px rgba(255,210,140,.8)}
+.sc-tilt__needle{position:absolute;left:50%;top:50%;width:2px;height:13px;margin:-13px 0 0 -1px;transform-origin:50% 100%;background:linear-gradient(180deg,#FFB45C,#FFF1D0);border-radius:2px}
+.sc-tilt__val{font-family:var(--font-latin);font-variant-numeric:tabular-nums;font-size:.62rem;font-weight:900;color:#FFEFD6;line-height:1.05;min-width:38px;text-align:center;white-space:nowrap}
+.sc-tilt.is-hard{border-color:#FFB65C;box-shadow:0 0 14px rgba(255,170,70,.55)}
+.sc-tilt.is-left .sc-tilt__val::before{content:"◀ "}
+.sc-tilt.is-right .sc-tilt__val::before{content:"▶ "}
+
 /* ---------- 경고 배너 ---------- */
 .sc-banner{position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:4;pointer-events:none;
   width:max-content;max-width:min(560px,calc(100% - 24px));text-align:center;
@@ -336,6 +365,11 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
   .sc-banner__hint{font-size:.74rem}
   .sc-banner__ico{width:30px;height:30px}
   .sc-combo{top:58px;right:8px}
+  .sc-zone{left:8px;bottom:10px;font-size:.64rem;padding:3px 9px}
+  .sc-tilt{right:6px;padding:4px 3px 2px;border-radius:12px}
+  .sc-tilt__dial{width:26px;height:26px}
+  .sc-tilt__needle{height:11px;margin:-11px 0 0 -1px}
+  .sc-tilt__val{font-size:.56rem;min-width:34px}
   .sc-intro{padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
   .sc-intro__hint{font-size:.78rem;padding:7px 12px}
   .sc-card{padding:17px 15px 14px;border-radius:20px;width:min(344px,100%)}
@@ -401,6 +435,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       <div class="sc-fx sc-speed" id="scSpeed" aria-hidden="true"></div>
       <div class="sc-fx sc-hit" id="scHit" aria-hidden="true"></div>
       <div class="sc-fx sc-flash" id="scFlash" aria-hidden="true"></div>
+      <div class="sc-fx sc-mood" id="scMood" data-zone="station" aria-hidden="true"></div>
       <div class="sc-near" id="scNear" aria-hidden="true"><b id="scNearText">NEAR MISS!</b></div>
 
       <div class="sc-hud" id="scHud">
@@ -428,6 +463,13 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <span id="scFrom">시청</span>
         <i class="sc-route__track"><i class="sc-route__dot" id="scRouteDot"></i></i>
         <span id="scTo">서울역</span>
+      </div>
+
+      <div class="sc-zone" id="scZone" aria-hidden="true"><span id="scZoneText">🚇 지하 터널</span></div>
+
+      <div class="sc-tilt" id="scTilt" aria-hidden="true" data-sc-title="tiltLabel">
+        <i class="sc-tilt__dial"><i class="sc-tilt__needle" id="scTiltNeedle"></i></i>
+        <b class="sc-tilt__val" id="scTiltVal">0.0°</b>
       </div>
 
       <div class="sc-banner is-hide" id="scBanner" role="status" aria-live="assertive">
@@ -562,11 +604,19 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>급정거 + 왼쪽/오른쪽 커브!</strong> — 급정거와 급커브가 동시에 겹치는 콤보입니다. <strong>컵을 아래와 왼쪽(또는 오른쪽)으로 동시에</strong> 기울여야 하므로, 화면을 왼쪽 아래나 오른쪽 아래 대각선으로 드래그하면 됩니다.</li>
       </ul>
       <p>이벤트가 지나가면 객차가 잠시 잔잔해지는 <strong>회복 구간</strong>이 옵니다. 이때 손을 떼고 컵을 가운데로 돌려놓으세요. 출렁이던 커피는 금세 잔잔해지고, 다음 경고 배너를 받을 준비가 됩니다.</p>
+      <h2>v3 업그레이드 — 기울기·승객·노을 한강</h2>
+      <p>v3에서는 열차가 눈에 보이게 기울고, 객차가 진짜 사람들로 살아 움직이며, 창밖 풍경이 계속 바뀝니다.</p>
+      <ul>
+        <li><strong>보이는 열차 기울기</strong> — 커브·급정거·선로 이음새마다 객차 차체가 좌우로 최대 6도가량 기울고(롤) 앞뒤로 살짝 숙여집니다(피치). 카메라는 반대로 기울며, 손잡이 줄은 그보다 더 크게 반대 방향으로 휘어져 손에 든 컵과 대비됩니다. 화면 오른쪽의 작은 <strong>기울기 게이지</strong>에 각도와 ◀ ▶ 화살표가 실시간으로 표시됩니다.</li>
+        <li><strong>앉은 승객 16명 · 지나가는 승객</strong> — 양쪽 롱시트에 스마트폰·졸음·이어폰·책·가방·창밖 구경 등 제각각의 자세로 앉아 있고, 열차가 흔들리면 몸과 머리가 함께 쏠립니다. 주행 중에도 통로를 걸어 지나가는 승객이 계속 등장해 카메라 곁을 어깨 스치듯 지나갑니다.</li>
+        <li><strong>창밖 4구간 시네마틱 전환</strong> — <strong>지하 터널</strong>(형광등·케이블) → <strong>아침 도심</strong>(파란 하늘·아파트·가로수) → <strong>노을 한강대교</strong>(주황·분홍·보라 하늘·트러스 철교·윤슬·유람선) → <strong>야경 한강</strong>(남색 밤하늘·도시 불빛·강물 반사·달빛) 순으로 배경이 바뀌고, 노을빛과 푸른 밤빛이 객차 안 조명까지 물듭니다. 왼쪽 아래 배지가 지금 구간을 알려 줍니다.</li>
+      </ul>
+
       <h2>v2 스펙터클 — 문이 열리고, 사람이 걷고, 돌진한다</h2>
-      <p>이 게임은 v2에서 한층 살아 움직이는 열차로 바뀌었습니다. 승객들은 이제 제자리에 서 있지 않고 <strong>팔과 다리를 흔들며 실제로 걸어 다닙니다.</strong></p>
+      <p>승객들은 제자리에 서 있지 않고 <strong>팔과 다리를 흔들며 실제로 걸어 다닙니다.</strong></p>
       <ul>
         <li><strong>문 열림 · 승하차</strong> — 게임은 출발역에서 문이 열린 채 시작합니다. 카운트다운 동안 새 승객들이 플랫폼에서 걸어 들어와 자리를 잡고, 출발과 동시에 좌우 슬라이딩 도어와 스크린도어가 닫힙니다. 스테이지 중간에는 <strong>환승역 정차</strong>가 한 번 있어요. 열차가 감속해 서면 문이 열리고 기존 승객 셋이 우르르 내려 플랫폼으로 걸어가고, 새 승객 셋이 걸어 타서 빈자리를 채웁니다. 도착역에서도 문이 열리고 승객들이 쏟아져 내립니다. 승객마다 외투·머리 모양이 다르고, 백팩·숄더백·장바구니·우산·스마트폰·커피컵 같은 소품을 들고 다녀요.</li>
-        <li><strong>창밖 풍경 변화</strong> — 출발하면 <strong>어두운 터널</strong>을 달리며 창밖으로 터널 조명이 줄줄이 번쩍 지나갑니다. 잠시 뒤 눈부신 <strong>한강 다리</strong>로 튀어나와 햇살과 강물, 사장교 케이블이 흐르고, 다시 터널을 지나 도착역 플랫폼으로 감속 진입합니다.</li>
+        <li><strong>창밖 풍경 변화</strong> — v3에서는 <strong>지하 터널 · 아침 도심 · 노을 한강대교 · 야경 한강</strong> 네 구간이 스테이지마다 다른 순서로 이어지며, 구간이 바뀔 때마다 창밖이 부드럽게 교차 페이드됩니다.</li>
         <li><strong>급정거 드라마</strong> — 급정거 순간에는 카메라가 앞으로 덜컥 쏠렸다가 스프링처럼 튀어 돌아오고, 입석 승객들이 한꺼번에 앞으로 쏠리며, 속도선·화면 흔들림·LED 전광판 깜빡임이 함께 터집니다.</li>
         <li><strong>아슬아슬 회피(NEAR MISS)와 피버 타임</strong> — 이벤트 하나를 한 방울도 쏟지 않고 넘기면 <strong>“아슬아슬 회피 xN!”</strong> 문구가 터지고, 짧은 슬로모션과 황금 스파크, 화면 플래시가 함께 나옵니다. 회피가 이어지면 화면 아래 <strong>피버 게이지</strong>가 차오르고, 100%가 되면 7초 동안 <strong>피버 타임</strong>이 켜져 커피 3%를 보충해 주고 쏟아도 손실이 절반으로 줄어요. 커피가 넘칠 때는 붉은 비네트와 물보라가 더 크게 터집니다.</li>
       </ul>
@@ -592,7 +642,7 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
       </ol>
 
       <h2>만든 이야기 — 무엇으로 만들었나</h2>
-      <p>이 게임의 핵심은 세 가지입니다. 첫째, 컵 안 커피를 <strong>탄성진자(용수철-감쇠 진동)</strong> 모델로 계산합니다. 열차의 가로·세로 가속도와 컵의 기울기로부터 커피 수면이 받는 힘을 구하고, 수면이 컵 입구 안쪽 한계를 넘으면 넘친 정도에 비례해 커피가 줄어드는 방식입니다. 둘째, 50개 스테이지는 스테이지 번호를 씨앗으로 하는 난수로 <strong>이벤트 타임라인</strong>을 만들기 때문에, 같은 스테이지는 언제 다시 해도 똑같은 순서로 열차가 흔들립니다. 셋째, 장면은 <strong>Three.js</strong> 로우폴리 3D로 만들었습니다. 스테인리스 봉과 손잡이는 진자처럼 흔들리고, 상단 다음 역 LED 전광판은 정차 중에는 역 이름과 문 열림·닫힘을 알려 주며 급정거 때는 깜빡입니다. v2에서는 승객을 어깨·팔꿈치·다리 관절이 있는 리그로 다시 만들어 <strong>걸음걸이 애니메이션</strong>으로 승하차하고, 객차 문은 실제로 열리고 닫히며 문 너머로 스크린도어와 승강장 통로·계단 출구가 이어집니다. 창밖은 터널·한강 다리·역 플랫폼 세 가지 풍경을 절차적으로 그려 장면마다 조명과 함께 바뀝니다.</p>
+      <p>이 게임의 핵심은 세 가지입니다. 첫째, 컵 안 커피를 <strong>탄성진자(용수철-감쇠 진동)</strong> 모델로 계산합니다. 열차의 가로·세로 가속도와 컵의 기울기로부터 커피 수면이 받는 힘을 구하고, 수면이 컵 입구 안쪽 한계를 넘으면 넘친 정도에 비례해 커피가 줄어드는 방식입니다. 둘째, 50개 스테이지는 스테이지 번호를 씨앗으로 하는 난수로 <strong>이벤트 타임라인</strong>을 만들기 때문에, 같은 스테이지는 언제 다시 해도 똑같은 순서로 열차가 흔들립니다. 셋째, 장면은 <strong>Three.js</strong> 로우폴리 3D로 만들었습니다. 스테인리스 봉과 손잡이는 진자처럼 흔들리고, 상단 다음 역 LED 전광판은 정차 중에는 역 이름과 문 열림·닫힘을 알려 주며 급정거 때는 깜빡입니다. v2에서는 승객을 어깨·팔꿈치·다리 관절이 있는 리그로 다시 만들어 <strong>걸음걸이 애니메이션</strong>으로 승하차하고, 객차 문은 실제로 열리고 닫히며 문 너머로 스크린도어와 승강장 통로·계단 출구가 이어집니다. 창밖은 터널·아침 도심·노을 한강대교·야경 한강 네 구간을 절차적으로 그려 장면마다 교차 페이드되고, 구간에 맞춰 객차 안 조명의 색온도까지 바뀝니다. v3에서는 차체가 롤·피치로 기우는 가운데 카메라가 반대로 틸트하고 손잡이 진자가 크게 흔들립니다.</p>
       <p>소리는 두 갈래입니다. 로파이 하우스풍 배경음악은 외부 음원 없이 브라우저의 <strong>Web Audio</strong>로 그 자리에서 합성하고, 버튼·카운트다운·경고·성공·실패 같은 UI 효과음과 찻잔 붓기·컵 내려놓기·앰비언트 루프 같은 포근한 효과음은 <strong>GoldenRatioStudios의 무료 에셋 팩</strong>(Arcade Cabinet UI의 WAV 효과음 24개 중 15개, Moss &amp; Ember – Cozy Game Foley 샘플러 12개)을 경량화해 사용했습니다. 화면의 경고·트로피·기록 아이콘도 같은 팩의 픽셀 아이콘입니다. 라이선스는 아래 접힌 줄에 적어 두었어요.</p>
 
       <h2 id="faq">자주 묻는 질문</h2>
@@ -687,10 +737,16 @@ html,body{overflow-x:hidden;overscroll-behavior-y:contain}
         <li><strong>Brake + curve!</strong> — a combo; drag diagonally down-left or down-right.</li>
       </ul>
       <p>Every event is announced about a second early by a warning banner and a sound. The banner title names the event and the second line tells you exactly which way to tilt. Between events the carriage calms down for a moment — let go and let the cup recentre before the next warning arrives.</p>
+      <h2>What is new in v3 — visible tilt, seated and passing passengers, sunset Han River</h2>
+      <ul>
+        <li><strong>Visible train tilt</strong> — the carriage body rolls up to about 6° and pitches slightly on curves, brakes and rail joints. The camera counter-tilts and the straps swing further the other way, so the tilt reads clearly against the cup in your hand; a small gauge on the right shows the angle with ◀ ▶ arrows.</li>
+        <li><strong>16 seated passengers and passing commuters</strong> — people reading phones, dozing, wearing earphones, reading books, holding bags or watching the window sit on both benches and lean with the train, while more passengers keep walking down the aisle and brushing past the camera.</li>
+        <li><strong>Four cinematic window zones</strong> — underground tunnel, morning city, sunset Han River Bridge and Han River by night take turns and cross-fade, tinting the cabin light in warm orange or deep night blue. A small badge at the bottom-left names the current zone.</li>
+      </ul>
       <h2>What is new in v2 — doors, walking commuters and the Han River</h2>
       <ul>
         <li><strong>Doors open and close</strong> — stages start at the platform with the doors open. New passengers walk in during the countdown; the sliding doors and platform screen doors close as the train departs. Every stage has one mid-ride transfer stop where the train brakes, the doors slide open, three riders walk out to the platform and three new ones walk in. At the last stop the doors open again as everyone pours out.</li>
-        <li><strong>Outside the windows</strong> — a dark tunnel with lights flashing past, then the bright Han River bridge with sunlight, water and cable-stayed towers, then the next tunnel and the platform as the train slows to a stop.</li>
+        <li><strong>Outside the windows</strong> — in v3 the view cycles and cross-fades between the underground tunnel, the morning city, the sunset Han River Bridge with its truss and river glints, and the Han River by night, each in a different order per stage.</li>
         <li><strong>Sudden-brake drama</strong> — the camera lunges forward and springs back, standing riders lunge together, speed lines and a flickering LED sign fire together.</li>
         <li><strong>Near miss and Fever</strong> — clear an event without spilling a drop and a gold “NEAR MISS!” pops with a brief slow-motion, sparks and a flash. Chains of near misses fill the Fever gauge; at 100% Fever Time lasts 7 seconds, tops the cup up by 3% and halves every spill loss.</li>
       </ul>
@@ -919,7 +975,13 @@ const I18N = {
   evArrive: _d(['도착! 문이 열려요', 'Arrived — doors opening!', '到着！ドアが開く', '到站！车门打开', '到站！車門打開', '¡Llegada! Puertas abiertas', 'ถึงแล้ว! ประตูเปิด']),
   hintArrive: _d(['오늘 아침도 무사히 지켜냈어요', 'You kept the cup safe this morning', '今朝も無事に守りきった', '今天早晨也平安守住了', '今天早晨也平安守住了', 'El vaso llegó sano y salvo', 'รักษาแก้วไว้รอดเช้านี้']),
   ledDoorsOpen: _d(['문 열림', 'Doors open', 'ドア開', '车门开启', '車門開啟', 'Puertas abiertas', 'ประตูเปิด']),
-  ledAtStation: _d(['정차 중', 'Now stopping', '停車中', '停靠中', '停靠中', 'Detenido', 'จอดรับส่ง'])
+  ledAtStation: _d(['정차 중', 'Now stopping', '停車中', '停靠中', '停靠中', 'Detenido', 'จอดรับส่ง']),
+  zoneTunnel: _d(['🚇 지하 터널', '🚇 Underground tunnel', '🚇 地下トンネル', '🚇 地下隧道', '🚇 地下隧道', '🚇 Túnel subterráneo', '🚇 อุโมงค์ใต้ดิน']),
+  zoneCity: _d(['🌇 아침 도심', '🌇 Morning city', '🌇 朝の街並み', '🌇 清晨市区', '🌇 清晨市區', '🌇 Ciudad por la mañana', '🌇 เมืองยามเช้า']),
+  zoneSunset: _d(['🌅 노을 한강대교', '🌅 Sunset Han River Bridge', '🌅 夕焼けの漢江大橋', '🌅 晚霞汉江大桥', '🌅 晚霞漢江大橋', '🌅 Puente del Han al atardecer', '🌅 สะพานข้ามแม่น้ำฮันยามเย็น']),
+  zoneNight: _d(['🌃 야경 한강', '🌃 Han River by night', '🌃 夜景の漢江', '🌃 夜景汉江', '🌃 夜景漢江', '🌃 Río Han de noche', '🌃 แม่น้ำฮันยามค่ำคืน']),
+  zonePlatform: _d(['🚉 승강장', '🚉 Platform', '🚉 ホーム', '🚉 站台', '🚉 月台', '🚉 Andén', '🚉 ชานชาลา']),
+  tiltLabel: _d(['열차 기울기', 'Train tilt', '車体の傾き', '车身倾斜', '車身傾斜', 'Inclinación', 'ความเอียงรถไฟ'])
 };
 function t(key, vars) {
   const e = I18N[key];
@@ -1247,7 +1309,9 @@ const S = {
   // v2
   sceneMode: '', door: 0, doorTargetPrev: 1, lunge: 0, lungeV: 0,
   fever: 0, feverT: 0, slowT: 0, flashV: 0, hitV: 0, speedFx: 0,
-  ledFlicker: 0, flickerLabel: '', tunnelFlick: 0, bgR: 0.957, bgG: 0.898, bgB: 0.800
+  ledFlicker: 0, flickerLabel: '', tunnelFlick: 0, bgR: 0.957, bgG: 0.898, bgB: 0.800,
+  // v3: 차체 롤·피치·카메라 틸트·바운스·무드·통로 승객
+  roll: 0, pitch: 0, camTilt: 0, moodV: 0, walkT: 1.6, zone: '', brushV: 0
 };
 let muted = sget(MUTE_KEY) === '1';
 
@@ -1421,7 +1485,24 @@ const LOOK = new THREE.Vector3(0, 1.16, -3.4);
 const camBase = new THREE.Vector3(0.04, 1.50, 2.45);
 let renderer, scene, camera, car, cupRig, surfGroup, surfMesh, ledCanvas, ledCtx, ledTex;
 let sunLight, fillLight, hemiLight, ambLight, stripMat;
-let outPlaneR, outPlaneL, outMatR, outMatL, tunTexR, tunTexL, rivTexR, rivTexL;
+let outPlaneR, outPlaneL, outMatR, outMatL, outPlaneR2, outPlaneL2, outMatR2, outMatL2;
+let zoneFade = { to: '', k: 1, done: true };
+const zoneTex = {};
+const ZONE_DEF = [
+  { key: 'tunnel', draw: drawTunnel, repeat: [3, 1], rate: 1.55, boost: 0.12, idle: 0.22 },
+  { key: 'city', draw: drawCityDay, repeat: [2, 1], rate: 0.52, boost: 0.06, idle: 0.07 },
+  { key: 'sunset', draw: drawSunsetBridge, repeat: [2, 1], rate: 0.44, boost: 0.05, idle: 0.06 },
+  { key: 'night', draw: drawNightRiver, repeat: [2, 1], rate: 0.30, boost: 0.04, idle: 0.05 }
+];
+const ZONE_CYCLE = ['tunnel', 'city', 'sunset', 'night'];
+const ZONE_LOOK = {
+  tunnel: { sun: 0.16, sunC: '#FFB870', fill: 0.06, fillC: '#FFB070', hemi: 0.30, hemiS: '#7A5434', hemiG: '#2A1B12', amb: 0.07, ambC: '#FFB070', stripC: '#FFF6DA', stripMul: 1.0, bg: [0.070, 0.054, 0.045] },
+  city: { sun: 2.35, sunC: '#FFF3D8', fill: 0.62, fillC: '#DCEEFF', hemi: 1.05, hemiS: '#EAF4FF', hemiG: '#B9A88F', amb: 0.24, ambC: '#EDF3FF', stripC: '#FFF7E4', stripMul: 1.0, bg: [0.86, 0.92, 0.97] },
+  sunset: { sun: 2.15, sunC: '#FF9A52', fill: 0.58, fillC: '#FFB07A', hemi: 0.98, hemiS: '#FFB27A', hemiG: '#B4643C', amb: 0.26, ambC: '#FFC08A', stripC: '#FFE2B8', stripMul: 1.02, bg: [0.93, 0.62, 0.45] },
+  night: { sun: 0.5, sunC: '#8AA4FF', fill: 0.2, fillC: '#7A90E0', hemi: 0.40, hemiS: '#2E3F7A', hemiG: '#141A2E', amb: 0.12, ambC: '#3C4F9A', stripC: '#FFD489', stripMul: 1.35, bg: [0.05, 0.07, 0.16] },
+  station: { sun: 1.15, sunC: '#FFF1DC', fill: 0.30, fillC: '#FFF1DC', hemi: 0.74, hemiS: '#FFF7E8', hemiG: '#C6A882', amb: 0.16, ambC: '#FFF2DE', stripC: '#FFF6DA', stripMul: 1.0, bg: [0.855, 0.815, 0.755] }
+};
+const _colA = new THREE.Color();
 let dropGroup, drops = [], sparkGroup, sparks = [], handles = [], cupBase = { x: 0.2, y: -0.16, z: -0.56 };
 let doorLeaves = [], psdLeaves = [], platforms = {}, seatedPax = [];
 let platWallTex = null, platSignTex = null;
@@ -1513,49 +1594,124 @@ function drawFloorTex(g, w, h) {
   g.fillStyle = 'rgba(150,120,85,.22)'; for (let y = 0; y < h; y += 64) g.fillRect(0, y, w, 2);
   g.fillStyle = 'rgba(190,120,70,.30)'; g.fillRect(w * 0.08, 0, 6, h); g.fillRect(w * 0.92 - 6, 0, 6, h);
 }
-/* 창밖 ① 어두운 터널 — 조명이 줄줄이 번쩍 */
+/* ===== v3 창밖 풍경 4종 — 지하 터널 · 아침 도심 · 노을 한강대교 · 야경 한강 ===== */
+/* ① 지하 터널 — 콘크리트 아치 · 노랑/흰 형광등 줄무늬 · 케이블 */
 function drawTunnel(g, w, h) {
-  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#17110C'); bg.addColorStop(0.5, '#241A12'); bg.addColorStop(1, '#0C0907'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
-  // 콘크리트 구조물 이음매
-  g.fillStyle = 'rgba(70,52,36,.5)'; for (let x = 32; x < w; x += 96) g.fillRect(x, 0, 8, h);
-  g.fillStyle = 'rgba(80,60,40,.35)'; g.fillRect(0, h * 0.62, w, 4); g.fillRect(0, h * 0.2, w, 3);
-  // 케이블
-  g.strokeStyle = 'rgba(96,78,60,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h * 0.3); g.bezierCurveTo(w * 0.25, h * 0.4, w * 0.5, h * 0.2, w, h * 0.32); g.stroke();
-  // 줄지어 지나가는 터널 조명
-  for (let i = 0; i < 4; i++) {
-    const x = 48 + i * 128;
-    const gl = g.createRadialGradient(x, h * 0.34, 2, x, h * 0.34, 70); gl.addColorStop(0, 'rgba(255,214,140,.95)'); gl.addColorStop(0.25, 'rgba(255,170,80,.55)'); gl.addColorStop(1, 'rgba(255,150,60,0)');
-    g.fillStyle = gl; g.fillRect(x - 70, 0, 140, h);
-    g.fillStyle = '#FFF1CC'; rr(g, x - 20, h * 0.3, 40, h * 0.09, 8); g.fill();
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#120D09'); bg.addColorStop(0.5, '#221810'); bg.addColorStop(1, '#090605'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(74,56,40,.55)'; for (let x = 0; x < w; x += w / 8) g.fillRect(x, 0, 7, h);
+  g.fillStyle = 'rgba(90,68,46,.32)'; g.fillRect(0, h * 0.2, w, 4); g.fillRect(0, h * 0.62, w, 5);
+  for (const ox of [-w, 0, w]) {
+    g.strokeStyle = 'rgba(110,88,64,.55)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(ox, h * 0.28); g.bezierCurveTo(ox + w * 0.25, h * 0.42, ox + w * 0.5, h * 0.18, ox + w, h * 0.3); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(ox, h * 0.36); g.bezierCurveTo(ox + w * 0.3, h * 0.24, ox + w * 0.62, h * 0.44, ox + w, h * 0.34); g.stroke();
   }
-  // 신호등(빨간 점)
-  for (let i = 0; i < 2; i++) { g.fillStyle = '#FF5A3C'; g.beginPath(); g.arc(160 + i * 256, h * 0.78, 5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,90,60,.3)'; g.beginPath(); g.arc(160 + i * 256, h * 0.78, 16, 0, 7); g.fill(); }
-  // 레일
-  g.fillStyle = 'rgba(120,100,80,.35)'; g.fillRect(0, h * 0.9, w, 3); g.fillRect(0, h * 0.96, w, 3);
+  for (let i = 0; i < 8; i++) {
+    const x = (i + 0.5) * w / 8, warm = i % 2 === 0;
+    const gl = g.createRadialGradient(x, h * 0.34, 2, x, h * 0.34, 78);
+    gl.addColorStop(0, warm ? 'rgba(255,220,150,.98)' : 'rgba(250,252,255,.98)');
+    gl.addColorStop(0.3, warm ? 'rgba(255,184,92,.5)' : 'rgba(206,232,255,.46)');
+    gl.addColorStop(1, 'rgba(255,150,60,0)');
+    g.fillStyle = gl; g.fillRect(x - 78, 0, 156, h);
+    g.fillStyle = warm ? '#FFF0C4' : '#F8FBFF'; rr(g, x - 26, h * 0.3, 52, h * 0.075, 8); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(x - 20, h * 0.315, 40, 3);
+  }
+  for (let i = 0; i < 4; i++) { const sx = (i + 0.25) * w / 4; g.fillStyle = '#FF5A3C'; g.beginPath(); g.arc(sx, h * 0.8, 5, 0, 7); g.fill(); g.fillStyle = 'rgba(255,90,60,.3)'; g.beginPath(); g.arc(sx, h * 0.8, 17, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(130,108,84,.4)'; g.fillRect(0, h * 0.9, w, 3); g.fillRect(0, h * 0.96, w, 3);
 }
-/* 창밖 ② 눈부신 한강 다리 — 햇살·강물·사장교 케이블 */
-function drawRiver(g, w, h) {
-  const sky = g.createLinearGradient(0, 0, 0, h * 0.6); sky.addColorStop(0, '#8FC8EE'); sky.addColorStop(0.7, '#FFE8C2'); sky.addColorStop(1, '#FFF3D9'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.62);
-  const sun = g.createRadialGradient(w * 0.3, h * 0.3, 4, w * 0.3, h * 0.3, 120); sun.addColorStop(0, 'rgba(255,252,235,1)'); sun.addColorStop(0.2, 'rgba(255,236,180,.85)'); sun.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = sun; g.fillRect(0, 0, w, h * 0.7);
-  // 강 건너 스카이라인
-  const r = mulberry32(23); g.fillStyle = 'rgba(150,170,186,.75)';
-  let x = 0; while (x < w) { const bw = 20 + r() * 34, bh = 14 + r() * 30; g.fillRect(x, h * 0.6 - bh, bw, bh); x += bw + 4 + r() * 10; }
-  // 강물
-  const wt = g.createLinearGradient(0, h * 0.6, 0, h); wt.addColorStop(0, '#8FCBEA'); wt.addColorStop(0.4, '#5BA7D6'); wt.addColorStop(1, '#3F86BC'); g.fillStyle = wt; g.fillRect(0, h * 0.6, w, h * 0.4);
-  for (let i = 0; i < 90; i++) { const sx = r() * w, sy = h * (0.62 + r() * 0.36); g.fillStyle = 'rgba(255,250,235,' + (0.25 + r() * 0.55) + ')'; g.fillRect(sx, sy, 6 + r() * 22, 1.6); }
-  // 햇살 반짝임 (태양 아래)
-  for (let i = 0; i < 26; i++) { const sx = w * 0.3 + (r() - 0.5) * 120, sy = h * (0.62 + r() * 0.34); g.fillStyle = 'rgba(255,246,200,' + (0.4 + r() * 0.5) + ')'; g.fillRect(sx, sy, 4 + r() * 16, 2); }
-  // 사장교 타워 + 케이블
-  for (let k = 0; k < 2; k++) {
-    const tx = w * (0.12 + k * 0.5);
-    g.strokeStyle = 'rgba(225,232,238,.95)'; g.lineWidth = 7; g.beginPath(); g.moveTo(tx, h * 0.62); g.lineTo(tx, 0); g.stroke();
-    g.lineWidth = 1.6; g.strokeStyle = 'rgba(232,238,244,.85)';
-    for (let i = 1; i <= 6; i++) { g.beginPath(); g.moveTo(tx, h * 0.12); g.lineTo(tx - i * 22, h * 0.36); g.stroke(); g.beginPath(); g.moveTo(tx, h * 0.12); g.lineTo(tx + i * 22, h * 0.36); g.stroke(); }
+/* ② 아침/낮 도심 지상 구간 — 파란 하늘 · 아파트/빌딩 스카이라인 · 가로수 */
+function drawCityDay(g, w, h) {
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.64); sky.addColorStop(0, '#4FA6E8'); sky.addColorStop(0.55, '#9AD4F5'); sky.addColorStop(1, '#EAF7FF'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.65);
+  const rc = mulberry32(71);
+  for (let i = 0; i < 7; i++) {
+    const cx = rc() * w, cy = h * (0.1 + rc() * 0.2), cw = 44 + rc() * 66, al = 0.5 + rc() * 0.32;
+    g.fillStyle = 'rgba(255,255,255,' + al + ')';
+    for (const ox of [-w, 0, w]) { g.beginPath(); g.ellipse(cx + ox, cy, cw, cw * 0.24, 0, 0, 7); g.ellipse(cx + ox + cw * 0.42, cy - cw * 0.1, cw * 0.55, cw * 0.22, 0, 0, 7); g.fill(); }
   }
-  // 다리 난간 (아래쪽을 스르륵)
-  g.fillStyle = 'rgba(60,74,88,.85)'; g.fillRect(0, h * 0.86, w, 6); g.fillStyle = 'rgba(60,74,88,.55)';
-  for (let px = 0; px < w; px += 26) g.fillRect(px, h * 0.8, 4, h * 0.2);
-  g.fillStyle = 'rgba(60,74,88,.5)'; g.fillRect(0, h * 0.8, w, 4);
+  const sg = g.createRadialGradient(w * 0.72, h * 0.18, 2, w * 0.72, h * 0.18, 90); sg.addColorStop(0, 'rgba(255,252,232,.95)'); sg.addColorStop(0.3, 'rgba(255,240,190,.5)'); sg.addColorStop(1, 'rgba(255,235,180,0)'); g.fillStyle = sg; g.fillRect(w * 0.72 - 90, 0, 180, h);
+  const r = mulberry32(53); let x = 0; const base = h * 0.63;
+  while (x < w) {
+    const bw = 24 + r() * 38, bh = 18 + r() * 42, tone = 150 + Math.floor(r() * 36);
+    g.fillStyle = 'rgba(' + (tone - 16) + ',' + (tone + 8) + ',' + (tone + 28) + ',.85)'; g.fillRect(x, base - bh, bw, bh);
+    g.fillStyle = 'rgba(255,255,255,.34)'; for (let wy = base - bh + 5; wy < base - 5; wy += 8) for (let wx = x + 4; wx < x + bw - 4; wx += 7) g.fillRect(wx, wy, 3, 4);
+    x += bw + 3 + r() * 8;
+  }
+  for (let i = 0; i < 5; i++) {
+    const bx = i * w / 5 + 10, bw = w / 5 - 46, bh = h * (0.24 + (i % 3) * 0.075), by = h * 0.82 - bh;
+    g.fillStyle = ['#E9DAC6', '#D8C8B4', '#CBD9E2', '#E4CABA', '#DAD3C5'][i % 5]; rr(g, bx, by, bw, bh + h * 0.04, 4); g.fill();
+    g.fillStyle = 'rgba(88,108,130,.55)'; for (let wy = by + 7; wy < h * 0.78; wy += 13) for (let wx = bx + 8; wx < bx + bw - 8; wx += 16) g.fillRect(wx, wy, 9, 8);
+    g.fillStyle = ['#D9534F', '#3F8F9B', '#E0A030'][i % 3]; g.fillRect(bx + 6, h * 0.74, bw * 0.5, 7);
+  }
+  g.fillStyle = '#7D8C95'; g.fillRect(0, h * 0.82, w, h * 0.18);
+  g.fillStyle = 'rgba(240,244,248,.75)'; for (let gx = 0; gx < w; gx += 52) g.fillRect(gx, h * 0.9, 26, 3);
+  for (let i = 0; i < 10; i++) {
+    const tx = (i + 0.5) * w / 10, ty = h * 0.8, tr = 15 + (i % 3) * 4;
+    g.fillStyle = '#5C4632'; g.fillRect(tx - 2, ty - 10, 4, 24);
+    g.fillStyle = ['#4E9A56', '#62AE5E', '#3F8A4C'][i % 3]; g.beginPath(); g.arc(tx, ty - 18, tr, 0, 7); g.arc(tx - tr * 0.6, ty - 9, tr * 0.72, 0, 7); g.arc(tx + tr * 0.62, ty - 9, tr * 0.7, 0, 7); g.fill();
+  }
+  for (let i = 0; i < 4; i++) { const px = (i + 0.32) * w / 4; g.fillStyle = '#4A5560'; g.fillRect(px, h * 0.4, 4, h * 0.44); g.fillRect(px, h * 0.4, 30, 3); g.fillStyle = '#FFF3C4'; g.fillRect(px + 24, h * 0.41, 8, 4); }
+}
+/* ③ 노을 한강대교 — 주황·분홍·보라 하늘 · 트러스 철교 · 노을 윤슬 · 유람선 */
+function drawSunsetBridge(g, w, h) {
+  const sky = g.createLinearGradient(0, 0, 0, h * 0.64); sky.addColorStop(0, '#3B2A6E'); sky.addColorStop(0.3, '#8A3F86'); sky.addColorStop(0.58, '#E0605A'); sky.addColorStop(0.82, '#FF9A4D'); sky.addColorStop(1, '#FFD07A'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.65);
+  const sx = w * 0.62, sy = h * 0.5;
+  const sg = g.createRadialGradient(sx, sy, 2, sx, sy, 120); sg.addColorStop(0, 'rgba(255,248,206,1)'); sg.addColorStop(0.18, 'rgba(255,214,120,.9)'); sg.addColorStop(0.5, 'rgba(255,150,70,.35)'); sg.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = sg; g.fillRect(sx - 120, 0, 240, h);
+  g.fillStyle = '#FFF2C0'; g.beginPath(); g.arc(sx, sy, 22, 0, 7); g.fill();
+  // 남산과 건물 실루엣
+  g.fillStyle = 'rgba(70,40,80,.85)'; g.beginPath(); g.moveTo(w * 0.04, h * 0.63); g.quadraticCurveTo(w * 0.19, h * 0.34, w * 0.34, h * 0.63); g.fill();
+  g.fillRect(w * 0.185, h * 0.3, 3, h * 0.14); g.fillRect(w * 0.176, h * 0.3, 12, 4);
+  const r = mulberry32(97); let x = w * 0.34; g.fillStyle = 'rgba(56,32,72,.92)';
+  while (x < w) { const bw = 14 + r() * 28, bh = 10 + r() * 26; g.fillRect(x, h * 0.64 - bh, bw, bh); g.fillStyle = 'rgba(255,220,140,.8)'; for (let k = 0; k < 4; k++) g.fillRect(x + 3 + r() * (bw - 6), h * 0.64 - bh + 4 + r() * (bh - 6), 2.4, 2.4); g.fillStyle = 'rgba(56,32,72,.92)'; x += bw + 3 + r() * 9; }
+  // 강물 — 노을 윤슬
+  const wt = g.createLinearGradient(0, h * 0.63, 0, h); wt.addColorStop(0, '#FF9E58'); wt.addColorStop(0.28, '#E0666C'); wt.addColorStop(0.62, '#8A4488'); wt.addColorStop(1, '#3C2A6A'); g.fillStyle = wt; g.fillRect(0, h * 0.635, w, h * 0.365);
+  for (let i = 0; i < 130; i++) { const gx = r() * w, gy = h * (0.65 + r() * 0.33), gw = 6 + r() * 26; g.fillStyle = (i % 3 === 0) ? 'rgba(255,238,180,' + (0.5 + r() * 0.45) + ')' : 'rgba(255,190,130,' + (0.3 + r() * 0.5) + ')'; g.fillRect(gx, gy, gw, 1.7); }
+  for (let i = 0; i < 34; i++) { const gx = sx + (r() - 0.5) * 150, gy = h * (0.65 + r() * 0.32); g.fillStyle = 'rgba(255,246,200,' + (0.5 + r() * 0.45) + ')'; g.fillRect(gx, gy, 4 + r() * 18, 2); }
+  // 유람선
+  const bx = w * 0.22, by = h * 0.76; g.fillStyle = 'rgba(48,30,66,.92)'; g.beginPath(); g.moveTo(bx - 34, by); g.lineTo(bx + 40, by); g.lineTo(bx + 30, by + 11); g.lineTo(bx - 26, by + 11); g.closePath(); g.fill(); g.fillRect(bx - 18, by - 12, 36, 12); g.fillStyle = 'rgba(255,226,150,.95)'; for (let k = 0; k < 4; k++) g.fillRect(bx - 14 + k * 8, by - 8, 4, 4);
+  // 교각
+  g.fillStyle = 'rgba(42,28,58,.95)'; g.fillRect(w * 0.02, h * 0.6, 12, h * 0.4); g.fillRect(w * 0.52, h * 0.6, 12, h * 0.4);
+  // 트러스 철교 강철 격자 — 빠르게 스쳐 지나간다
+  g.strokeStyle = 'rgba(44,28,58,.96)'; g.lineWidth = 5;
+  for (let i = 0; i < 5; i++) {
+    const tx = i * w / 5 + 16;
+    g.beginPath(); g.moveTo(tx, h * 0.02); g.lineTo(tx, h * 0.86); g.stroke();
+    g.lineWidth = 3;
+    g.beginPath(); g.moveTo(tx, h * 0.1); g.lineTo(tx + w / 5, h * 0.36); g.stroke();
+    g.beginPath(); g.moveTo(tx + w / 5, h * 0.1); g.lineTo(tx, h * 0.36); g.stroke();
+    g.lineWidth = 5;
+  }
+  g.fillStyle = 'rgba(44,28,58,.96)'; g.fillRect(0, 0, w, h * 0.05); g.fillRect(0, h * 0.34, w, 6); g.fillRect(0, h * 0.84, w, 8);
+  g.fillStyle = 'rgba(255,196,120,.92)'; for (let i = 0; i < 10; i++) { const lx = (i + 0.5) * w / 10; g.beginPath(); g.arc(lx, h * 0.345, 3.4, 0, 7); g.fill(); }
+}
+/* ④ 황혼·야경 한강/도심 — 짙은 남색 하늘 · 창문 불빛 · 네온 · 강물 반사 */
+function drawNightRiver(g, w, h) {
+  const hz = h * 0.5;                       // 수평선(창밖으로 보이는 범위 안에 도시가 오도록 조금 높게)
+  const sky = g.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#0A1232'); sky.addColorStop(0.55, '#16275C'); sky.addColorStop(1, '#33488F'); g.fillStyle = sky; g.fillRect(0, 0, w, hz + 1);
+  const r = mulberry32(131);
+  // 별·옮은 구름·달기운
+  for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(228,236,255,' + (0.35 + r() * 0.6) + ')'; g.fillRect(r() * w, r() * hz * 0.86, 1.7, 1.7); }
+  for (let i = 0; i < 5; i++) { const cx = r() * w, cy = hz * (0.2 + r() * 0.4), cw = 60 + r() * 90; g.fillStyle = 'rgba(120,150,220,.12)'; for (const ox of [-w, 0, w]) { g.beginPath(); g.ellipse(cx + ox, cy, cw, cw * 0.14, 0, 0, 7); g.fill(); } }
+  const mx = w * 0.78, my = h * 0.16; const mg = g.createRadialGradient(mx, my, 2, mx, my, 72); mg.addColorStop(0, 'rgba(240,246,255,.95)'); mg.addColorStop(0.25, 'rgba(190,214,255,.45)'); mg.addColorStop(1, 'rgba(120,160,255,0)'); g.fillStyle = mg; g.fillRect(mx - 72, 0, 144, h);
+  g.fillStyle = '#F4F7FF'; g.beginPath(); g.arc(mx, my, 11, 0, 7); g.fill();
+  // 스카이라인 — 틈 없이 이어지는 불빛 건물 벌판
+  g.fillStyle = 'rgba(12,20,52,.97)'; g.fillRect(0, hz - h * 0.05, w, h * 0.06);
+  let x = 0; const cols = ['#FFD37A', '#FFE9A8', '#8FD0FF', '#FF8E6E', '#B8FFD0', '#FFB6E6'];
+  while (x < w) {
+    const bw = 20 + r() * 30, bh = 24 + r() * 46; g.fillStyle = 'rgba(13,22,54,.98)'; g.fillRect(x, hz - bh, bw, bh + 2);
+    for (let wy = hz - bh + 4; wy < hz - 3; wy += 5.5) for (let wx = x + 3; wx < x + bw - 4; wx += 5.5) { if (r() < 0.56) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.globalAlpha = 0.55 + r() * 0.45; g.fillRect(wx, wy, 3, 3.2); g.globalAlpha = 1; } }
+    // 옥상 네온
+    if (r() < 0.5) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(x + 3, hz - bh - 3, bw * 0.5, 3); }
+    x += bw + 1 + r() * 4;
+  }
+  // 수면 가까운 네온 간판
+  for (let i = 0; i < 9; i++) { const nx = i * w / 9 + 30, ny = hz - 10 - (i % 3) * 9; g.fillStyle = ['rgba(255,90,130,.95)', 'rgba(90,220,255,.95)', 'rgba(255,210,90,.95)'][i % 3]; g.fillRect(nx, ny, 28, 6); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(nx, ny, 28, 2); }
+  // 강물 + 조명·달빛 반사
+  const wt = g.createLinearGradient(0, hz, 0, h); wt.addColorStop(0, '#243B82'); wt.addColorStop(0.45, '#14235C'); wt.addColorStop(1, '#0A1340'); g.fillStyle = wt; g.fillRect(0, hz, w, h - hz);
+  for (let i = 0; i < 130; i++) { const rx = r() * w, ry = hz + 3 + r() * (h - hz - 5); g.fillStyle = ['rgba(255,210,130,', 'rgba(120,200,255,', 'rgba(255,140,170,', 'rgba(150,230,200,'][i % 4] + (0.3 + r() * 0.55) + ')'; g.fillRect(rx, ry, 8 + r() * 26, 1.8); }
+  for (let i = 0; i < 14; i++) { const ry = hz + 4 + i * ((h - hz - 6) / 14); g.fillStyle = 'rgba(220,235,255,' + Math.max(0.08, 0.55 - i * 0.03) + ')'; g.fillRect(mx - (12 + i * 4), ry, 24 + i * 8, 1.7); }
+  // 다리 조명 줄
+  g.fillStyle = 'rgba(8,14,34,.95)'; g.fillRect(0, h * 0.64, w, 4);
+  for (let i = 0; i < 16; i++) { const lx = (i + 0.5) * w / 16; g.fillStyle = 'rgba(255,226,150,.98)'; g.beginPath(); g.arc(lx, h * 0.63, 2.8, 0, 7); g.fill(); g.fillStyle = 'rgba(255,220,140,.3)'; g.beginPath(); g.arc(lx, h * 0.63, 10, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(8,12,28,.98)'; g.fillRect(w * 0.16, hz, 10, h - hz); g.fillRect(w * 0.66, hz, 10, h - hz);
 }
 /* 도어 한 짝 */
 function drawDoorLeaf(g, w, h) {
@@ -1775,18 +1931,73 @@ function animateGait(r, ph, amp, lean) {
   r.body.rotation.x = -lean;
   r.body.rotation.z = s * 0.035;
 }
+const SIT_HAIR_STYLES = ['short', 'bob', 'long', 'ponytail', 'bun', 'cap'];
 function makeSeatedPassenger(o) {
   const g = new THREE.Group();
-  const coat = new THREE.MeshStandardMaterial({ color: o.coat, roughness: 0.92 });
-  const skin = new THREE.MeshStandardMaterial({ color: o.skin || '#F0C6A2', roughness: 0.82 });
-  const hair = new THREE.MeshStandardMaterial({ color: o.hair || '#2A221D', roughness: 0.9 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.3, 4, 10), coat); body.position.y = 0.86; body.rotation.x = -0.12; g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), skin); head.position.set(0, 1.27, 0.02); g.add(head);
-  const hairM = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62), hair); hairM.position.set(0, 1.285, 0.02); g.add(hairM);
-  const lap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.4), new THREE.MeshStandardMaterial({ color: o.pants || '#39404C', roughness: 0.92 })); lap.position.set(0, 0.52, 0.22); g.add(lap);
-  if (o.phone) { const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.26, 3, 6), coat); arm.position.set(0.14, 0.86, 0.2); arm.rotation.x = 1.0; g.add(arm); const ph = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.012), new THREE.MeshBasicMaterial({ color: '#FFF3D8' })); ph.position.set(0.1, 0.92, 0.36); ph.rotation.x = -0.5; g.add(ph); }
-  if (o.bag) { const bag = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.12), new THREE.MeshStandardMaterial({ color: o.bag, roughness: 0.9 })); bag.position.set(0, 0.7, 0.2); g.add(bag); }
-  g.userData.sway = 0.35;
+  const mat = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.92 : r });
+  const mCoat = mat(o.coat), mSkin = mat(o.skin || '#F0C6A2', 0.82), mHair = mat(o.hair || '#2A221D', 0.9), mPants = mat(o.pants || '#39404C'), mShoe = mat(o.shoe || '#2B2622', 0.85);
+  // 몸통(좌석에 기대 앉은 자세) — 좌석 높이에서 기울어짐
+  const body = new THREE.Group(); body.position.y = 0.47; g.add(body);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(o.fem ? 0.132 : 0.15, 0.28, 3, 8), mCoat);
+  torso.position.set(0, 0.29, 0.02); torso.rotation.x = -0.14; torso.scale.set(o.fem ? 0.94 : 1.05, 1, 0.82); body.add(torso);
+  // 머리(끄덕임·스마트폰 시선용 피벗)
+  const headG = new THREE.Group(); headG.position.set(0, 0.66, 0.06); body.add(headG);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.092, 12, 10), mSkin); head.position.set(0, 0.09, 0.03); headG.add(head);
+  const hs = o.hairStyle || 'short';
+  if (hs === 'bob' || hs === 'long') {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.103, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.74), mHair); h.position.set(0, 0.104, 0.02); headG.add(h);
+    if (hs === 'long') { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.066, 0.2, 3, 8), mHair); b.position.set(0, -0.03, -0.055); headG.add(b); }
+  } else if (hs === 'ponytail') {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mHair); h.position.set(0, 0.11, 0.02); headG.add(h);
+    const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.03, 0.15, 3, 6), mHair); p.position.set(0, 0.01, -0.115); p.rotation.x = 0.5; headG.add(p);
+  } else if (hs === 'bun') {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mHair); h.position.set(0, 0.11, 0.02); headG.add(h);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.047, 8, 6), mHair); p.position.set(0, 0.19, -0.03); headG.add(p);
+  } else if (hs === 'cap') {
+    const mc = mat(o.cap || '#2E3440');
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.097, 0.108, 0.07, 10), mc); c.position.set(0, 0.155, 0.02); headG.add(c);
+    const br = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.02, 0.11), mc); br.position.set(0, 0.13, 0.125); br.rotation.x = 0.1; headG.add(br);
+  } else {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mHair); h.position.set(0, 0.11, 0.02); headG.add(h);
+  }
+  // 무릎 · 정강이 · 신발
+  const lap = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.125, 0.32), mPants); lap.position.set(0, 0.06, 0.2); g.add(lap);
+  const shin = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.38, 0.105), mPants); shin.position.set(0, -0.19, 0.345); g.add(shin);
+  const shoes = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.07, 0.15), mShoe); shoes.position.set(0, -0.4, 0.4); g.add(shoes);
+  // 팔(어깨 피벗)
+  const armGeo = new THREE.CapsuleGeometry(0.039, 0.25, 2, 6);
+  const armL = new THREE.Group(); armL.position.set(-0.155, 0.5, 0.04); const armLM = new THREE.Mesh(armGeo, mCoat); armLM.position.y = -0.17; armL.add(armLM); body.add(armL);
+  const armR = new THREE.Group(); armR.position.set(0.155, 0.5, 0.04); const armRM = new THREE.Mesh(armGeo, mCoat); armRM.position.y = -0.17; armR.add(armRM); body.add(armR);
+  const pose = o.pose || 'rest';
+  const lookY = o.ry < 0 ? -0.72 : 0.72;   // 창문 쪽을 바라보는 각도
+  if (pose === 'phone') {
+    armR.rotation.set(-1.05, 0, 0.22); armL.rotation.set(-0.95, 0, -0.2);
+    const ph = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.012), new THREE.MeshBasicMaterial({ color: '#FFF3D8' }));
+    ph.position.set(0.02, 0.4, 0.35); ph.rotation.x = -0.55; body.add(ph);
+  } else if (pose === 'book') {
+    armR.rotation.set(-1.0, 0, 0.18); armL.rotation.set(-1.0, 0, -0.18);
+    const bk = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.17), mat(o.book || '#F4EAD2', 0.8)); bk.position.set(0, 0.41, 0.32); bk.rotation.x = 0.55; body.add(bk);
+    const bk2 = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.024, 0.175), mat('#B0522A', 0.8)); bk2.position.set(0, 0.4, 0.32); bk2.rotation.x = 0.55; body.add(bk2);
+  } else if (pose === 'bag') {
+    armR.rotation.set(-0.62, 0, -0.05); armL.rotation.set(-0.62, 0, 0.05);
+    const bg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.15), mat(o.bag || '#8A6A4A', 0.9)); bg.position.set(0, 0.3, 0.26); body.add(bg);
+  } else if (pose === 'earbuds') {
+    armR.rotation.set(-0.25, 0, 0.04); armL.rotation.set(-0.25, 0, -0.04);
+    const mw = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+    for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.013, 6, 5), mw); e.position.set(sx * 0.088, 0.075, 0.06); headG.add(e); }
+    const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.26, 4), mw); wire.position.set(0.1, 0.36, 0.09); wire.rotation.z = 0.08; body.add(wire);
+    const dz = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.07, 0.012), mat('#1B1B20', 0.6)); dz.position.set(0.12, 0.24, 0.22); dz.rotation.x = -0.5; body.add(dz);
+  } else if (pose === 'window') {
+    armR.rotation.set(-0.2, 0, 0.04); armL.rotation.set(-0.2, 0, -0.04);
+    if (o.bag) { const bg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.19, 0.13), mat(o.bag, 0.9)); bg.position.set(0, 0.3, 0.25); body.add(bg); }
+  } else if (pose === 'sleep') {
+    armR.rotation.set(-0.5, 0, -0.1); armL.rotation.set(-0.5, 0, 0.1);
+    if (o.bag) { const bg = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.2, 0.14), mat(o.bag, 0.9)); bg.position.set(0, 0.3, 0.22); body.add(bg); }
+  } else {
+    armR.rotation.set(-0.35, 0, 0.04); armL.rotation.set(-0.35, 0, -0.04);
+    if (o.bag) { const bg = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.18, 0.12), mat(o.bag, 0.9)); bg.position.set(0.2, 0.3, 0.22); body.add(bg); }
+  }
+  g.userData = { headG: headG, body: body, pose: pose, lookY: lookY, ph: o.ph || 0, sway: o.sway || 0.34 };
   return g;
 }
 
@@ -1810,15 +2021,20 @@ function buildCar() {
   front.position.set(0, H / 2, -7); car.add(front);
   const back = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ color: '#EFE4D0', roughness: 0.9 }));
   back.position.set(0, H / 2, 7); back.rotation.y = Math.PI; car.add(back);
-  // 창밖 풍경 (터널 / 한강)
-  const tunR = makeTex(512, 128, drawTunnel, { repeat: [4, 1] }); tunTexR = tunR.tex;
-  const tunL = makeTex(512, 128, drawTunnel, { repeat: [4, 1] }); tunTexL = tunL.tex;
-  const rivR = makeTex(512, 128, drawRiver, { repeat: [2, 1] }); rivTexR = rivR.tex;
-  const rivL = makeTex(512, 128, drawRiver, { repeat: [2, 1] }); rivTexL = rivL.tex;
-  outMatR = new THREE.MeshBasicMaterial({ map: tunTexR, toneMapped: false });
-  outMatL = new THREE.MeshBasicMaterial({ map: tunTexL, toneMapped: false });
-  outPlaneR = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatR); outPlaneR.position.set(2.7, 1.42, 0); outPlaneR.rotation.y = -Math.PI / 2; car.add(outPlaneR);
-  outPlaneL = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.35), outMatL); outPlaneL.position.set(-2.7, 1.42, 0); outPlaneL.rotation.y = Math.PI / 2; car.add(outPlaneL);
+  // 창밖 풍경 4종 (터널·아침 도심·노을 한강대교·야경 한강) + 크로스페이드 레이어
+  ZONE_DEF.forEach((zd) => {
+    const tr = makeTex(1024, 128, zd.draw, { repeat: zd.repeat });
+    const tl = makeTex(1024, 128, zd.draw, { repeat: zd.repeat });
+    zoneTex[zd.key] = { texR: tr.tex, texL: tl.tex, rate: zd.rate, boost: zd.boost, idle: zd.idle };
+  });
+  outMatR = new THREE.MeshBasicMaterial({ map: zoneTex.tunnel.texR, toneMapped: false });
+  outMatL = new THREE.MeshBasicMaterial({ map: zoneTex.tunnel.texL, toneMapped: false });
+  outMatR2 = new THREE.MeshBasicMaterial({ map: zoneTex.tunnel.texR, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
+  outMatL2 = new THREE.MeshBasicMaterial({ map: zoneTex.tunnel.texL, toneMapped: false, transparent: true, opacity: 0, depthWrite: false });
+  outPlaneR = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.55), outMatR); outPlaneR.position.set(1.95, 1.42, 0); outPlaneR.rotation.y = -Math.PI / 2; car.add(outPlaneR);
+  outPlaneL = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.55), outMatL); outPlaneL.position.set(-1.95, 1.42, 0); outPlaneL.rotation.y = Math.PI / 2; car.add(outPlaneL);
+  outPlaneR2 = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.55), outMatR2); outPlaneR2.position.set(1.94, 1.42, 0); outPlaneR2.rotation.y = -Math.PI / 2; car.add(outPlaneR2);
+  outPlaneL2 = new THREE.Mesh(new THREE.PlaneGeometry(24, 1.55), outMatL2); outPlaneL2.position.set(-1.94, 1.42, 0); outPlaneL2.rotation.y = Math.PI / 2; car.add(outPlaneL2);
   // LED 전광판
   ledCanvas = document.createElement('canvas'); ledCanvas.width = 512; ledCanvas.height = 96; ledCtx = ledCanvas.getContext('2d');
   ledTex = new THREE.CanvasTexture(ledCanvas); ledTex.colorSpace = THREE.SRGBColorSpace;
@@ -1846,14 +2062,27 @@ function buildCar() {
       handles.push({ grp: piv, vx: 0, ax: 0, vz: 0, az: 0, ph: (z * 1.7 + x * 3.1) });
     }
   });
-  // 앉은 승객 (문 시야를 가리지 않도록 문 옆 구간은 비워 둔다)
+  // 앉은 승객 16명 (양쪽 롱시트 · 스마트폰·졸음·이어폰·책·가방·창밖 구경)
   const sit = [
-    { x: 1.08, z: -6.45, ry: -Math.PI / 2, coat: '#C97B5A', phone: true }, { x: 1.08, z: 0.35, ry: -Math.PI / 2, coat: '#6E8FA8', bag: '#8A6A4A' },
-    { x: 1.08, z: 2.15, ry: -Math.PI / 2, coat: '#D9B25A', phone: true }, { x: 1.08, z: 3.75, ry: -Math.PI / 2, coat: '#8A9A7B' },
-    { x: -1.08, z: -6.55, ry: Math.PI / 2, coat: '#B58AA5', bag: '#5B4B3E' }, { x: -1.08, z: 0.45, ry: Math.PI / 2, coat: '#E0D2BE', phone: true },
-    { x: -1.08, z: 1.95, ry: Math.PI / 2, coat: '#5E6B7A' }, { x: -1.08, z: 3.65, ry: Math.PI / 2, coat: '#A65E4E', phone: true }
+    { x: 1.08, z: -6.45, ry: -Math.PI / 2 }, { x: 1.08, z: -5.55, ry: -Math.PI / 2 }, { x: 1.08, z: -2.95, ry: -Math.PI / 2 }, { x: 1.08, z: -2.05, ry: -Math.PI / 2 },
+    { x: 1.08, z: -1.15, ry: -Math.PI / 2 }, { x: 1.08, z: 0.3, ry: -Math.PI / 2 }, { x: 1.08, z: 2.05, ry: -Math.PI / 2 }, { x: 1.08, z: 2.9, ry: -Math.PI / 2 },
+    { x: -1.08, z: -6.55, ry: Math.PI / 2 }, { x: -1.08, z: -5.6, ry: Math.PI / 2 }, { x: -1.08, z: -2.85, ry: Math.PI / 2 }, { x: -1.08, z: -1.95, ry: Math.PI / 2 },
+    { x: -1.08, z: -1.05, ry: Math.PI / 2 }, { x: -1.08, z: 0.45, ry: Math.PI / 2 }, { x: -1.08, z: 1.95, ry: Math.PI / 2 }, { x: -1.08, z: 2.8, ry: Math.PI / 2 }
   ];
-  sit.forEach((o) => { const p = makeSeatedPassenger(o); p.position.set(o.x, 0, o.z); p.rotation.y = o.ry; car.add(p); seatedPax.push({ grp: p, base: p.position.clone(), sway: 0.28, ry: o.ry }); });
+  const sitPoses = ['phone', 'sleep', 'earbuds', 'rest', 'book', 'phone', 'bag', 'window', 'bag', 'earbuds', 'sleep', 'phone', 'window', 'book', 'sleep', 'phone'];
+  const srng = mulberry32(20270103);
+  sit.forEach((o, i) => {
+    const lk = passengerLook(srng);
+    const sp = {
+      x: o.x, z: o.z, ry: o.ry, coat: lk.coat, skin: lk.skin, hair: lk.hair, pants: pick(PANTS_COLS, srng), shoe: pick(SHOE_COLS, srng),
+      hairStyle: SIT_HAIR_STYLES[i % SIT_HAIR_STYLES.length], bag: pick(BAG_COLS, srng), pose: sitPoses[i], fem: lk.fem,
+      cap: pick(['#2E3440', '#7A3B32', '#2F4A5C', '#5A4A3C'], srng), ph: i * 1.37, sway: 0.3 + (i % 3) * 0.05
+    };
+    const p = makeSeatedPassenger(sp);
+    p.position.set(o.x, 0, o.z); p.rotation.y = o.ry; car.add(p);
+    const ud = p.userData;
+    seatedPax.push({ grp: p, base: p.position.clone(), sway: sp.sway, ry: o.ry, headG: ud.headG, pose: sp.pose, ph: sp.ph, lookY: ud.lookY });
+  });
   // 조명
   sunLight = new THREE.DirectionalLight('#FFDDA8', 2.3); sunLight.position.set(4.5, 3.4, 1.6); car.add(sunLight); car.add(sunLight.target); sunLight.target.position.set(0, 1, 0);
   fillLight = new THREE.DirectionalLight('#FFF1DC', 0.55); fillLight.position.set(-3, 2.6, 4); car.add(fillLight);
@@ -2103,7 +2332,7 @@ function resetStation(st) {
   for (let i = 0; i < SPOTS.length; i++) { if (spotRig[i]) { releaseRig(spotRig[i]); spotRig[i] = null; } spotResv[i] = false; }
   STC.key = ''; STC.tag = ''; STC.f = {}; STC.attrT = 0.5; STC.at = true; STC.target = 1; STC.stationRef = st.from;
   S.door = 1; S.doorTargetPrev = 1; STC.station = st.from; STC.stationName = st.from.ko; STC.stationEn = st.from.en;
-  S.sceneMode = 'station';
+  S.sceneMode = 'station'; S.walkT = 1.6; S.roll = 0; S.pitch = 0; S.camTilt = 0; S.moodV = 0;
   setPlatformStation(st.from.ko, st.from.en);
   // 초기 승객 8명 (문 근처 2자리는 비워 둔다)
   const init = [0, 1, 2, 3, 4, 5, 8, 9];
@@ -2130,24 +2359,86 @@ function stationInfo(st) {
   }
   return { key: t < st.stop.tStop ? 'ride1' : 'ride2', at: false, station: null, target: 0, tag: 'ride' };
 }
+/* ---------- v3: 창밖 구간 타임라인 (터널 → 아침 도심 → 노을 한강대교 → 야경 한강) ---------- */
+function stageZones(st) {
+  if (st.zones) return st.zones;
+  const s = st.stop, a = st.arrive;
+  const segs = [{ t0: 0.12, t1: Math.max(0.6, s.tBrake - 0.08) }, { t0: s.tGo + 0.56, t1: Math.max(s.tGo + 1.1, a.tStop - 0.66) }];
+  const base = ((st.n - 1) % 4 + 4) % 4;
+  const list = []; let gi = 0;
+  segs.forEach((seg) => {
+    const len = Math.max(0.4, seg.t1 - seg.t0);
+    const cnt = Math.max(2, Math.min(4, Math.round(len / 4.6)));
+    for (let i = 0; i < cnt; i++) { list.push({ t0: seg.t0 + len * i / cnt, t1: seg.t0 + len * (i + 1) / cnt, zone: ZONE_CYCLE[(base + gi) % 4] }); gi++; }
+  });
+  st.zones = list;
+  return list;
+}
 function sceneryAt(st, t) {
   const s = st.stop, a = st.arrive;
   if (t >= a.tStop - 0.6) return 'station';
-  if (t >= s.tGo + 0.55) {
-    const span = (a.tStop - 0.6) - (s.tGo + 0.55);
-    return (t - (s.tGo + 0.55) < span * 0.42) ? 'tunnel' : 'river';
-  }
-  if (t >= s.tStop - 0.6) return 'station';
-  return t >= s.tBrake * 0.38 ? 'river' : 'tunnel';
+  if (t >= s.tStop - 0.6 && t <= s.tGo + 0.52) return 'station';
+  const zs = stageZones(st);
+  if (t <= zs[0].t0) return zs[0].zone;
+  for (let i = zs.length - 1; i >= 0; i--) if (t >= zs[i].t0) return zs[i].zone;
+  return zs[0].zone;
+}
+function setZoneBadge(mode, animate) {
+  if (!el.scZone || !el.scZoneText) return;
+  const key = mode === 'station' ? 'zonePlatform' : mode === 'tunnel' ? 'zoneTunnel' : mode === 'city' ? 'zoneCity' : mode === 'sunset' ? 'zoneSunset' : 'zoneNight';
+  const txt = t(key);
+  if (el.scZoneText.textContent !== txt) el.scZoneText.textContent = txt;
+  el.scZone.classList.add('is-on');
+  if (animate) { el.scZone.classList.remove('is-swap'); void el.scZone.offsetWidth; el.scZone.classList.add('is-swap'); }
+  S.zone = mode;
 }
 function onModeChange(prev, mode) {
-  if ((mode === 'tunnel' || mode === 'river') && outMatR && outMatL) {
-    outMatR.map = mode === 'tunnel' ? tunTexR : rivTexR;
-    outMatL.map = mode === 'tunnel' ? tunTexL : rivTexL;
-    outMatR.needsUpdate = true; outMatL.needsUpdate = true;
+  const zt = zoneTex[mode];
+  if (zt && outMatR && outMatL && outMatR2 && outMatL2) {
+    if (!zoneTex[prev]) {
+      // 승강장/인트로에서 출발: 바로 교체
+      outMatR.map = zt.texR; outMatL.map = zt.texL; outMatR2.opacity = 0; outMatL2.opacity = 0;
+      outMatR.needsUpdate = true; outMatL.needsUpdate = true;
+      zoneFade = { to: mode, k: 1, done: true };
+    } else if (prev !== mode) {
+      // 주행 중 구간 전환: 새 풍경을 포개어 페이드인
+      outMatR2.map = zt.texR; outMatL2.map = zt.texL; outMatR2.opacity = 0; outMatL2.opacity = 0;
+      outMatR2.needsUpdate = true; outMatL2.needsUpdate = true;
+      zoneFade = { to: mode, k: 0, done: false };
+    }
+    if (prev && prev !== mode && S.phase === 'play') {
+      S.flashV = Math.max(S.flashV, mode === 'sunset' || mode === 'night' ? 0.3 : 0.2);
+      if (mode === 'tunnel') { S.tunnelFlick = 0.9; playSfx('clack', { vol: 0.2, rate: 0.45 }); }
+      else if (mode === 'city') playSfx('ready', { vol: 0.22, rate: 1.32 });
+      else if (mode === 'sunset') playSfx('ready', { vol: 0.26, rate: 1.08 });
+      else if (mode === 'night') playSfx('ready', { vol: 0.24, rate: 0.86 });
+    }
+    setZoneBadge(mode, !!prev && prev !== mode);
+  } else if (mode === 'station') {
+    setZoneBadge('station', !!prev && prev !== 'station');
+    if (prev && prev !== 'station' && zoneTex[prev] && S.phase === 'play') S.flashV = Math.max(S.flashV, 0.16);
   }
-  if (mode === 'river' && prev && prev !== 'river') { S.flashV = Math.max(S.flashV, 0.85); if (S.phase === 'play') playSfx('ready', { vol: 0.3, rate: 1.25 }); }
-  if (mode === 'tunnel' && prev && prev !== 'tunnel') { S.tunnelFlick = 0.9; if (S.phase === 'play') playSfx('clack', { vol: 0.28, rate: 0.45 }); }
+}
+/* ---------- v3: 주행 중 통로를 지나가는 승객 ---------- */
+function holdWalkProps(rig) {
+  if (rig.hasPhone) { rig.armR.rotation.set(1.02, 0, 0.05); rig.armRFree = false; }
+  else if (rig.hasCup) { rig.armR.rotation.set(0.82, 0, 0.06); rig.armRFree = false; }
+  else if (rig.hasCase) { rig.armR.rotation.set(0.12, 0, 0.06); rig.armRFree = false; }
+}
+function spawnStroller() {
+  if (freeRigs.length < 2) return false;
+  const rig = takeRig(); if (!rig) return false;
+  const dir = Math.random() < 0.5 ? 1 : -1;            // 1: 앞칸→뒤칸(카메라 곁을 스침), -1: 뒤칸→앞칸
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const x0 = side * (0.63 + Math.random() * 0.07);
+  const zs = dir > 0 ? [-6.55, -4.9, -3.1, -1.4, 0.4, 1.9, 3.45] : [3.45, 2.1, 0.6, -1.0, -2.8, -4.6, -6.6];
+  const wp = zs.map((z, i) => ({ x: x0 + Math.sin(i * 1.7 + rig.grp.id) * 0.045, z: z }));
+  rig.grp.position.set(wp[0].x, 0, wp[0].z);
+  rig.grp.rotation.y = dir > 0 ? 0 : Math.PI;
+  holdWalkProps(rig);
+  startWalker(rig, wp, 1.35 + Math.random() * 0.35, 'stroll', function (w) { releaseRig(w); });
+  const w = walkers[walkers.length - 1]; if (w) w.wdir = dir;
+  return true;
 }
 function spawnMidStop(st) {
   if (STC.f.midBoard) return; STC.f.midBoard = true;
@@ -2288,14 +2579,9 @@ function stepRushers(dt) {
 }
 
 /* ---------- 5f) 장면 업데이트 ---------- */
-let scrollTun = 0, scrollRiv = 0;
-const LIGHT_PRESET = {
-  river: { sun: 2.5, fill: 0.55, hemi: 1.05, amb: 0.22, bg: [0.957, 0.898, 0.800] },
-  tunnel: { sun: 0.18, fill: 0.06, hemi: 0.30, amb: 0.07, bg: [0.070, 0.054, 0.045] },
-  station: { sun: 1.15, fill: 0.30, hemi: 0.74, amb: 0.16, bg: [0.855, 0.815, 0.755] }
-};
 const _bgcol = new THREE.Color();
 let lastFlashO = 0, lastHitO = 0, lastSpeedO = 0, sparkAcc = 0;
+let lastTiltO = -99, lastMoodO = -1, lastTiltCls = '';
 
 function updateLedFx(dt) {
   if (!ledCtx) return;
@@ -2348,6 +2634,14 @@ function updateScene(dt) {
       if (fi >= 0) spawnBoarder(fi, -4.5 + (Math.random() - 0.5), keepAttractAlive);
     }
   }
+  // v3: 주행 중 통로를 지나가는 승객 — 꾸준히 등장
+  if (playing && !cs.at) {
+    S.walkT -= dt;
+    if (S.walkT <= 0) {
+      const ok = walkers.length < 2 ? spawnStroller() : false;
+      S.walkT = ok ? (1.7 + Math.random() * 1.7) : 0.55;
+    }
+  }
   // 문 목표 · 애니메이션
   if (cs.target !== S.doorTargetPrev) { doorChime(cs.target === 1); S.doorTargetPrev = cs.target; }
   S.door += (cs.target - S.door) * Math.min(1, dt * 8.5);
@@ -2357,32 +2651,51 @@ function updateScene(dt) {
   for (let i = 0; i < psdLeaves.length; i++) { const d = psdLeaves[i]; d.mesh.position.z = d.z0 + d.dir * dOpen; }
   const showPlat = cs.at || S.door > 0.02;
   if (platforms[1]) { platforms[1].visible = showPlat; platforms[-1].visible = showPlat; }
-  if (outPlaneR) { outPlaneR.visible = !showPlat; outPlaneL.visible = !showPlat; }
+  if (outPlaneR) { outPlaneR.visible = !showPlat; outPlaneL.visible = !showPlat; if (outPlaneR2) { outPlaneR2.visible = !showPlat; outPlaneL2.visible = !showPlat; } }
 
-  /* ---- 조명 · 창밖 ---- */
-  const lp = LIGHT_PRESET[mode] || LIGHT_PRESET.river;
-  const lk = Math.min(1, dt * 2.6);
+  /* ---- 조명 · 창밖 (구간별 색온도가 객차 안으로 스민다) ---- */
+  const lp = ZONE_LOOK[mode] || ZONE_LOOK.city;
+  const lk = Math.min(1, dt * 2.0);
   let flick = 1;
   if (mode === 'tunnel' && S.tunnelFlick > 0) { S.tunnelFlick -= dt; flick = (Math.sin(t * 47) > 0.2) ? 1 : 0.45; }
   if (sunLight) {
     sunLight.intensity += (lp.sun * flick - sunLight.intensity) * lk;
     fillLight.intensity += (lp.fill - fillLight.intensity) * lk;
-    hemiLight.intensity += (lp.hemi * (0.7 + 0.3 * flick) - hemiLight.intensity) * lk;
+    hemiLight.intensity += (lp.hemi * (0.72 + 0.28 * flick) - hemiLight.intensity) * lk;
     ambLight.intensity += (lp.amb - ambLight.intensity) * lk;
-    if (stripMat) stripMat.color.setRGB(1, mode === 'tunnel' ? 0.97 : 0.96, mode === 'tunnel' ? 0.88 : 0.85);
+    sunLight.color.lerp(_colA.set(lp.sunC), lk);
+    fillLight.color.lerp(_colA.set(lp.fillC), lk);
+    hemiLight.color.lerp(_colA.set(lp.hemiS), lk);
+    hemiLight.groundColor.lerp(_colA.set(lp.hemiG), lk);
+    ambLight.color.lerp(_colA.set(lp.ambC), lk);
+    if (stripMat) stripMat.color.lerp(_colA.set(lp.stripC).multiplyScalar(lp.stripMul), lk);
+  }
+  // 객차 안 무드 오버레이 (노을=따뜻한 주황, 야경=푸른 밤빛)
+  const moodT = mode === 'sunset' ? 1 : mode === 'night' ? 0.92 : mode === 'city' ? 0.5 : mode === 'tunnel' ? 0.5 : 0;
+  S.moodV += (moodT - S.moodV) * Math.min(1, dt * 1.8);
+  if (el.scMood) {
+    if (el.scMood.dataset.zone !== mode) el.scMood.dataset.zone = mode;
+    if (Math.abs(S.moodV - lastMoodO) > 0.02) { el.scMood.style.opacity = S.moodV.toFixed(2); lastMoodO = S.moodV; }
   }
   const bk = Math.min(1, dt * 2.4);
   S.bgR += (lp.bg[0] - S.bgR) * bk; S.bgG += (lp.bg[1] - S.bgG) * bk; S.bgB += (lp.bg[2] - S.bgB) * bk;
   renderer.setClearColor(_bgcol.setRGB(S.bgR, S.bgG, S.bgB), 1);
 
-  let speed = 0;
-  if (playing) speed = 8 + st.tier * 1.6 + Math.max(0, S.visAz * 0.6);
-  if (mode === 'tunnel') {
-    scrollTun = (scrollTun + dt * (playing ? (1.5 + st.tier * 0.2 + Math.max(0, S.visAz * 0.08)) : 0.28)) % 1;
-    tunTexR.offset.x = scrollTun; tunTexL.offset.x = -scrollTun * 0.94;
-  } else if (mode === 'river') {
-    scrollRiv = (scrollRiv + dt * (playing ? (0.16 + st.tier * 0.02 + Math.max(0, S.visAz * 0.008)) : 0.03)) % 1;
-    rivTexR.offset.x = scrollRiv; rivTexL.offset.x = -scrollRiv * 0.9;
+  /* ---- 창밖 스크롤 · 구간 크로스페이드 ---- */
+  const zt = zoneTex[mode];
+  if (zt) {
+    const zspd = playing ? zt.rate + st.tier * 0.03 + Math.max(0, S.visAz * zt.boost) : zt.idle;
+    zt.scrollR = ((zt.scrollR || 0) + dt * zspd) % 1;
+    zt.scrollL = ((zt.scrollL || 0) + dt * zspd * 0.94) % 1;
+    zt.texR.offset.x = zt.scrollR; zt.texL.offset.x = -zt.scrollL;
+    if (zoneFade.to === mode && zoneFade.k < 1) {
+      zoneFade.k = Math.min(1, zoneFade.k + dt / 1.15);
+      outMatR2.opacity = zoneFade.k; outMatL2.opacity = zoneFade.k;
+      if (zoneFade.k >= 1) {
+        outMatR.map = zt.texR; outMatL.map = zt.texL; outMatR.needsUpdate = true; outMatL.needsUpdate = true;
+        outMatR2.opacity = 0; outMatL2.opacity = 0; zoneFade.done = true;
+      }
+    }
   }
 
   /* ---- 컵 · 손 ---- */
@@ -2406,23 +2719,45 @@ function updateScene(dt) {
   S.lungeV += ((lungeT - S.lunge) * 110 - S.lungeV * 13) * dt; S.lunge += S.lungeV * dt;
   S.lunge = clamp(S.lunge, -0.07, 0.32);
   S.shake *= Math.exp(-dt * 9);
-  if (car) { car.rotation.z = clamp(-S.visAx * 0.007, -0.028, 0.028); car.position.x = clamp(-S.visAx * 0.006, -0.03, 0.03); }
   const camShake = S.shake;
+  /* ---- v3: 차체 롤·피치 + 카메라 틸트 + 수직 바운스 ---- */
+  const swayK = playing ? 1 : 0.35;
+  const rollT = clamp(S.visAx * 0.028, -0.10, 0.10) + (Math.sin(t * 1.25) * 0.013 + Math.sin(t * 2.3 + 0.7) * 0.004) * swayK + Math.sin(t * 30) * 0.03 * camShake;
+  const pitchT = clamp(S.visAz * 0.0125, -0.052, 0.045) + Math.sin(t * 1.7 + 0.4) * 0.005 * swayK + Math.sin(t * 41) * 0.012 * camShake;
+  const rk = Math.min(1, dt * 8.5);
+  S.roll += (rollT - S.roll) * rk; S.pitch += (pitchT - S.pitch) * rk;
+  const bounce = (Math.sin(t * 58) * 0.014 + Math.sin(t * 37 + 0.8) * 0.007) * camShake + (Math.sin(t * 9.1) * 0.0018 + Math.sin(t * 13.7 + 0.6) * 0.0012) * swayK;
+  if (car) {
+    car.rotation.z = S.roll; car.rotation.x = S.pitch;
+    car.position.x = clamp(S.visAx * 0.012, -0.05, 0.05);
+    car.position.y = -bounce;
+  }
+  const camTiltT = clamp(-S.visAx * 0.0125, -0.048, 0.048) - Math.sin(t * 0.95) * 0.003 * swayK - Math.sin(t * 30) * 0.012 * camShake;
+  S.camTilt += (camTiltT - S.camTilt) * rk;
   camera.position.set(
-    camBase.x - S.visAx * 0.010 + Math.sin(t * 1.05) * 0.002 + Math.sin(t * 37) * 0.004 * camShake,
-    camBase.y + Math.sin(t * 1.6) * 0.002 + Math.sin(t * 51) * 0.006 * camShake - S.lunge * 0.2,
+    camBase.x - S.visAx * 0.006 + Math.sin(t * 1.05) * 0.002 + Math.sin(t * 37) * 0.004 * camShake,
+    camBase.y + Math.sin(t * 1.6) * 0.002 + Math.sin(t * 51) * 0.006 * camShake - S.lunge * 0.2 + bounce * 0.35,
     camBase.z - S.lunge + clamp(S.visAz * 0.004, -0.02, 0.02)
   );
   camera.lookAt(LOOK.x, LOOK.y - S.lunge * 0.5, LOOK.z);
-  camera.rotateZ(clamp(S.visAx * 0.005, -0.018, 0.018) + Math.sin(t * 0.9) * 0.0016 + Math.sin(t * 43) * 0.003 * camShake);
+  camera.rotateZ(S.camTilt + Math.sin(t * 43) * 0.003 * camShake);
   camera.rotateX(-S.lunge * 0.04 + clamp(-S.visAz * 0.003, -0.012, 0.012) + Math.sin(t * 47) * 0.004 * camShake);
-  /* ---- 손잡이 진자 ---- */
+  /* ---- 기울기 게이지 (차체-카메라 상대 기울기) ---- */
+  const appDeg = (S.roll - S.camTilt) * 57.2958;
+  if (el.scTilt && Math.abs(appDeg - lastTiltO) > 0.12) {
+    lastTiltO = appDeg;
+    if (el.scTiltNeedle) el.scTiltNeedle.style.transform = 'rotate(' + (-appDeg).toFixed(1) + 'deg)';
+    if (el.scTiltVal) el.scTiltVal.textContent = Math.abs(appDeg).toFixed(1) + '°';
+  }
+  const tcls = (Math.abs(appDeg) > 3.4 ? 'is-hard ' : '') + (appDeg > 1.1 ? 'is-left' : appDeg < -1.1 ? 'is-right' : '');
+  if (tcls !== lastTiltCls && el.scTilt) { lastTiltCls = tcls; el.scTilt.className = 'sc-tilt ' + tcls; }
+  /* ---- 손잡이 진자 (차체 기울기와 반대 방향으로 더 크게) ---- */
   for (let i = 0; i < handles.length; i++) {
     const h = handles[i];
-    const tx = clamp(-S.visAx * 0.055, -0.34, 0.34) + (playing ? 0 : Math.sin(t * 1.3 + h.ph) * 0.02);
-    const tz = clamp(-S.visAz * 0.05, -0.3, 0.3);
-    h.vx += (-OM2 * 0.36 * (h.ax - tx) - 2.6 * h.vx) * dt; h.ax += h.vx * dt;
-    h.vz += (-OM2 * 0.36 * (h.az - tz) - 2.6 * h.vz) * dt; h.az += h.vz * dt;
+    const tx = clamp(-S.visAx * 0.125, -0.66, 0.66) + Math.sin(t * 1.3 + h.ph) * (playing ? 0.022 : 0.03) + Math.sin(t * 31 + h.ph) * 0.06 * camShake;
+    const tz = clamp(-S.visAz * 0.1, -0.5, 0.55) + Math.sin(t * 41 + h.ph) * 0.03 * camShake;
+    h.vx += (-OM2 * 0.36 * (h.ax - tx) - 2.4 * h.vx) * dt; h.ax += h.vx * dt;
+    h.vz += (-OM2 * 0.36 * (h.az - tz) - 2.4 * h.vz) * dt; h.az += h.vz * dt;
     h.grp.rotation.z = h.ax; h.grp.rotation.x = h.az;
   }
   /* ---- 승객: 자리 서 있는 사람들 ---- */
@@ -2434,17 +2769,35 @@ function updateScene(dt) {
     rig.grp.rotation.z = clamp(-S.visAx * 0.03 * sw, -0.2, 0.2) + Math.sin(t * 1.1 + i) * 0.006;
     rig.grp.rotation.x = clamp(S.visAz * 0.055 * sw, -0.34, 0.14);
   }
-  /* ---- 승객: 앉은 사람들 ---- */
+  /* ---- 승객: 앉은 사람들 (열차 기울기에 맞춰 몸·머리 쏠림 · 끄덕임) ---- */
   for (let i = 0; i < seatedPax.length; i++) {
     const p = seatedPax[i], sw = p.sway;
-    p.grp.rotation.z = clamp(-S.visAx * 0.02 * sw, -0.12, 0.12) + Math.sin(t * 1.1 + i) * 0.005 * sw;
-    p.grp.rotation.x = clamp(S.visAz * 0.05 * sw, -0.12, 0.06);
-    p.grp.position.x = p.base.x + clamp(S.visAx * 0.012 * sw, -0.05, 0.05);
+    p.grp.rotation.z = clamp(S.visAx * 0.03 * sw, -0.15, 0.15) + Math.sin(t * 1.15 + i) * 0.008 * sw;
+    p.grp.rotation.x = clamp(S.visAz * 0.045 * sw, -0.1, 0.065);
+    p.grp.position.x = p.base.x + clamp(S.visAx * 0.016 * sw, -0.055, 0.055);
+    if (p.headG) {
+      if (p.pose === 'sleep') { p.headG.rotation.x = 0.24 + Math.pow(Math.abs(Math.sin(t * 0.95 + p.ph)), 3) * 0.34 + Math.sin(t * 0.6 + p.ph) * 0.04; p.headG.rotation.z = Math.sin(t * 0.62 + p.ph) * 0.15; p.headG.rotation.y = 0; }
+      else if (p.pose === 'phone') { p.headG.rotation.x = 0.36 + Math.sin(t * 0.8 + p.ph) * 0.05; p.headG.rotation.y = 0.06; p.headG.rotation.z = 0; }
+      else if (p.pose === 'book') { p.headG.rotation.x = 0.32 + Math.sin(t * 0.5 + p.ph) * 0.045; p.headG.rotation.y = Math.sin(t * 0.7 + p.ph) * 0.1; p.headG.rotation.z = 0; }
+      else if (p.pose === 'earbuds') { p.headG.rotation.x = 0.06 + Math.sin(t * 3.6 + p.ph) * 0.07; p.headG.rotation.z = Math.sin(t * 1.8 + p.ph) * 0.05; p.headG.rotation.y = 0; }
+      else if (p.pose === 'window') { p.headG.rotation.y = p.lookY + Math.sin(t * 0.4 + p.ph) * 0.08; p.headG.rotation.x = -0.05 + Math.sin(t * 0.8 + p.ph) * 0.02; p.headG.rotation.z = 0; }
+      else { p.headG.rotation.x = 0.07 + Math.sin(t * 0.7 + p.ph) * 0.04; p.headG.rotation.y = Math.sin(t * 0.35 + p.ph) * 0.12; p.headG.rotation.z = 0; }
+    }
   }
   /* ---- 승객: 걷는 사람 · 돌진 ---- */
   const wdt = S.phase === 'pause' ? 0 : dt;
   stepWalkers(wdt);
   stepRushers(wdt);
+  // 지나가는 승객이 카메라 곁을 스치는 순간 — 살짝 흔들림
+  for (let i = 0; i < walkers.length; i++) {
+    const w = walkers[i];
+    if (w.wkind !== 'stroll' || w.wbrush) continue;
+    const dzc = w.grp.position.z - camBase.z;
+    if (dzc > -0.6 && dzc < 0.6 && Math.abs(w.grp.position.x) < 0.95) {
+      w.wbrush = true; S.brushV = 1; S.shake = Math.max(S.shake, 0.34);
+      if (!muted) playSfx('hover', { vol: 0.4, rate: 0.72 });
+    }
+  }
   if (rushers.length) { const r = rushers[rushers.length - 1]; if (r.fired && r.rig.grp.position.z < 2.6) camera.rotateZ(r.dir * 0.02 * Math.sin(Math.min(1, (r.rig.grp.position.z - 0.55) / 1.2) * Math.PI)); }
 
   /* ---- 파티클 · 피버 ---- */
@@ -2466,7 +2819,7 @@ function updateScene(dt) {
   if (el.scHit && (Math.abs(ho - lastHitO) > 0.025 || (ho === 0 && lastHitO !== 0))) { el.scHit.style.opacity = ho.toFixed(2); lastHitO = ho; }
   let sfT = clamp(-S.visAz / 3.0, 0, 1) * 0.8;
   if (S.sceneMode === 'tunnel' && playing) sfT = Math.max(sfT, 0.16 + 0.05 * Math.sin(t * 9));
-  if (S.sceneMode === 'river' && playing) sfT *= 0.55;
+  if ((S.sceneMode === 'sunset' || S.sceneMode === 'night' || S.sceneMode === 'city') && playing) sfT *= 0.55;
   S.speedFx += (sfT - S.speedFx) * Math.min(1, dt * 9);
   if (el.scSpeed && Math.abs(S.speedFx - lastSpeedO) > 0.03) { el.scSpeed.style.opacity = S.speedFx.toFixed(2); el.scSpeed.style.transform = 'scale(' + (1 + S.speedFx * 0.3).toFixed(2) + ')'; lastSpeedO = S.speedFx; }
 
@@ -2487,7 +2840,8 @@ function cacheEls() {
     'scRoute', 'scFrom', 'scTo', 'scRouteDot', 'scBanner', 'scBannerTitle', 'scBannerHint', 'scToast', 'scCombo', 'scComboText', 'scCount',
     'scStageMenu', 'scStageMenuClose', 'scTierTabs', 'scTierName', 'scTierDesc', 'scStageList', 'scIntro', 'scPause', 'scResumeBtn', 'scResult', 'scResEyebrow', 'scResIcon', 'scResultTitle', 'scResultSub',
     'scStars', 'scResRemain', 'scResSpills', 'scResCombo', 'scResBest', 'scResBestLine', 'scNextBtn', 'scReplayBtn', 'scShareBtn', 'scCloseResultBtn', 'scLoadError', 'scLoadErrRetry', 'scLoading', 'scStartBtn', 'scIntroPick',
-    'scSpeed', 'scHit', 'scFlash', 'scNear', 'scNearText', 'scFever', 'scFeverBar', 'scFeverPct'].forEach((id) => { el[id] = $id(id); });
+    'scSpeed', 'scHit', 'scFlash', 'scNear', 'scNearText', 'scFever', 'scFeverBar', 'scFeverPct',
+    'scZone', 'scZoneText', 'scTilt', 'scTiltNeedle', 'scTiltVal', 'scMood'].forEach((id) => { el[id] = $id(id); });
 }
 
 function loadBest() { try { const o = JSON.parse(sget(BEST_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
@@ -2588,6 +2942,7 @@ function loadStage(n, keepIntro) {
   S.tiltX = 0; S.tiltY = 0; S.tgtX = 0; S.tgtY = 0; S.dragId = null; S.dragDX = 0; S.dragDY = 0;
   S.spilling = false; S.episode = 0; S.warnPtr = 0; S.bannerEv = null; S.shake = 0; S.visAx = 0; S.visAz = 0;
   S.fever = 0; S.feverT = 0; S.slowT = 0; S.flashV = 0; S.hitV = 0; S.speedFx = 0; S.ledFlicker = 0; S.lunge = 0; S.lungeV = 0;
+  S.roll = 0; S.pitch = 0; S.camTilt = 0; S.moodV = 0; S.walkT = 1.5; lastTiltO = -99; lastTiltCls = '';
   S.keys.left = S.keys.right = S.keys.up = S.keys.down = false;
   hideBanner(); drops.forEach((d) => { d.life = 0; d.mesh.visible = false; }); sparks.forEach((s) => { s.life = 0; s.mesh.visible = false; });
   if (car) resetStation(st);
@@ -2605,7 +2960,7 @@ function beginCountdown() {
   if (car) spawnStartBoarders();
 }
 function startPlay() {
-  S.phase = 'play'; S.t = 0; S.warnPtr = 0; S.bannerEv = null;
+  S.phase = 'play'; S.t = 0; S.warnPtr = 0; S.bannerEv = null; S.walkT = 1.1;
   if (el.scCount) el.scCount.classList.remove('is-on');
   playSfx('countGo', { vol: 0.8 }); playSfx('start', { vol: 0.6 });
   if (!muted) { startAmbience(); bgmStart(); }
@@ -2829,6 +3184,8 @@ function refreshTexts() {
   if (S.bannerEv) { const b = bannerInfo(S.bannerEv); if (el.scBannerTitle) el.scBannerTitle.textContent = b.title; if (el.scBannerHint) el.scBannerHint.textContent = b.hint; }
   if (S.phase === 'result' && lastResult) showResultTexts();
   if (STC.stationRef) setPlatformStation(STC.stationRef.ko, STC.stationRef.en);
+  if (S.zone) setZoneBadge(S.zone, false);
+  if (el.scTilt) { el.scTilt.setAttribute('title', t('tiltLabel')); el.scTilt.setAttribute('aria-label', t('tiltLabel')); }
 }
 function showResultTexts() {
   const r = lastResult; if (!r) return;
@@ -2982,7 +3339,7 @@ function boot() {
   }
   window.SC = {
     get ready() { return S.threeReady; },
-    get state() { return { phase: S.phase, stage: S.stage, t: S.t, dur: getStage(S.stage).dur, fill: S.fill, ux: S.ux, uz: S.uz, tiltX: S.tiltX, tiltY: S.tiltY, tgtX: S.tgtX, tgtY: S.tgtY, spills: S.spills, combo: S.combo, maxCombo: S.maxCombo, dragId: S.dragId, dragDX: S.dragDX, dragDY: S.dragDY, muted: muted, banner: bannerKey(S.bannerEv), bot: !!S.bot, fever: S.fever, feverT: S.feverT, near: S.nearMiss, door: S.door, mode: S.sceneMode }; },
+    get state() { return { phase: S.phase, stage: S.stage, t: S.t, dur: getStage(S.stage).dur, fill: S.fill, ux: S.ux, uz: S.uz, tiltX: S.tiltX, tiltY: S.tiltY, tgtX: S.tgtX, tgtY: S.tgtY, spills: S.spills, combo: S.combo, maxCombo: S.maxCombo, dragId: S.dragId, dragDX: S.dragDX, dragDY: S.dragDY, muted: muted, banner: bannerKey(S.bannerEv), bot: !!S.bot, fever: S.fever, feverT: S.feverT, near: S.nearMiss, door: S.door, mode: S.sceneMode, zone: S.zone, roll: S.roll, pitch: S.pitch, camTilt: S.camTilt, tiltDeg: Math.round((S.roll - S.camTilt) * 573) / 10 }; },
     genStage: genStage, getStage: getStage, evalAccel: evalAccel,
     loadStage: function (n) { loadStage(n); },
     start: function (n) { ensureAudio(); if (n) loadStage(n); beginCountdown(); },
@@ -3005,7 +3362,11 @@ function boot() {
         bg: Math.round(S.bgR * 100) / 100, lunge: Math.round(S.lunge * 1000) / 1000, led: ledState.text, ledSub: ledState.sub, fever: S.fever, feverT: S.feverT, near: S.nearMiss, slowT: S.slowT,
         fanout: freeRigs.length, standCount: spotRig.filter(Boolean).length,
         dz: doorLeaves.map((d) => Math.round(d.mesh.position.z * 100) / 100), pdz: psdLeaves.map((d) => Math.round(d.mesh.position.z * 100) / 100),
-        camZ: Math.round(camera.position.z * 100) / 100, wgc: renderer.info ? renderer.info.render.calls : 0
+        camZ: Math.round(camera.position.z * 100) / 100, wgc: renderer.info ? renderer.info.render.calls : 0,
+        zone: S.zone, rollDeg: Math.round(S.roll * 573) / 10, pitchDeg: Math.round(S.pitch * 573) / 10, camDeg: Math.round(S.camTilt * 573) / 10, tiltDeg: Math.round((S.roll - S.camTilt) * 573) / 10,
+        seated: seatedPax.length, seatedPoses: seatedPax.map((p) => p.pose + ':' + Math.round(p.grp.rotation.z * 1000) / 1000).slice(0, 4), strollers: walkers.filter((w) => w.wkind === 'stroll').length,
+        handleDeg: Math.round(handles.reduce((a, h) => Math.max(a, Math.abs(h.ax)), 0) * 573) / 10,
+        walkT: Math.round(S.walkT * 10) / 10, zonePlan: stageZones(getStage(S.stage)).map((z) => z.zone + '@' + Math.round(z.t0 * 10) / 10), mood: Math.round(S.moodV * 100) / 100, frost: zoneFade.to + ':' + Math.round(zoneFade.k * 100) / 100
       };
     },
     setTime: function (t) { S.t = t; }
